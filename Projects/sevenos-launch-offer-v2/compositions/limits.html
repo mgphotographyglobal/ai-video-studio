@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
+    #lm-scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; background: linear-gradient(180deg, #080f20 0%, rgba(8, 15, 32, 0.92) 62%, rgba(8, 15, 32, 0) 100%); }
+    .lm-hl { position: absolute; left: 120px; top: 290px; width: 768px; }
+    .lm-hl .a { display: block; font-size: 56px; font-weight: 900; line-height: 62px; letter-spacing: -0.03em; }
+    .lm-hl .b { display: block; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 62px; line-height: 70px; color: #06b6d4; text-shadow: 0 0 36px rgba(6, 182, 212, 0.45); }
+    .lm-w { display: inline-block; }
+    #lm-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 1800px; }
+    #lm-card { position: absolute; left: 96px; top: 450px; width: 816px; height: 812px; border-radius: 36px; background: #f9f5f1; box-shadow: 0 70px 140px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 255, 255, 0.5); color: #2a211c; }
+    #lm-title { position: absolute; left: 32px; top: 22px; font-family: "Playfair Display", serif; font-size: 46px; line-height: 56px; }
+    #lm-sub { position: absolute; left: 32px; top: 80px; font-size: 28px; line-height: 36px; color: #7d7168; }
+    .lm-lab { position: absolute; left: 32px; font-size: 28px; color: #7d7168; line-height: 40px; }
+    .lm-lab.strong { color: #2a211c; font-weight: 800; font-size: 32px; }
+    .lm-val { position: absolute; left: 432px; width: 352px; height: 64px; border-radius: 14px; background: #fff; border: 2px solid #e6ddd3; font-size: 30px; font-weight: 700; display: flex; align-items: center; padding-left: 22px; }
+    .lm-rule { position: absolute; left: 32px; width: 752px; height: 2px; background: #ebe3da; }
+    .lm-step { position: absolute; top: 304px; width: 360px; height: 84px; border-radius: 18px; background: #fff; border: 2px solid #d9cfc4; }
+    .lm-btn { position: absolute; top: 0; width: 84px; height: 80px; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; color: #5b3aa6; line-height: 80px; }
+    .lm-btn.m { left: 0; border-right: 2px solid #ebe3da; }
+    .lm-btn.p { right: 0; border-left: 2px solid #ebe3da; }
+    .lm-num { position: absolute; left: 84px; top: 0; width: 188px; height: 80px; }
+    .lm-num span { position: absolute; left: 0; top: 0; width: 188px; line-height: 80px; text-align: center; font-size: 50px; font-weight: 900; color: #5b3aa6; opacity: 0; }
+    .lm-num span.on { opacity: 1; }
+    #lm-flash { position: absolute; right: 0; top: 0; width: 84px; height: 80px; border-radius: 0 16px 16px 0; background: rgba(91, 58, 166, 0.25); opacity: 0; }
+    .lm-half { position: absolute; top: 424px; width: 368px; height: 72px; border-radius: 16px; background: #fff; border: 2px solid #e6ddd3; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 28px; color: #7d7168; }
+    .lm-half b { color: #2a211c; font-weight: 800; font-size: 30px; }
+    #lm-cap { position: absolute; left: 24px; top: 520px; width: 768px; height: 268px; border-radius: 26px; background: linear-gradient(160deg, #13213f, #080f20); box-shadow: inset 0 0 0 2px rgba(6, 182, 212, 0.35); color: #fff; }
+    #lm-capt { position: absolute; left: 32px; top: 22px; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8fb3c9; line-height: 36px; }
+    .lm-stk { position: absolute; }
+    .lm-stk span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; }
+    .lm-stk span.on { opacity: 1; }
+    #lm-f1 { left: 32px; top: 68px; width: 700px; height: 52px; }
+    #lm-f1 span { font-size: 44px; font-weight: 900; line-height: 52px; letter-spacing: -0.02em; }
+    #lm-f2 { position: absolute; left: 32px; top: 124px; font-size: 30px; line-height: 38px; color: #c9d6e6; }
+    #lm-f3 { left: 32px; top: 168px; width: 700px; height: 84px; }
+    #lm-f3 span { font-size: 72px; font-weight: 900; line-height: 84px; letter-spacing: -0.03em; color: #22d3ee; text-shadow: 0 0 30px rgba(6, 182, 212, 0.55); }
+    #lm-glow { position: absolute; inset: -4px; border-radius: 30px; box-shadow: 0 0 0 4px #06b6d4, 0 0 60px rgba(6, 182, 212, 0.7); opacity: 0; }
+    #lm-cur { position: absolute; left: 820px; top: 788px; width: 64px; height: 64px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="limits" data-width="1080" data-height="1920">
+    <div id="lm-scrim" data-layout-ignore></div>
+    <div id="lm-h1" class="lm-hl"><span class="a"><span class="lm-w">Which</span> <span class="lm-w">sheet,</span></span><span class="b"><span class="lm-w">how</span> <span class="lm-w">many</span> <span class="lm-w">photos?</span></span></div>
+    <div id="lm-h2" class="lm-hl"><span class="a"><span class="lm-w">The</span> <span class="lm-w">studio</span> <span class="lm-w">sets</span></span><span class="b"><span class="lm-w">min</span> <span class="lm-w">&amp;</span> <span class="lm-w">max.</span></span></div>
+
+    <div id="lm-stage">
+      <div id="lm-card">
+        <div id="lm-title">Album settings</div>
+        <div id="lm-sub">Premium Album · Portrait</div>
+        <div class="lm-lab" style="top: 142px">Album size</div>
+        <div class="lm-val" style="top: 130px">50 sheets</div>
+        <div class="lm-rule" style="top: 212px"></div>
+        <div class="lm-lab strong" style="top: 226px">Photos per sheet</div>
+        <div class="lm-lab" style="top: 264px; left: 32px; font-size: 28px">Minimum</div>
+        <div class="lm-lab" style="top: 264px; left: 424px">Maximum</div>
+        <div class="lm-step" style="left: 32px; top: 308px"><div class="lm-btn m">–</div><div class="lm-num"><span class="on">2</span></div><div class="lm-btn p">+</div></div>
+        <div class="lm-step" id="lm-max" style="left: 424px; top: 308px"><div class="lm-btn m">–</div><div class="lm-num"><span class="on" id="lm-m0">6</span><span id="lm-m1">7</span><span id="lm-m2">8</span></div><div class="lm-btn p">+</div><div id="lm-flash"></div></div>
+        <div class="lm-rule" style="top: 410px"></div>
+        <div class="lm-half" style="left: 32px">Opening half <b>1–1</b></div>
+        <div class="lm-half" style="left: 416px">Closing half <b>1–1</b></div>
+        <div id="lm-cap">
+          <div id="lm-glow"></div>
+          <div id="lm-capt">Maximum album capacity</div>
+          <div class="lm-stk" id="lm-f1"><span class="on" id="lm-a0">49 spreads × 6</span><span id="lm-a1">49 spreads × 7</span><span id="lm-a2">49 spreads × 8</span></div>
+          <div id="lm-f2">+ 1 opening half + 1 closing half</div>
+          <div class="lm-stk" id="lm-f3"><span class="on" id="lm-c0">= 296 photos</span><span id="lm-c1">= 345 photos</span><span id="lm-c2">= 394 photos</span></div>
+        </div>
+      </div>
+    </div>
+    <svg id="lm-cur" viewBox="0 0 24 24" data-layout-ignore><path d="M4 2l16 9.5-7 1.6 4 7.4-3 1.5-4-7.4L4 19z" fill="#fff" stroke="#111827" stroke-width="1.4" stroke-linejoin="round" /></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const kin = (sel, t, each) => tl.fromTo(sel, { opacity: 0, y: 50, rotationX: -70, filter: "blur(8px)", transformPerspective: 700 }, { opacity: 1, y: 0, rotationX: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out", stagger: each }, t);
+    tl.set("#lm-cur", { x: 160, y: 260, scale: 1, opacity: 0 }, 0);
+    tl.set("#lm-flash", { opacity: 0 }, 0);
+
+    // 15.48 "which sheet, how many photos"
+    tl.fromTo("#lm-scrim", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.0);
+    tl.to("#lm-scrim", { opacity: 0, duration: 0.3 }, 3.72);
+    kin("#lm-h1 .lm-w", 0.0, 0.09);
+    // Settings panel floats forward out of depth
+    tl.fromTo("#lm-card", { opacity: 0, y: 260, z: -500, rotationX: 28 }, { opacity: 1, y: 0, z: 0, rotationX: 0, duration: 0.65, ease: "power3.out" }, 0.08);
+    tl.fromTo("#lm-card > *", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", stagger: 0.035 }, 0.3);
+    // Gentle float while it holds
+    tl.fromTo("#lm-stage", { y: 0, rotationY: 0 }, { y: -18, rotationY: 0, duration: 2.2, ease: "sine.inOut", immediateRender: false }, 0.75);
+
+    // 17.96 "studio owners configure"
+    tl.to("#lm-h1 .lm-w", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 2.3);
+    kin("#lm-h2 .lm-w", 2.48, 0.07);
+
+    // Cursor raises the maximum: 6 → 7 (18.30) → 8 (18.60)
+    tl.fromTo("#lm-cur", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.4);
+    tl.fromTo("#lm-cur", { x: 160, y: 260 }, { x: 0, y: 0, duration: 0.4, ease: "power3.out" }, 2.4);
+    const sw = (a, b, t) => {
+      tl.to(a, { opacity: 0, y: -24, duration: 0.12, ease: "power2.in" }, t);
+      tl.fromTo(b, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2.5)" }, t + 0.06);
+    };
+    [2.82, 3.12].forEach((t, i) => {
+      tl.fromTo("#lm-cur", { scale: 1 }, { scale: 0.8, duration: 0.07, yoyo: true, repeat: 1, ease: "power2.out", transformOrigin: "20% 10%" }, t);
+      tl.fromTo("#lm-flash", { opacity: 0 }, { opacity: 1, duration: 0.07, yoyo: true, repeat: 1 }, t);
+      sw("#lm-m" + i, "#lm-m" + (i + 1), t);
+      sw("#lm-a" + i, "#lm-a" + (i + 1), t + 0.04);
+      sw("#lm-c" + i, "#lm-c" + (i + 1), t + 0.08);
+      tl.fromTo("#lm-glow", { opacity: 0 }, { opacity: 1, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t + 0.08);
+    });
+    tl.to("#lm-cur", { x: 140, y: 240, opacity: 0, duration: 0.35, ease: "power2.in" }, 3.45);
+
+    // 19.3: panel lifts away, the app behind shows the new numbers
+    tl.to("#lm-card", { opacity: 0, y: 700, rotationX: 30, duration: 0.3, ease: "power3.in" }, 3.66);
+    tl.to("#lm-h2 .lm-w", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 3.66);
+    window.__timelines["limits"] = tl;
+  </script>
+</template>

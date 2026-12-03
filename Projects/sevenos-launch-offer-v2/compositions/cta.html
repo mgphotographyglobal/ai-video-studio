@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
+    #ct-tix { position: absolute; left: 120px; top: 296px; width: 768px; height: 112px; border-radius: 24px; background: rgba(8, 15, 32, 0.7); border: 2px dashed rgba(103, 232, 249, 0.6); text-align: center; }
+    #ct-tix b { display: block; margin-top: 12px; font-size: 40px; font-weight: 900; line-height: 48px; color: #67e8f9; }
+    #ct-tix span { display: block; font-size: 28px; line-height: 36px; color: #bcd3ea; }
+    #ct-q1 { position: absolute; left: 120px; top: 560px; width: 768px; text-align: center; font-size: 96px; font-weight: 900; letter-spacing: -0.04em; line-height: 104px; }
+    #ct-q2 { position: absolute; left: 120px; top: 670px; width: 768px; text-align: center; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 96px; line-height: 110px; color: #67e8f9; text-shadow: 0 0 40px rgba(6, 182, 212, 0.5); }
+    .ct-w { display: inline-block; }
+    #ct-dm { position: absolute; left: 90px; top: 500px; width: 900px; height: 420px; }
+    .ct-big { position: absolute; left: 0; width: 900px; text-align: center; font-size: 200px; font-weight: 900; letter-spacing: -0.05em; line-height: 200px; background: linear-gradient(180deg, #ffffff 30%, #67e8f9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #ct-plane { position: absolute; left: 790px; top: 760px; width: 110px; height: 110px; opacity: 0; }
+    #ct-get, #ct-promo, #ct-code { opacity: 0; }
+    #ct-get { position: absolute; left: 120px; top: 690px; width: 768px; text-align: center; font-size: 56px; font-weight: 900; letter-spacing: 0.02em; line-height: 64px; }
+    #ct-promo { position: absolute; left: 120px; top: 756px; width: 768px; text-align: center; font-size: 112px; font-weight: 900; letter-spacing: -0.03em; line-height: 124px; color: #67e8f9; text-shadow: 0 0 40px rgba(6, 182, 212, 0.55); }
+    #ct-phone { position: absolute; left: 230px; top: 1300px; width: 620px; height: 900px; border-radius: 72px; background: #0b1222; box-shadow: 0 0 0 6px #273248, 0 50px 120px rgba(0, 0, 0, 0.7), 0 0 80px rgba(6, 182, 212, 0.25); }
+    #ct-scr { position: absolute; left: 22px; top: 22px; width: 576px; height: 856px; border-radius: 54px; background: linear-gradient(180deg, #111a2e, #0b1222); overflow: hidden; }
+    #ct-top { position: absolute; left: 0; top: 0; width: 576px; height: 120px; border-bottom: 2px solid rgba(255, 255, 255, 0.08); }
+    #ct-av { position: absolute; left: 40px; top: 30px; width: 64px; height: 64px; border-radius: 50%; background: #fff; overflow: hidden; }
+    #ct-av img { position: absolute; left: -4px; top: -4px; width: 72px; height: 72px; object-fit: cover; }
+    .ct-bar { position: absolute; height: 18px; border-radius: 9px; background: rgba(255, 255, 255, 0.5); }
+    .ct-bub { position: absolute; height: 92px; border-radius: 34px; }
+    #ct-b1 { right: 30px; top: 160px; width: 360px; background: linear-gradient(90deg, #7c3aed, #2563eb); border-bottom-right-radius: 10px; }
+    #ct-b2 { left: 30px; top: 280px; width: 420px; height: 150px; background: #1f2a44; border-bottom-left-radius: 10px; }
+    #ct-b3 { left: 30px; top: 452px; width: 300px; background: #ffffff; border-bottom-left-radius: 10px; }
+    .ct-bl { position: absolute; left: 34px; height: 16px; border-radius: 8px; background: rgba(255, 255, 255, 0.85); }
+    #ct-lnk { position: absolute; left: 30px; top: 26px; width: 40px; height: 40px; }
+    #ct-code { position: absolute; left: 140px; top: 940px; width: 728px; height: 230px; border-radius: 30px; background: #ffffff; color: #0b1a3a; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5); text-align: center; }
+    #ct-code i { display: block; margin-top: 22px; font-style: normal; font-size: 28px; font-weight: 800; letter-spacing: 0.16em; color: #2563eb; line-height: 36px; }
+    #ct-code b { display: block; font-size: 80px; font-weight: 900; letter-spacing: 0.2em; line-height: 96px; }
+    #ct-code span { display: block; font-size: 28px; line-height: 36px; color: #475569; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="ct-tix"><b>₹100 first month</b><span>First 100 photographers · ₹599/month thereafter</span></div>
+
+    <div id="ct-q1"><span class="ct-w">Want</span> <span class="ct-w">this</span></div>
+    <div id="ct-q2"><span class="ct-w">exclusive</span> <span class="ct-w">offer?</span></div>
+
+    <div id="ct-dm"><div class="ct-big" id="ct-dm1" style="top: 0">DM US</div><div class="ct-big" id="ct-dm2" style="top: 200px">NOW</div></div>
+    <svg id="ct-plane" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linejoin="round" data-layout-ignore><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+
+    <div id="ct-phone" data-layout-ignore>
+      <div id="ct-scr">
+        <div id="ct-top"><div id="ct-av"><img src="assets/images/logo-icon.jpg" alt="" /></div><div class="ct-bar" style="left: 124px; top: 40px; width: 220px"></div><div class="ct-bar" style="left: 124px; top: 70px; width: 140px; opacity: 0.5"></div></div>
+        <div class="ct-bub" id="ct-b1"><div class="ct-bl" style="top: 28px; width: 270px"></div><div class="ct-bl" style="top: 52px; width: 180px"></div></div>
+        <div class="ct-bub" id="ct-b2"><div class="ct-bl" style="top: 30px; width: 340px"></div><div class="ct-bl" style="top: 64px; width: 300px"></div><div class="ct-bl" style="top: 98px; width: 200px"></div></div>
+        <div class="ct-bub" id="ct-b3"><svg id="ct-lnk" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div class="ct-bl" style="left: 90px; top: 38px; width: 170px; background: #2563eb"></div></div>
+      </div>
+    </div>
+    <div id="ct-get">GET YOUR EXCLUSIVE</div>
+    <div id="ct-promo">PROMO CODE</div>
+    <div id="ct-code"><i>YOUR PROMO CODE</i><b>••••••</b><span>Signup link + code sent to your DM</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const kin = (sel, t, each) => tl.fromTo(sel, { opacity: 0, y: 60, rotationX: -70, filter: "blur(8px)", transformPerspective: 700 }, { opacity: 1, y: 0, rotationX: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out", stagger: each }, t);
+
+    // The offer stays pinned at the top while the CTA plays
+    tl.fromTo("#ct-tix", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+    // 42.22 "this exclusive offer ... do you want it too?"
+    kin("#ct-q1 .ct-w", 0.05, 0.1);
+    kin("#ct-q2 .ct-w", 0.35, 0.14);
+    tl.fromTo(["#ct-q1", "#ct-q2"], { scale: 1 }, { scale: 1.06, duration: 1.4, ease: "sine.inOut", immediateRender: false }, 0.6);
+
+    // 44.42 "DM us right now"
+    tl.to(["#ct-q1", "#ct-q2"], { opacity: 0, scale: 0.8, filter: "blur(12px)", duration: 0.2, ease: "power2.in" }, 2.05);
+    tl.fromTo("#ct-dm1", { opacity: 0, scale: 2.2, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 2.2);
+    tl.fromTo("#ct-dm2", { opacity: 0, scale: 2.2, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 2.42);
+    tl.fromTo("#ct-dm", { y: 0 }, { y: -12, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 3.32);
+    // Send-plane (45.6)
+    tl.fromTo("#ct-plane", { opacity: 0, x: -200, y: 120, rotation: -15 }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: 0.3, ease: "power3.out" }, 3.3);
+    tl.to("#ct-plane", { x: 260, y: -520, opacity: 0, duration: 0.45, ease: "power2.in" }, 3.62);
+
+    // 46.08 "signup link and exclusive promo code"
+    tl.to("#ct-dm", { scale: 0.5, y: -80, duration: 0.45, ease: "power3.inOut", transformOrigin: "50% 0%" }, 3.86);
+    kin("#ct-get", 5.36, 0);
+    tl.fromTo("#ct-promo", { opacity: 0, scale: 1.8, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 5.84);
+    tl.fromTo("#ct-code", { opacity: 0, y: 120, rotationX: 40, transformPerspective: 1200 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.5, ease: "back.out(1.5)" }, 4.05);
+    tl.fromTo("#ct-code b", { scaleX: 1.6, opacity: 0.3 }, { scaleX: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, 4.15);
+
+    // The DM thread on the phone below
+    tl.fromTo("#ct-phone", { opacity: 0, y: 500, rotationX: 30, transformPerspective: 1600 }, { opacity: 1, y: 0, rotationX: 12, duration: 0.6, ease: "power3.out" }, 2.25);
+    tl.fromTo("#ct-b1", { opacity: 0, scale: 0.5, transformOrigin: "100% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 3.35);
+    tl.fromTo("#ct-b2", { opacity: 0, scale: 0.5, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 3.95);
+    tl.fromTo("#ct-b3", { opacity: 0, scale: 0.5, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.2);
+    tl.fromTo("#ct-phone", { y: 0 }, { y: -30, duration: 3.2, ease: "sine.inOut", immediateRender: false }, 3.0);
+    // Out into the end card
+    tl.to(["#ct-tix", "#ct-dm", "#ct-get", "#ct-promo", "#ct-code", "#ct-phone"], { opacity: 0, y: -60, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 6.95);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

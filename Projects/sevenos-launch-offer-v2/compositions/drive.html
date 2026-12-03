@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
+    .dv-hl { position: absolute; left: 120px; top: 290px; width: 768px; }
+    .dv-hl .a { display: block; font-size: 56px; font-weight: 900; line-height: 64px; letter-spacing: -0.03em; white-space: nowrap; }
+    .dv-hl .b { display: block; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 64px; line-height: 74px; color: #06b6d4; text-shadow: 0 0 36px rgba(6, 182, 212, 0.45); white-space: nowrap; }
+    .dv-w { display: inline-block; }
+    #dv-h1 .dv-w { opacity: 0; }
+    #dv-cam { position: absolute; inset: 0; perspective: 1800px; }
+    #dv-win { position: absolute; left: 60px; top: 470px; width: 960px; height: 1180px; border-radius: 36px; background: #ffffff; box-shadow: 0 60px 140px rgba(0, 0, 0, 0.6); overflow: hidden; color: #1f2937; }
+    #dv-bar { position: absolute; left: 0; top: 0; width: 960px; height: 96px; background: #f1f4f9; border-bottom: 2px solid #e3e8ef; }
+    #dv-dr { position: absolute; left: 60px; top: 22px; width: 52px; height: 52px; }
+    #dv-name { position: absolute; left: 128px; top: 26px; font-size: 34px; font-weight: 700; line-height: 44px; }
+    #dv-crumb { position: absolute; left: 60px; top: 116px; font-size: 32px; line-height: 44px; color: #4b5563; white-space: nowrap; }
+    #dv-crumb b { color: #1f2937; }
+    .dv-f { position: absolute; width: 268px; height: 236px; border-radius: 16px; background: #f1f4f9; overflow: hidden; }
+    .dv-f img { position: absolute; left: 0; top: 0; width: 268px; height: 180px; object-fit: cover; display: block; }
+    .dv-f span { position: absolute; left: 16px; top: 188px; font-size: 28px; line-height: 36px; color: #374151; white-space: nowrap; }
+    #dv-ban { position: absolute; left: 0; top: 0; width: 960px; height: 96px; background: #b4383c; display: flex; align-items: center; padding-left: 60px; gap: 16px; font-size: 32px; font-weight: 800; color: #fff; }
+    #dv-badge { position: absolute; left: 110px; top: 830px; width: 860px; height: 180px; border-radius: 32px; background: #0d1b36; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), inset 0 0 0 3px #06b6d4; display: flex; align-items: center; gap: 28px; padding-left: 36px; }
+    #dv-bico { width: 104px; height: 104px; border-radius: 50%; background: #06b6d4; display: flex; align-items: center; justify-content: center; flex: none; }
+    #dv-btx { font-size: 38px; font-weight: 900; line-height: 48px; letter-spacing: -0.02em; width: 680px; }
+    #dv-foot { position: absolute; left: 110px; top: 1036px; width: 860px; height: 96px; border-radius: 24px; background: rgba(13, 27, 54, 0.94); border: 2px solid rgba(143, 179, 201, 0.4); display: flex; align-items: center; padding-left: 36px; font-size: 30px; line-height: 38px; color: #dbe7f3; }
+    #dv-shine { position: absolute; left: 0; top: 0; width: 220px; height: 1180px; background: linear-gradient(90deg, rgba(6,182,212,0), rgba(6,182,212,0.25), rgba(6,182,212,0)); }
+  </style>
+  <div id="root" data-composition-id="drive" data-width="1080" data-height="1920">
+    <div class="dv-hl" id="dv-h0"><span class="a"><span class="dv-w">Your</span> <span class="dv-w">photos</span> <span class="dv-w">live</span> <span class="dv-w">in</span></span><span class="b"><span class="dv-w">your</span> <span class="dv-w">own</span> <span class="dv-w">Google</span> <span class="dv-w">Drive.</span></span></div>
+    <div class="dv-hl" id="dv-h1"><span class="a"><span class="dv-w">Subscription</span> <span class="dv-w">ends?</span></span><span class="b"><span class="dv-w">Your</span> <span class="dv-w">files</span> <span class="dv-w">stay</span> <span class="dv-w">with</span> <span class="dv-w">you.</span></span></div>
+
+    <div id="dv-cam">
+      <div id="dv-win" data-layout-allow-overflow>
+        <div id="dv-bar" data-layout-allow-overlap>
+          <svg id="dv-dr" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <div id="dv-name">Google Drive</div>
+        </div>
+        <div id="dv-ban"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>SevenOS Gallery subscription ended</div>
+        <div id="dv-crumb">My Drive › <b>Wedding Collection</b></div>
+        <div class="dv-f" style="left: 40px; top: 184px"><img src="assets/images/p1.webp" style="object-position: 50% 30%" alt="" /><span>DSC_0412.jpg</span></div>
+        <div class="dv-f" style="left: 346px; top: 184px"><img src="assets/images/p3.webp" alt="" /><span>DSC_0418.jpg</span></div>
+        <div class="dv-f" style="left: 652px; top: 184px"><img src="assets/images/p5.webp" alt="" /><span>DSC_0433.jpg</span></div>
+        <div class="dv-f" style="left: 40px; top: 444px"><img src="assets/images/p2.webp" alt="" /><span>DSC_0457.jpg</span></div>
+        <div class="dv-f" style="left: 346px; top: 444px"><img src="assets/images/p4.webp" alt="" /><span>DSC_0461.jpg</span></div>
+        <div class="dv-f" style="left: 652px; top: 444px"><img src="assets/images/p6.webp" alt="" /><span>DSC_0475.jpg</span></div>
+        <div class="dv-f" style="left: 40px; top: 704px" data-layout-ignore><img src="assets/images/p6.webp" style="object-position: 80% 50%" alt="" /></div>
+        <div class="dv-f" style="left: 346px; top: 704px" data-layout-ignore><img src="assets/images/p1.webp" style="object-position: 20% 40%" alt="" /></div>
+        <div class="dv-f" style="left: 652px; top: 704px" data-layout-ignore><img src="assets/images/p5.webp" style="object-position: 80% 50%" alt="" /></div>
+        <div class="dv-f" style="left: 40px; top: 964px" data-layout-ignore><img src="assets/images/p3.webp" style="object-position: 50% 80%" alt="" /></div>
+        <div class="dv-f" style="left: 346px; top: 964px" data-layout-ignore><img src="assets/images/p2.webp" style="object-position: 20% 60%" alt="" /></div>
+        <div class="dv-f" style="left: 652px; top: 964px" data-layout-ignore><img src="assets/images/p4.webp" style="object-position: 20% 30%" alt="" /></div>
+        <div id="dv-shine"></div>
+      </div>
+      <div id="dv-badge" data-layout-allow-overlap>
+        <div id="dv-bico"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+        <div id="dv-btx">Your files stay in your Google Drive</div>
+      </div>
+      <div id="dv-foot" data-layout-allow-overlap>Files stay at the upload quality you chose.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const kin = (sel, t, each) => tl.fromTo(sel, { opacity: 0, y: 50, rotationX: -70, filter: "blur(8px)", transformPerspective: 700 }, { opacity: 1, y: 0, rotationX: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out", stagger: each }, t);
+    tl.set("#dv-ban", { yPercent: -100 }, 0);
+    tl.set("#dv-shine", { x: -260 }, 0);
+
+    // 25.88 "your photos ... in your Google Drive" (27.82)
+    kin("#dv-h0 .a .dv-w", 0.0, 0.08);
+    tl.fromTo("#dv-win", { opacity: 0, y: 300, rotationX: 24, scale: 0.9 }, { opacity: 1, y: 0, rotationX: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 0.05);
+    tl.fromTo(".dv-f", { opacity: 0, y: -260, scale: 0.6, rotation: (i) => (i % 3 - 1) * 8 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.4)", stagger: 0.07 }, 0.35);
+    kin("#dv-h0 .b .dv-w", 1.6, 0.12);
+    tl.fromTo("#dv-name", { color: "#1f2937" }, { color: "#2563eb", duration: 0.3, yoyo: true, repeat: 1 }, 1.94);
+    tl.fromTo("#dv-win", { scale: 1 }, { scale: 1.03, duration: 1.5, ease: "sine.inOut", immediateRender: false }, 1.2);
+
+    // 29.12 "even if the subscription ends"
+    tl.to("#dv-h0 .dv-w", { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 3.05);
+    kin("#dv-h1 .a .dv-w", 3.24, 0.1);
+    tl.to("#dv-ban", { yPercent: 0, duration: 0.35, ease: "power3.out" }, 3.3);
+    tl.fromTo("#dv-win", { rotationZ: 0 }, { rotationZ: 1.2, duration: 0.08, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 3.4);
+
+    // 30.44 "...the file stays with you, safe" — the files have not moved
+    kin("#dv-h1 .b .dv-w", 4.56, 0.08);
+    tl.to("#dv-shine", { x: 1100, duration: 0.8, ease: "power2.inOut" }, 4.5);
+    tl.fromTo("#dv-badge", { opacity: 0, y: 80, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 4.62);
+    tl.fromTo("#dv-bico", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.5)" }, 4.7);
+    tl.to("#dv-win", { opacity: 0.55, filter: "blur(3px)", duration: 0.4 }, 4.62);
+    // 31.84 accuracy footnote
+    tl.fromTo("#dv-foot", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 5.9);
+
+    // Out at 33.04 → the offer floods in
+    tl.to(["#dv-cam", "#dv-h1"], { opacity: 0, scale: 0.92, filter: "blur(12px)", duration: 0.25, ease: "power2.in" }, 6.9);
+    window.__timelines["drive"] = tl;
+  </script>
+</template>

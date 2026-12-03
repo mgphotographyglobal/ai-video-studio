@@ -1,0 +1,132 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
+    .hk-line { position: absolute; left: 120px; width: 780px; perspective: 900px; }
+    .hk-w { display: inline-block; margin-right: 0.22em; }
+    .hk-serif { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; }
+    #hk-photog { position: absolute; left: 120px; top: 300px; font-size: 84px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; text-shadow: 0 0 50px rgba(6, 182, 212, 0.6); white-space: nowrap; }
+    #hk-l1 { top: 400px; font-size: 104px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    #hk-l2 { top: 512px; font-size: 70px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
+    #hk-l3 { top: 590px; font-size: 104px; line-height: 1.1; color: #06b6d4; text-shadow: 0 0 40px rgba(6, 182, 212, 0.45); }
+    #hk-chat { position: absolute; left: 120px; top: 780px; width: 768px; height: 460px; border-radius: 40px; background: rgba(17, 29, 51, 0.92); border: 2px solid rgba(148, 163, 184, 0.25); box-shadow: 0 50px 120px rgba(0, 0, 0, 0.6); }
+    #hk-head { position: absolute; left: 0; top: 0; width: 768px; height: 100px; border-bottom: 2px solid rgba(148, 163, 184, 0.16); display: flex; align-items: center; gap: 20px; padding: 0 30px; }
+    #hk-av { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #b45309, #be123c); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; }
+    .hk-who b { display: block; font-size: 30px; }
+    .hk-who span { display: block; font-size: 28px; color: #94a3b8; }
+    .hk-bub { position: absolute; max-width: 560px; padding: 18px 26px; border-radius: 28px; font-size: 32px; line-height: 1.25; font-weight: 600; }
+    .hk-me { right: 30px; background: linear-gradient(90deg, #2563eb, #06b6d4); border-bottom-right-radius: 8px; }
+    .hk-them { left: 30px; background: #263450; border-bottom-left-radius: 8px; }
+    #hk-b1 { top: 124px; }
+    #hk-b2 { top: 234px; }
+    #hk-b3 { top: 322px; }
+    /* depth bubbles: decoration only */
+    #hk-depth { position: absolute; inset: 0; }
+    .hk-d { position: absolute; padding: 16px 26px; border-radius: 26px; background: #1e2a44; color: #cbd5e1; font-size: 30px; font-weight: 600; white-space: nowrap; }
+    /* delayed */
+    #hk-sel { top: 400px; font-size: 76px; font-weight: 900; letter-spacing: -0.03em; }
+    #hk-del { position: absolute; left: 120px; top: 500px; width: 780px; font-size: 136px; font-weight: 900; letter-spacing: -0.05em; line-height: 1; color: #fb7185; text-shadow: 0 0 60px rgba(251, 113, 133, 0.55); white-space: nowrap; }
+    #hk-cal { position: absolute; left: 294px; top: 720px; width: 420px; height: 470px; border-radius: 40px; background: #fff; box-shadow: 0 50px 120px rgba(0, 0, 0, 0.6); overflow: hidden; }
+    #hk-cal-top { position: absolute; left: 0; top: 0; width: 420px; height: 110px; background: #e11d48; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 900; letter-spacing: 0.12em; }
+    #hk-daynum { position: absolute; left: 0; top: 120px; width: 420px; text-align: center; font-size: 220px; font-weight: 900; color: #0f172a; letter-spacing: -0.05em; line-height: 240px; }
+    #hk-days { position: absolute; left: 0; top: 370px; width: 420px; text-align: center; font-size: 40px; font-weight: 800; color: #64748b; }
+    /* confusion */
+    #hk-nm { top: 400px; font-size: 80px; font-weight: 900; letter-spacing: -0.03em; }
+    #hk-conf { top: 470px; font-size: 156px; line-height: 1.1; color: #06b6d4; text-shadow: 0 0 50px rgba(6, 182, 212, 0.5); }
+    .hk-chip { position: absolute; padding: 16px 28px; border-radius: 999px; background: #1e293b; border: 2px solid rgba(251, 113, 133, 0.6); font-size: 34px; font-weight: 700; color: #e2e8f0; white-space: nowrap; }
+    .hk-strike { position: absolute; left: 18px; right: 18px; top: 50%; height: 6px; margin-top: -3px; background: #06b6d4; border-radius: 4px; }
+    #hk-sweep { position: absolute; left: -260px; top: 600px; width: 220px; height: 760px; background: linear-gradient(90deg, rgba(6, 182, 212, 0), rgba(6, 182, 212, 0.6), rgba(6, 182, 212, 0)); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-depth" data-layout-ignore>
+      <div class="hk-d" id="hk-d1" style="left: 640px; top: 150px; filter: blur(5px); opacity: 0.5">Album list?</div>
+      <div class="hk-d" id="hk-d2" style="left: -40px; top: 1330px; filter: blur(3px); opacity: 0.6">Will send tomorrow</div>
+      <div class="hk-d" id="hk-d3" style="left: 600px; top: 1440px; filter: blur(6px); opacity: 0.45">Which sheet?</div>
+      <div class="hk-d" id="hk-d4" style="left: 160px; top: 1580px; filter: blur(8px); opacity: 0.35">Final list attached</div>
+      <div class="hk-d" id="hk-d5" style="left: 700px; top: 1700px; filter: blur(4px); opacity: 0.5">Changed 4 photos</div>
+      <div class="hk-d" id="hk-d6" style="left: -60px; top: 170px; filter: blur(7px); opacity: 0.35">Reminder</div>
+    </div>
+
+    <div id="hk-photog">PHOTOGRAPHERS,</div>
+
+    <div id="hk-q">
+      <div class="hk-line" id="hk-l1"><span class="hk-w">Your</span><span class="hk-w">clients</span></div>
+      <div class="hk-line" id="hk-l2"><span class="hk-w">still</span><span class="hk-w">haven't</span><span class="hk-w">picked</span></div>
+      <div class="hk-line hk-serif" id="hk-l3"><span class="hk-w">album</span><span class="hk-w">photos?</span></div>
+      <div id="hk-chat">
+        <div id="hk-head"><div id="hk-av">C</div><div class="hk-who"><b>Wedding client</b><span>last seen today</span></div></div>
+        <div class="hk-bub hk-me" id="hk-b1">Please send your album photo list</div>
+        <div class="hk-bub hk-them" id="hk-b2">Will send soon!</div>
+        <div class="hk-bub hk-me" id="hk-b3">Any update? The album is waiting</div>
+      </div>
+    </div>
+
+    <div id="hk-dl">
+      <div class="hk-line" id="hk-sel"><span class="hk-w">Photo</span><span class="hk-w">selection</span></div>
+      <div id="hk-del">DELAYED?</div>
+      <div id="hk-cal"><div id="hk-cal-top">WAITING</div><div id="hk-daynum">3</div><div id="hk-days">days</div></div>
+    </div>
+
+    <div id="hk-cf">
+      <div class="hk-line" id="hk-nm"><span class="hk-w">No</span><span class="hk-w">more</span></div>
+      <div class="hk-line hk-serif" id="hk-conf"><span class="hk-w">confusion.</span></div>
+      <div class="hk-chip" id="hk-c1" style="left: 130px; top: 720px">IMG_4821_final.jpg<span class="hk-strike"></span></div>
+      <div class="hk-chip" id="hk-c2" style="left: 560px; top: 800px">Sheet 7 or 8?<span class="hk-strike"></span></div>
+      <div class="hk-chip" id="hk-c3" style="left: 170px; top: 890px">final_v2 (1).jpg<span class="hk-strike"></span></div>
+      <div class="hk-chip" id="hk-c4" style="left: 470px; top: 980px">Changed my mind!<span class="hk-strike"></span></div>
+      <div class="hk-chip" id="hk-c5" style="left: 130px; top: 1070px">Send the list again?<span class="hk-strike"></span></div>
+      <div class="hk-chip" id="hk-c6" style="left: 560px; top: 1160px">Which photo?<span class="hk-strike"></span></div>
+      <div id="hk-sweep"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const $ = (s) => document.querySelector(s);
+    const kin = (sel, t, each = 0.07) =>
+      tl.fromTo(sel, { opacity: 0, y: 60, rotationX: -70, filter: "blur(10px)" },
+        { opacity: 1, y: 0, rotationX: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out", stagger: each, transformOrigin: "50% 100%" }, t);
+
+    // Depth bubbles drift at different speeds (parallax)
+    [["#hk-d1", -60], ["#hk-d2", -140], ["#hk-d3", -90], ["#hk-d4", -200], ["#hk-d5", -120], ["#hk-d6", -40]].forEach(([s, dy]) =>
+      tl.fromTo(s, { y: 0 }, { y: dy, duration: 7.35, ease: "none" }, 0));
+
+    // Frame 0: PHOTOGRAPHERS, + the stalled chat are already on screen
+    tl.fromTo("#hk-photog", { scale: 1.08 }, { scale: 1, duration: 0.7, ease: "power3.out", transformOrigin: "0% 50%" }, 0);
+    tl.to("#hk-photog", { scale: 0.42, y: -6, color: "#06b6d4", duration: 0.45, ease: "power3.inOut", transformOrigin: "0% 0%" }, 0.85);
+    tl.fromTo("#hk-chat", { y: 30, rotationX: 8, transformPerspective: 1200 }, { y: 0, rotationX: 0, duration: 0.9, ease: "power3.out" }, 0);
+
+    // "உங்கள் clients இன்னும் album photo's select பண்ணலையா?" (1.16–3.02)
+    kin("#hk-l1 .hk-w", 1.16, 0.32);
+    kin("#hk-l2 .hk-w", 1.78, 0.12);
+    kin("#hk-l3 .hk-w", 2.24, 0.24);
+    tl.fromTo("#hk-b2", { opacity: 0, scale: 0.6, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2)", transformOrigin: "0% 100%" }, 1.3);
+    tl.fromTo("#hk-b3", { opacity: 0, scale: 0.6, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2)", transformOrigin: "100% 100%" }, 2.5);
+
+    // "Photo selection delay ஆகுதா?" (3.88) — the question falls back in depth
+    tl.to("#hk-q", { opacity: 0, scale: 0.86, filter: "blur(12px)", duration: 0.3, ease: "power2.in", transformOrigin: "50% 40%" }, 3.6);
+    kin("#hk-sel .hk-w", 3.88, 0.22);
+    tl.fromTo("#hk-del", { opacity: 0, scale: 1.7, rotation: -4, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: -4, filter: "blur(0px)", duration: 0.32, ease: "expo.out", transformOrigin: "0% 50%" }, 4.4);
+    tl.fromTo("#hk-cal", { opacity: 0, y: 120, rotationX: 40, transformPerspective: 1200 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.55, ease: "power3.out" }, 4.0);
+    const day = { v: 3 };
+    tl.fromTo(day, { v: 3 }, { v: 45, duration: 1.0, ease: "power2.in", onUpdate: () => { $("#hk-daynum").textContent = Math.round(day.v); } }, 4.2);
+    tl.fromTo("#hk-cal", { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 5.15);
+
+    // "இனி அந்த confusion வேணாம்" (5.52) — chaos, struck out, swept away
+    tl.to("#hk-dl", { opacity: 0, scale: 0.9, filter: "blur(12px)", duration: 0.25, ease: "power2.in", transformOrigin: "50% 40%" }, 5.32);
+    kin("#hk-nm .hk-w", 5.52, 0.2);
+    kin("#hk-conf .hk-w", 6.2, 0);
+    const rot = [-7, 6, 4, -5, -3, 7];
+    for (let i = 1; i <= 6; i++) {
+      tl.fromTo("#hk-c" + i, { opacity: 0, scale: 0.3, rotation: rot[i - 1] * 4, rotationY: 70, transformPerspective: 900 },
+        { opacity: 1, scale: 1, rotation: rot[i - 1], rotationY: 0, duration: 0.35, ease: "back.out(2)" }, 5.5 + i * 0.07);
+      tl.fromTo("#hk-c" + i + " .hk-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power2.out", transformOrigin: "0% 50%" }, 6.25 + i * 0.04);
+      tl.to("#hk-c" + i, { x: -1000, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power3.in" }, 6.5 + (i % 3) * 0.04);
+    }
+    tl.fromTo("#hk-sweep", { x: 0, opacity: 0 }, { x: 1500, opacity: 1, duration: 0.5, ease: "power2.inOut" }, 6.4);
+    tl.to("#hk-sweep", { opacity: 0, duration: 0.1 }, 6.9);
+
+    // Out: zoom through the centre into the brand
+    tl.to(["#hk-photog", "#hk-cf"], { opacity: 0, scale: 1.5, filter: "blur(16px)", duration: 0.3, ease: "power3.in", transformOrigin: "50% 30%" }, 7.05);
+    tl.to("#hk-depth", { opacity: 0, duration: 0.3 }, 7.05);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

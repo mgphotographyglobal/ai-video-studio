@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #080f20;
+    }
+    #bd-grid {
+      position: absolute;
+      inset: -200px;
+      background-image:
+        linear-gradient(rgba(6, 182, 212, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.07) 1px, transparent 1px);
+      background-size: 90px 90px;
+    }
+    .bd-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+    #bd-glow-a {
+      width: 1100px;
+      height: 1100px;
+      left: -380px;
+      top: -260px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.5) 0%, rgba(37, 99, 235, 0) 65%);
+    }
+    #bd-glow-b {
+      width: 1000px;
+      height: 1000px;
+      left: 420px;
+      top: 1100px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.34) 0%, rgba(6, 182, 212, 0) 65%);
+    }
+    #bd-warn {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 55%, rgba(244, 63, 94, 0.22) 0%, rgba(244, 63, 94, 0) 60%);
+      opacity: 0;
+    }
+    #bd-flood {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(165deg, #1d4cb4 0%, #0b1a3a 50%, #080f20 100%);
+      opacity: 0;
+    }
+    #bd-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+    }
+  </style>
+  <div id="root" data-composition-id="backdrop" data-width="1080" data-height="1920" data-layout-ignore>
+    <div id="bd-grid"></div>
+    <div id="bd-glow-a" class="bd-glow"></div>
+    <div id="bd-glow-b" class="bd-glow"></div>
+    <div id="bd-warn"></div>
+    <div id="bd-flood"></div>
+    <div id="bd-vignette"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bd-grid", { x: 0, y: 0 }, { x: -180, y: -540, duration: 55.5, ease: "none" }, 0);
+    tl.fromTo("#bd-glow-a", { x: 0, y: 0 }, { x: 300, y: 700, duration: 26, ease: "sine.inOut" }, 0);
+    tl.to("#bd-glow-a", { x: 0, y: 200, duration: 29.5, ease: "sine.inOut" }, 26);
+    tl.fromTo("#bd-glow-b", { x: 0, y: 0 }, { x: -420, y: -700, duration: 26, ease: "sine.inOut" }, 0);
+    tl.to("#bd-glow-b", { x: -100, y: -300, duration: 29.5, ease: "sine.inOut" }, 26);
+    // Problem beat: a warm warning glow under "delayed / confusion"
+    tl.fromTo("#bd-warn", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.85);
+    tl.to("#bd-warn", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 6.4);
+    // Colour flood under the launch offer, held to the end card
+    tl.fromTo("#bd-flood", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 32.95);
+    window.__timelines["backdrop"] = tl;
+  </script>
+</template>
