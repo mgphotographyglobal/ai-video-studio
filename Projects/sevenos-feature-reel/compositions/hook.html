@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
+    #hk-kick { position: absolute; left: 120px; top: 292px; font-size: 32px; font-weight: 800; letter-spacing: 0.16em; color: #67e8f9; line-height: 40px; }
+    #hk-l1 { position: absolute; left: 120px; top: 336px; width: 800px; font-size: 108px; font-weight: 900; letter-spacing: -0.045em; line-height: 112px; white-space: nowrap; }
+    #hk-l2 { position: absolute; left: 120px; top: 452px; font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 76px; white-space: nowrap; }
+    #hk-l3 { position: absolute; left: 120px; top: 520px; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 100px; line-height: 120px; color: #22d3ee; text-shadow: 0 0 40px rgba(6, 182, 212, 0.45); white-space: nowrap; }
+    .hk-w { display: inline-block; }
+    #hk-phone { position: absolute; left: 150px; top: 664px; width: 780px; height: 1400px; border-radius: 96px; background: #05070c; box-shadow: 0 0 0 4px #2a3140, 0 60px 140px rgba(0, 0, 0, 0.7); }
+    #hk-scr { position: absolute; left: 22px; top: 22px; width: 736px; height: 1356px; border-radius: 76px; background: linear-gradient(180deg, #151b26, #0f141d); overflow: hidden; }
+    #hk-head { position: absolute; left: 0; top: 0; width: 736px; height: 124px; background: rgba(255, 255, 255, 0.04); border-bottom: 2px solid rgba(255, 255, 255, 0.07); }
+    #hk-av { position: absolute; left: 44px; top: 28px; width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #c2410c, #e11d48); font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    #hk-nm { position: absolute; left: 132px; top: 22px; font-size: 32px; font-weight: 700; line-height: 40px; }
+    #hk-st { position: absolute; left: 132px; top: 64px; font-size: 28px; line-height: 34px; color: #8b96a8; }
+    #hk-msgs { position: absolute; left: 0; top: 124px; width: 736px; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding-right: 36px; }
+    .hk-b { max-width: 600px; padding: 20px 30px 14px; border-radius: 34px 34px 8px 34px; background: linear-gradient(135deg, #1e5bd6, #0891b2); font-size: 36px; line-height: 44px; font-weight: 600; }
+    .hk-ts { display: block; text-align: right; font-size: 28px; line-height: 36px; color: rgba(255, 255, 255, 0.7); }
+    #hk-seen { font-size: 28px; line-height: 34px; color: #8b96a8; margin-right: 8px; }
+    #hk-cal { position: absolute; left: 70px; top: 1400px; width: 330px; height: 330px; border-radius: 30px; background: #f7f3ee; color: #1f2430; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6); overflow: hidden; }
+    #hk-calh { position: absolute; left: 0; top: 0; width: 330px; height: 74px; background: #e11d48; color: #fff; font-size: 30px; font-weight: 900; letter-spacing: 0.14em; display: flex; align-items: center; justify-content: center; }
+    #hk-day { position: absolute; left: 0; top: 92px; width: 330px; text-align: center; font-size: 150px; font-weight: 900; letter-spacing: -0.05em; line-height: 160px; }
+    #hk-days { position: absolute; left: 0; top: 250px; width: 330px; text-align: center; font-size: 30px; font-weight: 700; color: #6b7280; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-kick">PHOTOGRAPHERS,</div>
+    <div id="hk-l1"><span class="hk-w">Still</span> <span class="hk-w">waiting</span></div>
+    <div id="hk-l2"><span class="hk-w">for</span> <span class="hk-w">photo</span></div>
+    <div id="hk-l3">selection?</div>
+
+    <div id="hk-phone">
+      <div id="hk-scr">
+        <div id="hk-head"><div id="hk-av">C</div><div id="hk-nm">Client</div><div id="hk-st">Album photo selection</div></div>
+        <div id="hk-msgs">
+          <div class="hk-b" id="hk-b1">Hi! Please select your album photos.<span class="hk-ts">Mon 10:24 AM ✓✓</span></div>
+          <div class="hk-b" id="hk-b2">Just a reminder… any update?<span class="hk-ts">Wed 3:17 PM ✓✓</span></div>
+          <div class="hk-b" id="hk-b3">Your album design is waiting.<span class="hk-ts">Sat 6:02 PM ✓✓</span></div>
+          <div id="hk-seen">Seen · no reply</div>
+        </div>
+      </div>
+    </div>
+    <div id="hk-cal" data-layout-ignore><div id="hk-calh">WAITING</div><div id="hk-day">1</div><div id="hk-days">days</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 is already the hook: headline + the unanswered chat are on screen
+    tl.fromTo("#hk-l1 .hk-w", { y: 0, scale: 1 }, { y: 0, scale: 1.02, duration: 1.2, ease: "sine.inOut", stagger: 0.05 }, 0);
+    tl.fromTo("#hk-phone", { y: 30 }, { y: 0, duration: 1.0, ease: "power2.out" }, 0);
+    // Follow-ups pile up, nobody answers (1.2, 2.4)
+    tl.fromTo("#hk-b2", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)", transformOrigin: "100% 100%" }, 1.2);
+    tl.fromTo("#hk-b3", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)", transformOrigin: "100% 100%" }, 2.4);
+    tl.fromTo("#hk-seen", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.5);
+    // "…photo selection?" (2.9 / 3.18)
+    tl.fromTo("#hk-l2 .hk-w", { opacity: 0, y: 40, rotationX: -70, transformPerspective: 700 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.4, ease: "expo.out", stagger: 0.12 }, 2.85);
+    tl.fromTo("#hk-l3", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 3.15);
+    // Days keep passing
+    tl.fromTo("#hk-cal", { opacity: 0, y: 160, rotation: -14 }, { opacity: 1, y: 0, rotation: -7, duration: 0.6, ease: "back.out(1.6)" }, 0.35);
+    const day = { v: 1 };
+    tl.to(day, { v: 18, duration: 3.6, ease: "power1.in", onUpdate: () => { document.getElementById("hk-day").textContent = Math.round(day.v); } }, 0.8);
+    tl.fromTo("#hk-cal", { x: 0 }, { x: 8, duration: 0.05, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 4.35);
+    // Out (4.95): drop away into the design scene
+    tl.to(["#hk-kick", "#hk-l1", "#hk-l2", "#hk-l3"], { opacity: 0, y: -50, filter: "blur(10px)", duration: 0.28, ease: "power2.in", stagger: 0.03 }, 4.95);
+    tl.to(["#hk-phone", "#hk-cal"], { opacity: 0, y: 400, duration: 0.32, ease: "power3.in" }, 4.95);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

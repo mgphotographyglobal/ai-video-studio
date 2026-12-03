@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
+    #rv-sol { position: absolute; left: 120px; top: 300px; width: 768px; text-align: center; font-size: 60px; font-weight: 900; letter-spacing: -0.03em; line-height: 72px; white-space: nowrap; }
+    #rv-sol i { font-family: "Playfair Display", serif; font-weight: 700; color: #67e8f9; }
+    #rv-orbit { position: absolute; inset: 0; }
+    .rv-fl { position: absolute; width: 230px; height: 124px; border-radius: 5px; background: #fdfbf8; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5); overflow: hidden; }
+    .rv-fl .p { position: absolute; overflow: hidden; }
+    .rv-fl img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #rv-burst { position: absolute; left: 140px; top: 360px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(165, 243, 252, 0.9) 0%, rgba(6, 182, 212, 0.45) 30%, rgba(37, 99, 235, 0) 70%); opacity: 0; }
+    #rv-ring { position: absolute; left: 190px; top: 370px; width: 700px; height: 700px; border-radius: 50%; border: 6px solid rgba(103, 232, 249, 0.8); opacity: 0; }
+    #rv-sq { position: absolute; left: 220px; top: 400px; width: 640px; height: 640px; border-radius: 56px; background: #f9fafb; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4), 0 50px 120px rgba(0, 0, 0, 0.55), 0 0 120px rgba(6, 182, 212, 0.35); overflow: hidden; }
+    #rv-vw { position: absolute; left: 0; top: 0; width: 640px; height: 640px; }
+    #rv-vid { position: absolute; left: 0; top: 0; width: 640px; height: 640px; object-fit: cover; }
+    #rv-card { position: absolute; left: 150px; top: 420px; width: 780px; height: 390px; border-radius: 44px; background: #ffffff; overflow: hidden; box-shadow: 0 50px 120px rgba(0, 0, 0, 0.5), 0 0 120px rgba(6, 182, 212, 0.35); opacity: 0; }
+    #rv-logo { position: absolute; left: 20px; top: 10px; width: 740px; height: 370px; object-fit: contain; }
+    #rv-shine { position: absolute; top: -50%; left: 0; width: 180px; height: 200%; background: linear-gradient(90deg, rgba(6, 182, 212, 0), rgba(6, 182, 212, 0.3), rgba(6, 182, 212, 0)); }
+    #rv-f1 { position: absolute; left: 120px; top: 870px; width: 768px; text-align: center; font-size: 84px; font-weight: 900; letter-spacing: -0.045em; line-height: 96px; white-space: nowrap; }
+    #rv-f2 { position: absolute; left: 225px; top: 990px; width: 630px; height: 96px; border-radius: 999px; background: linear-gradient(90deg, #06b6d4, #2563eb); box-shadow: 0 20px 60px rgba(6, 182, 212, 0.5); font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 56px; line-height: 96px; text-align: center; white-space: nowrap; }
+    #rv-cam { position: absolute; left: 0; top: 1240px; width: 1080px; height: 680px; perspective: 1400px; }
+    #rv-alb { position: absolute; left: 140px; top: 140px; width: 800px; height: 400px; }
+    .rv-pg { position: absolute; top: 0; width: 400px; height: 400px; background: #fdfbf8; overflow: hidden; box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.6), 0 0 80px rgba(6, 182, 212, 0.55); }
+    .rv-pg img { position: absolute; left: 20px; top: 20px; width: 360px; height: 360px; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1080" data-height="1920">
+    <div id="rv-orbit" data-layout-ignore>
+      <div class="rv-fl" id="rv-o0" style="left: 40px; top: 520px"><div class="p" style="left:8px;top:8px;width:100px;height:108px"><img src="assets/images/p1.webp" alt="" /></div><div class="p" style="left:122px;top:8px;width:100px;height:108px"><img src="assets/images/p5.webp" alt="" /></div></div>
+      <div class="rv-fl" id="rv-o1" style="left: 810px; top: 470px"><div class="p" style="left:8px;top:8px;width:100px;height:108px"><img src="assets/images/p4.webp" alt="" /></div><div class="p" style="left:122px;top:8px;width:100px;height:108px"><img src="assets/images/p6.webp" alt="" /></div></div>
+      <div class="rv-fl" id="rv-o2" style="left: 60px; top: 1010px"><div class="p" style="left:8px;top:8px;width:100px;height:108px"><img src="assets/images/p2.webp" alt="" /></div><div class="p" style="left:122px;top:8px;width:100px;height:108px"><img src="assets/images/p3.webp" alt="" /></div></div>
+      <div class="rv-fl" id="rv-o3" style="left: 790px; top: 980px"><div class="p" style="left:8px;top:8px;width:100px;height:108px"><img src="assets/images/p5.webp" alt="" /></div><div class="p" style="left:122px;top:8px;width:100px;height:108px"><img src="assets/images/p1.webp" alt="" /></div></div>
+      <div class="rv-fl" id="rv-o4" style="left: 425px; top: 1150px"><div class="p" style="left:8px;top:8px;width:100px;height:108px"><img src="assets/images/p6.webp" alt="" /></div><div class="p" style="left:122px;top:8px;width:100px;height:108px"><img src="assets/images/p4.webp" alt="" /></div></div>
+    </div>
+    <div id="rv-sol">The <i>solution</i> is here.</div>
+    <div id="rv-burst" data-layout-ignore></div>
+    <div id="rv-ring" data-layout-ignore></div>
+    <div id="rv-sq" data-layout-allow-overlap>
+      <div id="rv-vw"><video id="rv-vid" class="clip" data-start="1.8" data-duration="4.32" muted playsinline src="assets/video/logo-ani.mp4"></video></div>
+    </div>
+    <div id="rv-card" data-layout-allow-overlap><img id="rv-logo" src="assets/images/logo-gallery.jpg" alt="SevenOS Gallery" /><div id="rv-shine"></div></div>
+    <div id="rv-f1">Sheet-by-Sheet</div>
+    <div id="rv-f2">Photo Selection</div>
+    <div id="rv-cam" data-layout-ignore>
+      <div id="rv-alb">
+        <div class="rv-pg" style="left: 0"><img src="assets/images/p1.webp" style="object-position: 50% 30%" alt="" /></div>
+        <div class="rv-pg" style="left: 400px"><img src="assets/images/p5.webp" alt="" /></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 33.04 "for exactly this problem…" — album sheets orbit inward
+    const O = [[300, 120], [-300, 160], [320, -200], [-300, -160], [0, -360]];
+    O.forEach(([dx, dy], i) => {
+      tl.fromTo("#rv-o" + i, { opacity: 0, scale: 0.6, rotation: (i % 2 ? 14 : -14) }, { opacity: 0.85, scale: 1, rotation: (i % 2 ? 6 : -6), duration: 0.5, ease: "power3.out" }, 0.05 + 0.08 * i);
+      tl.to("#rv-o" + i, { x: dx, y: dy, scale: 0.2, opacity: 0, rotation: 0, duration: 0.6, ease: "power3.in" }, 1.25 + 0.04 * i);
+    });
+    // 34.20 "…we brought a solution"
+    tl.fromTo("#rv-sol", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 1.16);
+    tl.to("#rv-sol", { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 2.6);
+    // Light burst, the official logo animation plays inside a clean card (35.84 "SevenOS")
+    tl.fromTo("#rv-burst", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1.2, duration: 0.5, ease: "power2.out" }, 1.7);
+    tl.to("#rv-burst", { opacity: 0.35, scale: 1, duration: 0.8, ease: "power2.inOut" }, 2.2);
+    tl.fromTo("#rv-sq", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 1.75);
+    tl.fromTo("#rv-ring", { opacity: 0.9, scale: 0.7 }, { opacity: 0, scale: 1.5, duration: 0.8, ease: "power2.out", immediateRender: false }, 2.8);
+    // 36.48 "Gallery" — the SevenOS Gallery lockup
+    tl.to("#rv-sq", { opacity: 0, scale: 0.85, duration: 0.3, ease: "power2.in" }, 3.4);
+    tl.fromTo("#rv-card", { opacity: 0, scale: 0.8, rotationY: -40, transformPerspective: 1600 }, { opacity: 1, scale: 1, rotationY: 0, duration: 0.5, ease: "expo.out" }, 3.45);
+    tl.fromTo("#rv-shine", { x: -220, rotation: 18 }, { x: 1000, rotation: 18, duration: 0.8, ease: "power2.inOut" }, 3.8);
+    // 37.16 "sheet by sheet photo selection"
+    tl.fromTo("#rv-f1", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 4.12);
+    tl.fromTo("#rv-f2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 4.5);
+    // The glowing album underneath
+    tl.fromTo("#rv-alb", { opacity: 0, y: 220, rotationX: 70 }, { opacity: 1, y: 0, rotationX: 48, duration: 0.8, ease: "power3.out" }, 2.0);
+    tl.fromTo("#rv-alb", { rotationZ: -2 }, { rotationZ: 2, duration: 3.9, ease: "sine.inOut" }, 2.0);
+    // Out (39.16)
+    tl.to(["#rv-card", "#rv-f1", "#rv-f2", "#rv-burst"], { opacity: 0, y: -60, filter: "blur(10px)", duration: 0.25, ease: "power2.in", stagger: 0.03 }, 5.85);
+    tl.to("#rv-cam", { opacity: 0, y: 200, duration: 0.3, ease: "power2.in" }, 5.85);
+    window.__timelines["reveal"] = tl;
+  </script>
+</template>

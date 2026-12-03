@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
+    #bw-sweep { position: absolute; left: -600px; top: -400px; width: 500px; height: 2800px; background: linear-gradient(90deg, rgba(103, 232, 249, 0), rgba(103, 232, 249, 0.55), rgba(255, 255, 255, 0.8), rgba(103, 232, 249, 0.55), rgba(103, 232, 249, 0)); filter: blur(30px); }
+    #bw-t { position: absolute; left: 120px; top: 300px; width: 800px; }
+    #bw-a { display: block; font-size: 128px; font-weight: 900; letter-spacing: -0.05em; line-height: 132px; white-space: nowrap; }
+    #bw-b { display: block; font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 80px; white-space: nowrap; }
+    #bw-c { display: block; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 116px; line-height: 136px; color: #22d3ee; text-shadow: 0 0 50px rgba(6, 182, 212, 0.55); white-space: nowrap; }
+    #bw-grid { position: absolute; inset: 0; }
+    .bw-ms { position: absolute; width: 260px; height: 140px; }
+    .bw-bg { position: absolute; inset: 0; border-radius: 6px; background: #fdfbf8; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); opacity: 0; }
+    .bw-bg .f { position: absolute; left: 115px; top: 0; width: 30px; height: 140px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(70,50,35,0.25) 50%, rgba(0,0,0,0)); }
+    .bw-ph { position: absolute; overflow: hidden; border-radius: 3px; box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35); }
+    .bw-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bw-lb { position: absolute; left: 8px; top: -46px; height: 38px; padding: 0 14px; border-radius: 10px; background: rgba(8, 15, 32, 0.75); border: 2px solid rgba(103, 232, 249, 0.5); font-size: 28px; font-weight: 800; line-height: 36px; color: #cffafe; opacity: 0; white-space: nowrap; }
+    .bw-ok { position: absolute; right: -16px; top: -16px; width: 48px; height: 48px; border-radius: 50%; background: #06b6d4; box-shadow: 0 8px 20px rgba(6, 182, 212, 0.6); display: flex; align-items: center; justify-content: center; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="better" data-width="1080" data-height="1920">
+    <div id="bw-sweep" data-layout-ignore></div>
+    <div id="bw-t"><span id="bw-a">What if</span><span id="bw-b">there was a</span><span id="bw-c">better way?</span></div>
+    <div id="bw-grid" data-layout-allow-overlap></div>
+  </div>
+  <script>
+    // Six album sheets, each with its own photos — built deterministically
+    const G = document.getElementById("bw-grid");
+    const COL = [126, 410, 694], ROW = [900, 1130, 1360];
+    const IM = ["p1", "p5", "p4", "p6", "p2", "p3"];
+    const SLOT = [[8, 8, 104, 124], [148, 8, 104, 58], [148, 74, 104, 58]];
+    const SCAT = [[-260, 420, -28], [300, 520, 24], [-120, 640, 14], [180, -260, -18], [-300, -120, 32], [260, 300, -22], [40, 700, 9], [-200, 260, -12], [320, -60, 20]];
+    let n = 0;
+    for (let i = 0; i < 9; i++) {
+      const c = document.createElement("div");
+      c.className = "bw-ms"; c.id = "bw-m" + i;
+      c.style.left = COL[i % 3] + "px"; c.style.top = ROW[Math.floor(i / 3)] + "px";
+      let h = `<div class="bw-bg" id="bw-g${i}"><div class="f"></div></div>`;
+      SLOT.forEach(([x, y, w, hh], j) => {
+        h += `<div class="bw-ph" id="bw-p${i}-${j}" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px"><img src="assets/images/${IM[(i * 2 + j) % 6]}.webp" alt=""></div>`;
+      });
+      if (i < 6) h += `<div class="bw-lb" id="bw-l${i}">Sheet 0${i + 1}</div>`;
+      h += `<div class="bw-ok" id="bw-k${i}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>`;
+      c.innerHTML = h;
+      G.appendChild(c);
+    }
+    const tl = gsap.timeline({ paused: true });
+    // 21.06 the light breaks through
+    tl.fromTo("#bw-sweep", { x: 0, rotation: 20 }, { x: 2400, rotation: 20, duration: 0.9, ease: "power2.inOut" }, 0.0);
+    tl.fromTo("#bw-a", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.1);
+    tl.fromTo("#bw-b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 1.2);
+    tl.fromTo("#bw-c", { opacity: 0, scale: 1.3, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out", transformOrigin: "0% 50%" }, 2.5);
+    // Loose photos drift in chaos, then settle — sheet by sheet — into ordered album sheets
+    for (let i = 0; i < 9; i++) {
+      for (let j = 0; j < 3; j++) {
+        const [dx, dy, r] = SCAT[(i + j * 4) % 9];
+        tl.fromTo(`#bw-p${i}-${j}`, { x: dx, y: dy, rotation: r, scale: 1.5, opacity: 0 }, { x: dx * 0.9, y: dy * 0.9 - 40, rotation: r * 0.8, scale: 1.5, opacity: 0.9, duration: 2.2, ease: "sine.out" }, 0.3 + 0.03 * (i + j));
+        tl.to(`#bw-p${i}-${j}`, { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.55, ease: "power3.inOut" }, 2.55 + 0.05 * i);
+      }
+      tl.fromTo("#bw-g" + i, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.75 + 0.05 * i);
+    }
+    for (let i = 0; i < 6; i++) tl.fromTo("#bw-l" + i, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 3.1 + 0.06 * i);
+    for (let i = 0; i < 9; i++) tl.fromTo("#bw-k" + i, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, 3.4 + 0.055 * i);
+    tl.fromTo("#bw-grid", { y: 0 }, { y: -30, duration: 1.4, ease: "sine.inOut", immediateRender: false }, 3.0);
+    // Out (25.46)
+    tl.to(["#bw-t", "#bw-grid"], { opacity: 0, y: -60, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, 4.15);
+    window.__timelines["better"] = tl;
+  </script>
+</template>

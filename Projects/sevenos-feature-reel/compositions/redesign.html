@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
+    .rd-w { position: absolute; left: 120px; font-size: 116px; font-weight: 900; letter-spacing: -0.05em; line-height: 120px; white-space: nowrap; }
+    #rd-w0 { top: 300px; color: #fb7185; text-shadow: 0 0 40px rgba(244, 63, 94, 0.45); }
+    #rd-w1 { top: 420px; }
+    #rd-w2 { top: 540px; color: #fcd9a8; }
+    #rd-clock { position: absolute; left: 720px; top: 530px; width: 220px; height: 220px; border-radius: 50%; background: #f7f3ee; box-shadow: 0 0 0 10px #2a3140, 0 30px 70px rgba(0, 0, 0, 0.6); }
+    .rd-hand { position: absolute; left: 106px; border-radius: 4px; background: #1f2430; transform-origin: 50% 100%; }
+    #rd-hm { top: 30px; width: 8px; height: 80px; }
+    #rd-hh { top: 56px; width: 10px; height: 54px; background: #e11d48; }
+    #rd-hub { position: absolute; left: 98px; top: 98px; width: 24px; height: 24px; border-radius: 50%; background: #1f2430; }
+    .rd-tick { position: absolute; left: 107px; top: 12px; width: 6px; height: 18px; background: #9ca3af; transform-origin: 3px 98px; }
+    #rd-stack { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .rd-card { position: absolute; left: 190px; top: 760px; width: 700px; height: 380px; background: #fdfbf8; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+    .rd-card .p { position: absolute; overflow: hidden; }
+    .rd-card img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.55); }
+    .rd-tag { position: absolute; left: 18px; top: 18px; height: 54px; padding: 0 20px; border-radius: 12px; background: #e11d48; color: #fff; font-size: 30px; font-weight: 900; line-height: 54px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+    .rd-q { position: absolute; font-family: "Noto Sans Tamil", "Inter", sans-serif; font-weight: 700; font-size: 34px; line-height: 48px; padding: 18px 28px; border-radius: 30px; background: rgba(30, 36, 48, 0.95); border: 2px solid rgba(255, 255, 255, 0.12); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); white-space: nowrap; }
+    .rd-qm { position: absolute; font-size: 140px; font-weight: 900; color: rgba(251, 113, 133, 0.85); line-height: 140px; }
+  </style>
+  <div id="root" data-composition-id="redesign" data-width="1080" data-height="1920">
+    <div class="rd-w" id="rd-w0">Corrections.</div>
+    <div class="rd-w" id="rd-w1">Redesign.</div>
+    <div class="rd-w" id="rd-w2">Repeat.</div>
+    <div id="rd-clock" data-layout-ignore>
+      <div class="rd-tick" style="transform: rotate(0deg)"></div><div class="rd-tick" style="transform: rotate(90deg)"></div><div class="rd-tick" style="transform: rotate(180deg)"></div><div class="rd-tick" style="transform: rotate(270deg)"></div>
+      <div class="rd-hand" id="rd-hm"></div><div class="rd-hand" id="rd-hh"></div><div id="rd-hub"></div>
+    </div>
+
+    <div id="rd-stack" data-layout-allow-overlap></div>
+
+    <div class="rd-q" id="rd-q0" style="left: 120px; top: 780px" data-layout-allow-overlap>அந்த போட்டோ… இல்ல, இந்த போட்டோ</div>
+    <div class="rd-q" id="rd-q1" style="left: 120px; top: 930px" data-layout-allow-overlap>முன்னாடி இருந்த மாதிரியே மாத்துங்க</div>
+    <div class="rd-qm" id="rd-qa" style="left: 760px; top: 1060px" data-layout-ignore>?</div>
+    <div class="rd-qm" id="rd-qb" style="left: 130px; top: 1080px; font-size: 100px" data-layout-ignore>?</div>
+  </div>
+  <script>
+    // Album versions stack up: v1 … FINAL_2 (built deterministically)
+    const VERS = ["Redesign v2", "Redesign v3", "Redesign v4", "FINAL", "FINAL_2", "FINAL_FINAL"];
+    const IM = [["p1", "p5", "p4"], ["p5", "p1", "p6"], ["p4", "p6", "p1"], ["p6", "p4", "p5"], ["p1", "p6", "p5"], ["p5", "p4", "p1"]];
+    const stack = document.getElementById("rd-stack");
+    VERS.forEach((v, i) => {
+      const c = document.createElement("div");
+      c.className = "rd-card"; c.id = "rd-c" + i;
+      const [a, b, d] = IM[i];
+      c.innerHTML = `<div class="p" style="left:18px;top:18px;width:322px;height:344px"><img src="assets/images/${a}.webp" alt=""></div>` +
+        `<div class="p" style="left:360px;top:18px;width:322px;height:164px"><img src="assets/images/${b}.webp" alt=""></div>` +
+        `<div class="p" style="left:360px;top:198px;width:322px;height:164px"><img src="assets/images/${d}.webp" alt=""></div>` +
+        `<div class="rd-tag">${v}</div>`;
+      stack.appendChild(c);
+    });
+    const tl = gsap.timeline({ paused: true });
+    // 15.34 / 16.80 / 17.60 — each word slams in
+    const slam = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 1.7, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out", transformOrigin: "0% 50%" }, t);
+    slam("#rd-w0", 0.74); slam("#rd-w1", 2.2); slam("#rd-w2", 3.0);
+    tl.fromTo("#rd-w2", { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 3.3);
+    // The clock races
+    tl.fromTo("#rd-clock", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.2);
+    tl.fromTo("#rd-hm", { rotation: 0 }, { rotation: 360 * 9, duration: 6.2, ease: "power1.in" }, 0.2);
+    tl.fromTo("#rd-hh", { rotation: 30 }, { rotation: 30 + 360 * 0.75, duration: 6.2, ease: "power1.in" }, 0.2);
+    // Versions pile up
+    VERS.forEach((v, i) => {
+      const t = 0.3 + i * 0.55;
+      tl.fromTo("#rd-c" + i, { opacity: 0, y: -300, rotation: (i % 2 ? 9 : -9), scale: 1.2 }, { opacity: 1, y: i * 66, x: (i % 2 ? 14 : -14), rotation: (i % 2 ? 2 : -2) * (1 + i * 0.25), scale: 1, duration: 0.35, ease: "power3.in" }, t);
+    });
+    // 17.68–21.06: "we don't even understand the correction" — vague, contradictory feedback
+    tl.to("#rd-stack", { opacity: 0.35, filter: "blur(4px) saturate(0.3)", duration: 0.4 }, 3.9);
+    tl.to(["#rd-w0", "#rd-w1", "#rd-w2"], { opacity: 0.35, duration: 0.4 }, 3.9);
+    tl.fromTo("#rd-q0", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, 3.95);
+    tl.fromTo("#rd-q1", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, 4.55);
+    tl.fromTo("#rd-qa", { opacity: 0, scale: 0.3, rotation: -20 }, { opacity: 1, scale: 1, rotation: 12, duration: 0.35, ease: "back.out(3)" }, 5.0);
+    tl.fromTo("#rd-qb", { opacity: 0, scale: 0.3, rotation: 20 }, { opacity: 1, scale: 1, rotation: -10, duration: 0.35, ease: "back.out(3)" }, 5.25);
+    // Out (21.06): everything collapses into a dot of light
+    tl.to(["#rd-q0", "#rd-q1", "#rd-qa", "#rd-qb", "#rd-stack", "#rd-clock", "#rd-w0", "#rd-w1", "#rd-w2"], { opacity: 0, scale: 0.6, filter: "blur(16px)", duration: 0.3, ease: "power3.in" }, 6.16);
+    window.__timelines["redesign"] = tl;
+  </script>
+</template>

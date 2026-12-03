@@ -1,0 +1,98 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
+    #dz-a { position: absolute; left: 120px; top: 300px; width: 800px; font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 76px; white-space: nowrap; }
+    #dz-a i { font-family: "Playfair Display", serif; font-weight: 700; color: #fcd9a8; }
+    #dz-b { position: absolute; left: 120px; top: 296px; width: 800px; }
+    #dz-b1 { display: block; font-size: 100px; font-weight: 900; letter-spacing: -0.045em; line-height: 108px; white-space: nowrap; }
+    #dz-b2 { display: block; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 104px; line-height: 120px; color: #4ade80; text-shadow: 0 0 40px rgba(74, 222, 128, 0.4); white-space: nowrap; }
+    #dz-mon { position: absolute; left: 50px; top: 590px; width: 980px; height: 620px; border-radius: 26px; background: #05070c; box-shadow: 0 0 0 3px #2a3140, 0 60px 140px rgba(0, 0, 0, 0.7); }
+    #dz-scr { position: absolute; left: 16px; top: 16px; width: 948px; height: 588px; border-radius: 14px; background: #1a1e26; overflow: hidden; }
+    #dz-top { position: absolute; left: 0; top: 0; width: 948px; height: 46px; background: #232833; }
+    .dz-dot { position: absolute; top: 15px; width: 16px; height: 16px; border-radius: 50%; }
+    #dz-tools { position: absolute; left: 0; top: 46px; width: 70px; height: 542px; background: #20252f; }
+    .dz-tool { position: absolute; left: 18px; width: 34px; height: 34px; border-radius: 8px; background: #39404e; }
+    #dz-panel { position: absolute; right: 0; top: 46px; width: 150px; height: 542px; background: #20252f; }
+    .dz-lay { position: absolute; left: 14px; width: 122px; height: 40px; border-radius: 6px; background: #2d3340; }
+    #dz-spread { position: absolute; left: 100px; top: 86px; width: 668px; height: 334px; background: #fdfbf8; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+    .dz-slot { position: absolute; background: #e9e4dd; overflow: hidden; }
+    .dz-slot img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; filter: saturate(0.8); }
+    #dz-fold { position: absolute; left: 314px; top: 0; width: 40px; height: 334px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(60,40,30,0.25) 50%, rgba(0,0,0,0)); }
+    #dz-strip { position: absolute; left: 100px; top: 452px; width: 668px; height: 96px; }
+    .dz-th { position: absolute; top: 0; width: 120px; height: 96px; border-radius: 6px; overflow: hidden; }
+    .dz-th img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.8); }
+    #dz-bar { position: absolute; left: 100px; top: 432px; width: 668px; height: 8px; border-radius: 4px; background: #2d3340; overflow: hidden; }
+    #dz-fill { width: 668px; height: 8px; background: #4ade80; }
+    #dz-ok { position: absolute; left: 840px; top: 520px; width: 170px; height: 170px; border-radius: 50%; background: #16a34a; box-shadow: 0 20px 60px rgba(22, 163, 74, 0.55); display: flex; align-items: center; justify-content: center; }
+    #dz-stand { position: absolute; left: 470px; top: 1210px; width: 140px; height: 120px; background: linear-gradient(90deg, #1b2029, #2a3140, #1b2029); }
+    #dz-base { position: absolute; left: 330px; top: 1322px; width: 420px; height: 26px; border-radius: 13px; background: #2a3140; }
+    #dz-desk { position: absolute; left: 0; top: 1340px; width: 1080px; height: 580px; background: linear-gradient(180deg, #2a1f18, #120d0a); }
+    #dz-cam { position: absolute; left: 0; top: 1310px; width: 1080px; height: 610px; perspective: 1300px; }
+    #dz-alb { position: absolute; left: 190px; top: 120px; width: 700px; height: 350px; }
+    .dz-pg { position: absolute; top: 0; width: 350px; height: 350px; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6); }
+    .dz-pg img { position: absolute; left: 18px; top: 18px; width: 314px; height: 314px; object-fit: cover; filter: saturate(0.8); }
+  </style>
+  <div id="root" data-composition-id="design" data-width="1080" data-height="1920">
+    <div id="dz-a">Finally… <i>photos selected.</i></div>
+    <div id="dz-b"><span id="dz-b1">Album design</span><span id="dz-b2">completed!</span></div>
+
+    <div id="dz-desk" data-layout-ignore></div>
+    <div id="dz-cam" data-layout-ignore>
+      <div id="dz-alb">
+        <div class="dz-pg" style="left: 0; background: #fdfbf8"><img src="assets/images/p1.webp" style="object-position: 50% 30%" alt="" /></div>
+        <div class="dz-pg" style="left: 350px; background: #fdfbf8"><img src="assets/images/p5.webp" alt="" /></div>
+      </div>
+    </div>
+    <div id="dz-stand"></div><div id="dz-base"></div>
+    <div id="dz-mon">
+      <div id="dz-scr">
+        <div id="dz-top"><div class="dz-dot" style="left: 18px; background: #ef4444"></div><div class="dz-dot" style="left: 44px; background: #f59e0b"></div><div class="dz-dot" style="left: 70px; background: #22c55e"></div></div>
+        <div id="dz-tools"><div class="dz-tool" style="top: 24px"></div><div class="dz-tool" style="top: 76px"></div><div class="dz-tool" style="top: 128px"></div><div class="dz-tool" style="top: 180px"></div><div class="dz-tool" style="top: 232px"></div></div>
+        <div id="dz-panel"><div class="dz-lay" style="top: 20px"></div><div class="dz-lay" style="top: 70px"></div><div class="dz-lay" style="top: 120px"></div><div class="dz-lay" style="top: 170px"></div></div>
+        <div id="dz-spread">
+          <div class="dz-slot" style="left: 16px; top: 16px; width: 298px; height: 302px"><img id="dz-i0" src="assets/images/p1.webp" style="object-position: 50% 30%" alt="" /></div>
+          <div class="dz-slot" style="left: 354px; top: 16px; width: 298px; height: 145px"><img id="dz-i1" src="assets/images/p5.webp" alt="" /></div>
+          <div class="dz-slot" style="left: 354px; top: 173px; width: 144px; height: 145px"><img id="dz-i2" src="assets/images/p4.webp" alt="" /></div>
+          <div class="dz-slot" style="left: 508px; top: 173px; width: 144px; height: 145px"><img id="dz-i3" src="assets/images/p6.webp" style="object-position: 20% 50%" alt="" /></div>
+          <div id="dz-fold"></div>
+        </div>
+        <div id="dz-bar"><div id="dz-fill"></div></div>
+        <div id="dz-strip">
+          <div class="dz-th" style="left: 0"><img src="assets/images/p1.webp" alt="" /></div>
+          <div class="dz-th" style="left: 137px"><img src="assets/images/p5.webp" alt="" /></div>
+          <div class="dz-th" style="left: 274px"><img src="assets/images/p4.webp" alt="" /></div>
+          <div class="dz-th" style="left: 411px"><img src="assets/images/p6.webp" alt="" /></div>
+          <div class="dz-th" style="left: 548px"><img src="assets/images/p2.webp" alt="" /></div>
+        </div>
+      </div>
+      <div id="dz-ok"><svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#dz-fill", { scaleX: 0, transformOrigin: "0% 50%" }, 0);
+    tl.set("#dz-b", { opacity: 1 }, 0);
+    // 5.34 "finally, the photos are selected"
+    tl.fromTo("#dz-a", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.05);
+    tl.fromTo("#dz-mon", { opacity: 0, y: 160, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.0);
+    tl.fromTo(["#dz-stand", "#dz-base", "#dz-desk"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.05);
+    // Photos drop into the layout one by one
+    [0, 1, 2, 3].forEach((i) => {
+      tl.fromTo("#dz-i" + i, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 0.3 + i * 0.3);
+    });
+    tl.to("#dz-fill", { scaleX: 1, duration: 0.55, ease: "power2.inOut" }, 1.4);
+    // 7.22 "album design completed"
+    tl.to("#dz-a", { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 1.75);
+    tl.fromTo("#dz-b1", { opacity: 0, y: 50, rotationX: -70, transformPerspective: 700 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.4, ease: "expo.out" }, 1.9);
+    tl.fromTo("#dz-b2", { opacity: 0, scale: 1.4, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out", transformOrigin: "0% 50%" }, 2.35);
+    tl.fromTo("#dz-ok", { opacity: 0, scale: 0, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.4)" }, 1.95);
+    // The printed album on the desk
+    tl.fromTo("#dz-alb", { opacity: 0, y: 200, rotationX: 70 }, { opacity: 1, y: 0, rotationX: 52, duration: 0.7, ease: "power3.out" }, 0.4);
+    tl.fromTo("#dz-alb", { rotationZ: -3 }, { rotationZ: 2, duration: 3.2, ease: "sine.inOut" }, 0.4);
+    // Out: push into the album spread (corrections begin)
+    tl.to(["#dz-b", "#dz-ok"], { opacity: 0, y: -50, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, 3.45);
+    tl.to("#dz-mon", { scale: 1.25, y: -120, opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in" }, 3.4);
+    tl.to(["#dz-stand", "#dz-base", "#dz-desk", "#dz-cam"], { opacity: 0, duration: 0.3 }, 3.4);
+    window.__timelines["design"] = tl;
+  </script>
+</template>
