@@ -1,0 +1,118 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; }
+    .hl { position: absolute; left: 120px; top: 296px; width: 768px; }
+    .hl .a { display: block; font-size: 56px; font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; }
+    .hl .b { display: block; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 72px; line-height: 1.08; color: #06b6d4; text-shadow: 0 0 36px rgba(6, 182, 212, 0.4); }
+    #l-panel { position: absolute; left: 110px; top: 460px; width: 790px; height: 785px; border-radius: 28px; background: #f9f5f1; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45); }
+    #l-ui { position: absolute; inset: 0; color: #2a211c; }
+    #l-title { position: absolute; left: 140px; top: 482px; font-family: "Playfair Display", serif; font-size: 42px; line-height: 52px; }
+    #l-sub { position: absolute; left: 140px; top: 540px; font-size: 28px; color: #7d7168; }
+    .lab { position: absolute; left: 140px; font-size: 28px; color: #7d7168; line-height: 40px; }
+    .lab.strong { color: #2a211c; font-weight: 700; font-size: 30px; }
+    .val { position: absolute; left: 520px; width: 350px; height: 64px; border-radius: 14px; background: #fff; border: 2px solid #e6ddd3; font-size: 30px; font-weight: 700; display: flex; align-items: center; padding-left: 22px; }
+    .stack { position: relative; display: block; width: 300px; height: 40px; }
+    .stack span { position: absolute; left: 0; top: 0; line-height: 40px; white-space: nowrap; opacity: 0; }
+    .stack span.first { opacity: 1; }
+    .rule { position: absolute; left: 140px; width: 730px; height: 2px; background: #ebe3da; }
+    .step { position: absolute; top: 792px; width: 340px; height: 84px; border-radius: 18px; background: #fff; border: 2px solid #d9cfc4; }
+    .step .btn { position: absolute; top: 0; width: 84px; height: 80px; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; color: #5b3aa6; }
+    .step .btn.m { left: 0; border-right: 2px solid #ebe3da; }
+    .step .btn.p { right: 0; border-left: 2px solid #ebe3da; }
+    .step .num { position: absolute; left: 84px; top: 0; width: 168px; height: 80px; }
+    .step .num span { position: absolute; left: 0; top: 0; width: 168px; line-height: 80px; text-align: center; font-size: 48px; font-weight: 900; color: #5b3aa6; opacity: 0; }
+    .step .num span.first { opacity: 1; }
+    .flash { position: absolute; top: 0; width: 84px; height: 80px; background: rgba(91, 58, 166, 0.2); opacity: 0; }
+    .sheet { position: absolute; top: 1080px; width: 236px; height: 140px; border-radius: 18px; background: #fff; border: 2px solid #e6ddd3; padding: 18px 20px; }
+    .sheet b { display: block; font-size: 28px; font-weight: 700; color: #2a211c; line-height: 38px; }
+    .sheet span { display: block; font-size: 32px; font-weight: 900; color: #5b3aa6; line-height: 50px; }
+    #l-cur { position: absolute; left: 900px; top: 1100px; width: 60px; height: 60px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="limits" data-width="1080" data-height="1920">
+    <div id="l-h1" class="hl"><span class="a">How many photos</span><span class="b">in each sheet?</span></div>
+    <div id="l-h2" class="hl"><span class="a">Studio sets the</span><span class="b">min &amp; max.</span></div>
+
+    <div id="l-panel"></div>
+    <div id="l-ui">
+      <div id="l-title">Album settings</div>
+      <div id="l-sub">Premium Album · Portrait</div>
+
+      <div class="lab" style="top: 608px">Album size</div>
+      <div class="val" style="top: 596px">50 sheets</div>
+      <div class="rule" style="top: 684px"></div>
+
+      <div class="lab strong" style="top: 700px">Photos per sheet</div>
+      <div class="lab" style="top: 746px">Minimum</div>
+      <div class="lab" style="top: 746px; left: 530px">Maximum</div>
+      <div class="step" id="l-min" style="left: 140px">
+        <div class="btn m">–</div>
+        <div class="num"><span class="first" id="l-min1">1</span><span id="l-min2">2</span></div>
+        <div class="btn p">+</div>
+        <div class="flash" id="l-minfl" style="right: 0"></div>
+      </div>
+      <div class="step" id="l-max" style="left: 530px">
+        <div class="btn m">–</div>
+        <div class="num"><span class="first" id="l-max8">8</span><span id="l-max7">7</span><span id="l-max6">6</span></div>
+        <div class="btn p">+</div>
+        <div class="flash" id="l-maxfl" style="left: 0"></div>
+      </div>
+      <div class="rule" style="top: 900px"></div>
+
+      <div class="lab" style="top: 926px">Total selection</div>
+      <div class="val" style="top: 914px"><span class="stack"><span class="first" id="l-t400">Up to 400 photos</span><span id="l-t350">Up to 350 photos</span><span id="l-t300">Up to 300 photos</span></span></div>
+      <div class="lab" style="top: 1004px">Opening &amp; closing</div>
+      <div class="val" style="top: 992px">1 photo each</div>
+
+      <div class="sheet" id="l-s1" style="left: 140px"><b>Sheet 1</b><span id="l-s1v">2–6 photos</span></div>
+      <div class="sheet" id="l-s2" style="left: 387px"><b>Sheet 2</b><span id="l-s2v">2–6 photos</span></div>
+      <div class="sheet" id="l-s3" style="left: 634px"><b>Sheet 50</b><span id="l-s3v">2–6 photos</span></div>
+    </div>
+    <svg id="l-cur" viewBox="0 0 24 24" data-layout-ignore><path d="M4 2l16 9.5-7 1.6 4 7.4-3 1.5-4-7.4L4 19z" fill="#fff" stroke="#111827" stroke-width="1.4" stroke-linejoin="round" /></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#l-cur", { x: 80, y: 60, scale: 1, opacity: 0 }, 0);
+    tl.set(["#l-minfl", "#l-maxfl"], { opacity: 0 }, 0);
+    // "how many photos to select for which sheet" (15.48)
+    tl.fromTo("#l-h1 .a", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.0);
+    tl.fromTo("#l-h1 .b", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0.1);
+    tl.fromTo("#l-ui > div", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", stagger: 0.03 }, 0.05);
+
+    // Cursor arrives at the Minimum "+" and taps (18.06)
+    tl.fromTo("#l-cur", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.9);
+    tl.fromTo("#l-cur", { x: 80, y: 60 }, { x: -462, y: -266, duration: 0.55, ease: "power3.inOut" }, 1.9);
+    // Headline 2: "studio owners can configure" (17.96)
+    tl.to("#l-h1", { opacity: 0, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 2.33);
+    tl.fromTo("#l-h2 .a", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 2.48);
+    tl.fromTo("#l-h2 .b", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 2.56);
+
+    const tap = (t, fl) => {
+      tl.fromTo("#l-cur", { scale: 1 }, { scale: 0.82, duration: 0.07, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "20% 10%" }, t);
+      tl.fromTo(fl, { opacity: 0 }, { opacity: 1, duration: 0.07, yoyo: true, repeat: 1 }, t);
+    };
+    const swap = (from, to, t) => {
+      tl.to(from, { opacity: 0, y: -20, duration: 0.12, ease: "power2.in" }, t);
+      tl.fromTo(to, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.18, ease: "back.out(2.5)" }, t + 0.06);
+    };
+    tap(2.58, "#l-minfl");
+    swap("#l-min1", "#l-min2", 2.6);
+    // Then the Maximum "–", twice (18.56, 18.81)
+    tl.to("#l-cur", { x: -328, y: -266, duration: 0.35, ease: "power3.inOut" }, 2.72);
+    tap(3.08, "#l-maxfl");
+    swap("#l-max8", "#l-max7", 3.1);
+    swap("#l-t400", "#l-t350", 3.1);
+    tap(3.33, "#l-maxfl");
+    swap("#l-max7", "#l-max6", 3.35);
+    swap("#l-t350", "#l-t300", 3.35);
+    // Every sheet takes the new limits
+    ["#l-s1", "#l-s2", "#l-s3"].forEach((s, i) => {
+      tl.fromTo(s, { scale: 1, borderColor: "#e6ddd3" }, { scale: 1.06, borderColor: "#5b3aa6", duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 3.5 + i * 0.1);
+      tl.fromTo(s + "v", { opacity: 0.25 }, { opacity: 1, duration: 0.15 }, 3.5 + i * 0.1);
+    });
+    tl.to("#l-cur", { x: 200, y: 300, opacity: 0, duration: 0.4, ease: "power2.in" }, 3.6);
+
+    // Out on the same stage
+    tl.to(["#l-ui", "#l-h2"], { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in" }, 4.24);
+    window.__timelines["limits"] = tl;
+  </script>
+</template>

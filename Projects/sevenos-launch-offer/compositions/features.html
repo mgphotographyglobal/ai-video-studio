@@ -1,0 +1,200 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; }
+    .hl { position: absolute; left: 120px; top: 296px; width: 768px; }
+    .hl .a { display: block; font-size: 56px; font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; }
+    .hl .b { display: block; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 72px; line-height: 1.08; color: #06b6d4; text-shadow: 0 0 36px rgba(6, 182, 212, 0.4); }
+    #f-panel { position: absolute; left: 110px; top: 460px; width: 790px; height: 785px; border-radius: 28px; background: #f9f5f1; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45); }
+    .grp { position: absolute; inset: 0; color: #2a211c; }
+    .muted { color: #7d7168; }
+    /* a: rearrangement */
+    #fa-note { position: absolute; left: 140px; top: 482px; width: 730px; font-size: 28px; font-style: italic; color: #7d7168; line-height: 40px; }
+    .row { position: absolute; left: 126px; width: 758px; height: 160px; border-radius: 18px; background: #fff; border: 2px solid #ebe3da; }
+    .row .hd { position: absolute; left: 22px; top: 56px; width: 28px; height: 44px; }
+    .row .nm { position: absolute; left: 66px; top: 28px; font-family: "Playfair Display", serif; font-size: 38px; line-height: 48px; }
+    .row .st { position: absolute; left: 66px; top: 84px; font-size: 28px; color: #2f8a57; font-weight: 700; line-height: 40px; }
+    .thumb { position: absolute; left: 400px; top: 13px; width: 340px; height: 130px; display: flex; gap: 4px; border-radius: 8px; overflow: hidden; background: #fff; }
+    .thumb img { width: 168px; height: 130px; object-fit: cover; display: block; }
+    .thumb .blank { width: 168px; height: 130px; background: #f4efe9; }
+    /* b: PIN */
+    #fb-link { position: absolute; left: 170px; top: 496px; width: 670px; height: 64px; border-radius: 999px; background: #fff; border: 2px solid #e6ddd3; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 28px; font-weight: 600; color: #5b3aa6; }
+    #fb-title { position: absolute; left: 126px; top: 600px; width: 758px; text-align: center; font-family: "Playfair Display", serif; font-size: 56px; line-height: 70px; }
+    #fb-sub { position: absolute; left: 126px; top: 680px; width: 758px; text-align: center; font-size: 28px; color: #7d7168; line-height: 40px; }
+    .pin { position: absolute; top: 770px; width: 120px; height: 120px; border-radius: 20px; background: #fff; border: 3px solid #d9cfc4; }
+    .pin i { position: absolute; left: 44px; top: 44px; width: 32px; height: 32px; border-radius: 50%; background: #2a211c; }
+    #fb-btn { position: absolute; left: 229px; top: 940px; width: 552px; height: 96px; border-radius: 20px; background: #b9a8da; }
+    #fb-btn span { position: absolute; left: 0; top: 0; width: 552px; line-height: 96px; text-align: center; font-size: 34px; font-weight: 700; color: #fff; }
+    #fb-lock { position: absolute; left: 470px; top: 1070px; width: 70px; height: 70px; }
+    /* c: optimization */
+    #fc-img { position: absolute; left: 140px; top: 490px; width: 730px; height: 520px; border-radius: 18px; overflow: hidden; }
+    #fc-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+    #fc-tag { position: absolute; left: 160px; top: 510px; padding: 8px 18px; border-radius: 999px; background: rgba(17, 24, 39, 0.75); color: #fff; font-size: 28px; font-weight: 700; }
+    #fc-lab { position: absolute; left: 140px; top: 1040px; font-size: 30px; color: #7d7168; line-height: 50px; }
+    #fc-size { position: absolute; left: 520px; top: 1036px; width: 350px; text-align: right; font-size: 44px; font-weight: 900; color: #5b3aa6; line-height: 56px; }
+    #fc-bar { position: absolute; left: 140px; top: 1110px; width: 730px; height: 18px; border-radius: 9px; background: #ebe3da; overflow: hidden; }
+    #fc-fill { position: absolute; left: 0; top: 0; width: 730px; height: 18px; border-radius: 9px; background: linear-gradient(90deg, #5b3aa6, #06b6d4); }
+    #fc-note { position: absolute; left: 140px; top: 1150px; width: 730px; font-size: 28px; color: #2f8a57; font-weight: 700; line-height: 40px; }
+    /* d: downloads */
+    .opt { position: absolute; left: 126px; width: 758px; height: 120px; border-radius: 18px; background: #fff; border: 2px solid #ebe3da; }
+    .opt .t { position: absolute; left: 30px; top: 18px; font-size: 30px; font-weight: 700; line-height: 42px; }
+    .opt .s { position: absolute; left: 30px; top: 62px; font-size: 28px; color: #7d7168; line-height: 40px; }
+    #fd-tog { position: absolute; left: 610px; top: 28px; width: 120px; height: 64px; border-radius: 999px; background: #5b3aa6; }
+    #fd-knob { position: absolute; left: 6px; top: 6px; width: 52px; height: 52px; border-radius: 50%; background: #fff; }
+    #fd-state { position: absolute; left: 126px; top: 980px; width: 758px; height: 110px; }
+    #fd-state span { position: absolute; left: 0; top: 0; width: 758px; line-height: 110px; text-align: center; font-size: 40px; font-weight: 900; border-radius: 18px; }
+    #fd-on { background: #e6f4ec; color: #2f8a57; }
+    #fd-off { background: #2a211c; color: #fff; opacity: 0; }
+    /* e: review & submit */
+    #fe-title { position: absolute; left: 140px; top: 486px; font-family: "Playfair Display", serif; font-size: 48px; line-height: 60px; }
+    .chk { position: absolute; left: 140px; height: 60px; display: flex; align-items: center; gap: 22px; font-size: 30px; font-weight: 600; }
+    .box { position: relative; width: 48px; height: 48px; border-radius: 12px; border: 3px solid #5b3aa6; background: #fff; }
+    .box svg { position: absolute; left: 0; top: 0; width: 42px; height: 42px; opacity: 0; }
+    .box .fill { position: absolute; inset: 0; background: #5b3aa6; border-radius: 6px; opacity: 0; }
+    #fe-btn { position: absolute; left: 140px; top: 846px; width: 730px; height: 96px; border-radius: 20px; background: #4a2a1e; color: #fff; font-size: 34px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    #fe-done { position: absolute; left: 140px; top: 980px; width: 730px; height: 240px; border-radius: 22px; background: #fff; border: 3px solid #2f8a57; box-shadow: 0 20px 50px rgba(42, 33, 28, 0.18); }
+    #fe-ok { position: absolute; left: 325px; top: 24px; width: 80px; height: 80px; border-radius: 50%; background: #e6f4ec; display: flex; align-items: center; justify-content: center; }
+    #fe-done b { position: absolute; left: 0; top: 116px; width: 730px; text-align: center; font-family: "Playfair Display", serif; font-weight: 400; font-size: 46px; line-height: 58px; }
+    #fe-done span { position: absolute; left: 0; top: 176px; width: 730px; text-align: center; font-size: 28px; color: #7d7168; line-height: 40px; }
+  </style>
+  <div id="root" data-composition-id="features" data-width="1080" data-height="1920">
+    <div id="f-h1" class="hl"><span class="a">Sheet</span><span class="b">rearrangement.</span></div>
+    <div id="f-h2" class="hl"><span class="a">PIN</span><span class="b">protection.</span></div>
+    <div id="f-h3" class="hl"><span class="a">Photo</span><span class="b">optimization.</span></div>
+    <div id="f-h4" class="hl"><span class="a">Download</span><span class="b">control.</span></div>
+    <div id="f-h5" class="hl"><span class="a">Review, submit</span><span class="b">&amp; much more.</span></div>
+
+    <div id="f-panel"></div>
+
+    <div class="grp" id="f-ga">
+      <div id="fa-note">Drag sheets to reorder the album story</div>
+      <div class="row" id="fa-r0" style="top: 536px">
+        <svg class="hd" viewBox="0 0 10 16"><g fill="#c9bdb1"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></g></svg>
+        <div class="nm">Opening page</div><div class="st">1 photo · Fixed</div>
+        <div class="thumb"><div class="blank"></div><img src="assets/images/p6.webp" style="object-position: 70% 50%" alt="" /></div>
+      </div>
+      <div class="row" id="fa-r1" style="top: 712px">
+        <svg class="hd" viewBox="0 0 10 16"><g fill="#c9bdb1"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></g></svg>
+        <div class="nm">Sheet 1</div><div class="st">3 photos · Ready</div>
+        <div class="thumb"><img src="assets/images/p1.webp" style="object-position: 50% 30%" alt="" /><img src="assets/images/p3.webp" style="object-position: 50% 25%" alt="" /></div>
+      </div>
+      <div class="row" id="fa-r2" style="top: 888px">
+        <svg class="hd" viewBox="0 0 10 16"><g fill="#c9bdb1"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></g></svg>
+        <div class="nm">Sheet 2</div><div class="st">3 photos · Ready</div>
+        <div class="thumb" id="fa-t2"><img src="assets/images/p4.webp" alt="" /><img src="assets/images/p6.webp" style="object-position: 15% 50%" alt="" /></div>
+      </div>
+      <div class="row" id="fa-r3" style="top: 1064px">
+        <svg class="hd" viewBox="0 0 10 16"><g fill="#c9bdb1"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></g></svg>
+        <div class="nm">Sheet 3</div><div class="st">3 photos · Ready</div>
+        <div class="thumb" id="fa-t3"><img src="assets/images/p2.webp" style="object-position: 50% 40%" alt="" /><img src="assets/images/p5.webp" style="object-position: 70% 50%" alt="" /></div>
+      </div>
+    </div>
+
+    <div class="grp" id="f-gb">
+      <div id="fb-link">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></svg>
+        gallery.sevenos.app/s/sample-link
+      </div>
+      <div id="fb-title">Enter your PIN</div>
+      <div id="fb-sub">This sample gallery is PIN-protected</div>
+      <div class="pin" id="fb-p0" style="left: 229px"><i id="fb-d0"></i></div>
+      <div class="pin" id="fb-p1" style="left: 373px"><i id="fb-d1"></i></div>
+      <div class="pin" id="fb-p2" style="left: 517px"><i id="fb-d2"></i></div>
+      <div class="pin" id="fb-p3" style="left: 661px"><i id="fb-d3"></i></div>
+      <div id="fb-btn"><span id="fb-b1">Open gallery</span><span id="fb-b2" style="opacity: 0">Unlocked</span></div>
+      <svg id="fb-lock" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path id="fb-shackle" d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+    </div>
+
+    <div class="grp" id="f-gc">
+      <div id="fc-img"><img src="assets/images/p3.webp" alt="" /></div>
+      <div id="fc-tag">Wedding Collection · IMG_0412</div>
+      <div id="fc-lab">File size</div>
+      <div id="fc-size">24.6 MB</div>
+      <div id="fc-bar"><div id="fc-fill"></div></div>
+      <div id="fc-note">Fast-loading gallery · originals untouched</div>
+    </div>
+
+    <div class="grp" id="f-gd">
+      <div class="opt" style="top: 500px">
+        <div class="t">Allow client downloads</div><div class="s">Per gallery, per link</div>
+        <div id="fd-tog"><div id="fd-knob"></div></div>
+      </div>
+      <div class="opt" style="top: 640px"><div class="t">Download quality</div><div class="s">Optimized copies or originals</div></div>
+      <div class="opt" style="top: 780px"><div class="t">Link expiry</div><div class="s">You decide when access ends</div></div>
+      <div id="fd-state"><span id="fd-on">Downloads ON</span><span id="fd-off">Downloads OFF</span></div>
+    </div>
+
+    <div class="grp" id="f-ge">
+      <div id="fe-title">Review &amp; confirm</div>
+      <div class="chk" style="top: 574px"><div class="box"><div class="fill" id="fe-f0"></div><svg id="fe-c0" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>Photos reviewed</div>
+      <div class="chk" style="top: 656px"><div class="box"><div class="fill" id="fe-f1"></div><svg id="fe-c1" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>Sheet order confirmed</div>
+      <div class="chk" style="top: 738px"><div class="box"><div class="fill" id="fe-f2"></div><svg id="fe-c2" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>Ready to submit</div>
+      <div id="fe-btn">Confirm &amp; Submit Selection</div>
+      <div id="fe-done">
+        <div id="fe-ok"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2F8A57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+        <b>Selection submitted</b>
+        <span>Sent straight to your studio</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const $ = (s) => document.querySelector(s);
+    const heads = ["#f-h1", "#f-h2", "#f-h3", "#f-h4", "#f-h5"];
+    const groups = ["#f-ga", "#f-gb", "#f-gc", "#f-gd", "#f-ge"];
+    const starts = [0.0, 1.18, 2.18, 3.48, 4.16]; // 19.92 Sheet rearrangement · 21.10 PIN · 22.10 optimization · 23.40 download · 24.08 "and many more"
+    heads.forEach((h, i) => {
+      const t = starts[i];
+      tl.fromTo(h + " .a", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, t);
+      tl.fromTo(h + " .b", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, t + 0.06);
+      tl.fromTo(groups[i], { opacity: 0, filter: "blur(10px)", scale: 0.98 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.18, ease: "power2.out" }, t);
+      if (i < 4) {
+        const e = starts[i + 1] - 0.13;
+        tl.to([h, groups[i]], { opacity: 0, filter: "blur(10px)", duration: 0.13, ease: "power2.in" }, e);
+      }
+    });
+
+    // a: Sheet 3 is dragged above Sheet 2
+    tl.fromTo("#fa-r3", { borderColor: "#ebe3da" }, { borderColor: "#5b3aa6", duration: 0.12 }, 0.3);
+    tl.fromTo("#fa-t3", { scale: 1, boxShadow: "0 0 0 rgba(0,0,0,0)" }, { scale: 1.06, boxShadow: "0 18px 36px rgba(42,33,28,0.35)", duration: 0.15, ease: "power2.out" }, 0.3);
+    tl.fromTo("#fa-t3", { y: 0 }, { y: -176, duration: 0.45, ease: "power3.inOut" }, 0.42);
+    tl.fromTo("#fa-t2", { y: 0 }, { y: 176, duration: 0.45, ease: "power3.inOut" }, 0.42);
+    tl.to("#fa-t3", { scale: 1, boxShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.15, ease: "power2.out" }, 0.88);
+    tl.to("#fa-r3", { borderColor: "#ebe3da", duration: 0.12 }, 0.88);
+    tl.fromTo("#fa-r2", { borderColor: "#ebe3da" }, { borderColor: "#5b3aa6", duration: 0.12, yoyo: true, repeat: 1 }, 0.88);
+
+    // b: four PIN digits, then the gallery unlocks
+    [1.44, 1.58, 1.72, 1.86].forEach((t, i) => {
+      tl.fromTo("#fb-d" + i, { scale: 0 }, { scale: 1, duration: 0.12, ease: "back.out(3)" }, t);
+      tl.fromTo("#fb-p" + i, { borderColor: "#d9cfc4" }, { borderColor: "#5b3aa6", duration: 0.08 }, t);
+    });
+    tl.to("#fb-btn", { backgroundColor: "#5b3aa6", duration: 0.12 }, 1.92);
+    tl.to("#fb-b1", { opacity: 0, duration: 0.08 }, 1.96);
+    tl.to("#fb-b2", { opacity: 1, duration: 0.1 }, 1.98);
+    tl.fromTo("#fb-shackle", { y: 0 }, { y: -3, duration: 0.15, ease: "back.out(3)" }, 1.96);
+
+    // c: the upload is optimized for fast viewing
+    const sz = { v: 24.6 };
+    tl.fromTo(sz, { v: 24.6 }, { v: 1.8, duration: 0.8, ease: "power3.inOut", onUpdate: () => { $("#fc-size").textContent = sz.v.toFixed(1) + " MB"; } }, 2.4);
+    tl.fromTo("#fc-fill", { scaleX: 1 }, { scaleX: 0.075, duration: 0.8, ease: "power3.inOut", transformOrigin: "0% 50%" }, 2.4);
+    tl.fromTo("#fc-img img", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 2.18);
+    tl.fromTo("#fc-note", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 3.05);
+
+    // d: downloads switched off with one tap (23.69)
+    tl.fromTo("#fd-knob", { x: 56 }, { x: 0, duration: 0.18, ease: "power3.inOut" }, 3.77);
+    tl.fromTo("#fd-tog", { backgroundColor: "#5b3aa6" }, { backgroundColor: "#c9bdb1", duration: 0.18 }, 3.77);
+    tl.to("#fd-on", { opacity: 0, duration: 0.1 }, 3.8);
+    tl.fromTo("#fd-off", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 3.82);
+
+    // e: final review, confirm and submit
+    [4.3, 4.45, 4.6].forEach((t, i) => {
+      tl.fromTo("#fe-f" + i, { opacity: 0 }, { opacity: 1, duration: 0.1 }, t);
+      tl.fromTo("#fe-c" + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, t);
+    });
+    tl.fromTo("#fe-btn", { scale: 1 }, { scale: 0.95, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 1 }, 4.87);
+    tl.fromTo("#fe-done", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 5.02);
+
+    // Out: the whole app steps back to make room for Google Drive
+    tl.to(["#f-panel", "#f-ge", "#f-h5"], { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 5.76);
+    window.__timelines["features"] = tl;
+  </script>
+</template>
