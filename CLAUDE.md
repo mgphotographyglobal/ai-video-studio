@@ -88,5 +88,7 @@ JPG and view it). Report exactly what was verified; say plainly what wasn't.
 - Whisper Tamil: `Scripts/subtitles.sh` relaxes the compression-ratio filter (Tamil text otherwise gets
   silently dropped). `small` is the default; use `--model medium` or `large-v3` for client deliverables
   (slower on CPU: ~1–3× real time for small, much slower for large) and have a Tamil speaker proofread.
-- Share finished renders with the person via a GitHub Release on this private repo
-  (`gh api` upload) or a private claude.ai artifact — never a public link.
+- Deliver finished renders as a private claude.ai artifact page: publish a small player page with
+  `capabilities: {assets: {}, downloads: true}`, upload the MP4 with the Artifact tool (`asset: true`,
+  ≤ 20 MB) and point a `<video>` at the returned `/_blob/<id>` URL. Never a public link.
+  (GitHub Releases are refused for Claude cloud sessions; don't commit MP4s.)

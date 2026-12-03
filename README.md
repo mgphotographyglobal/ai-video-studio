@@ -71,7 +71,8 @@ Projects/   HyperFrames projects               Scripts/   setup, verify, workflo
 
 - CPU only: Whisper `small` ≈ 1–3× real time; `large-v3` is much slower. HyperFrames ~8 s of render per second of 1080p video.
 - No persistent disk: everything not committed is lost when the container is reclaimed — renders are
-  delivered as GitHub Release assets or private links; originals stay on your devices / storage.
+  delivered as private claude.ai pages (video + save button); originals stay on your devices / storage.
+- GitHub Releases can't be created from Claude cloud sessions (HTTP 403), so videos aren't attached there.
 - No live browser preview from your phone (the HyperFrames Studio preview is `localhost` in the container).
 - YouTube and some sites block datacenter IPs; upload those files yourself.
 - No bundled music or AI voice/music APIs (paid services are off unless you approve them).
