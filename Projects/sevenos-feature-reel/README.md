@@ -59,3 +59,14 @@ Media (`vo.wav`, `music.wav`, MP4s) is git-ignored; inputs live in `Input/featur
 - Music is an original synthesised bed, not a library track; replaceable by any licensed track via `tools/finish.sh`.
 - Tamil on-screen client messages are written to match the VO; have a Tamil speaker proofread before publishing.
 - The SevenOS logo animation shows the "SevenOS" lockup; the "SevenOS Gallery" lockup is the supplied still logo. Neither was altered.
+
+## QA (final MP4 `Output/feature-reel/sevenos-gallery-sheet-by-sheet-reel-1080x1920.mp4`, sha256 c798e196…)
+| Check | Result |
+|---|---|
+| ffprobe | H.264 High, yuv420p, 1080×1920, 30 fps, 1440 frames, 48.000 s; AAC LC 48 kHz stereo ~192 kb/s; 16.8 MB; moov before mdat (fast start) |
+| Full decode | `ffmpeg -v error -f null` → no errors |
+| Loudness (ebur128) | −14.0 LUFS integrated, LRA 2.4 LU, true peak −2.3 dBTP |
+| VO sync | cross-correlation vs. original MP3: 0.0 ms at 5 / 20 / 30 / 40 s (corr 0.96–0.99) |
+| Music | present: −28 LUFS in the VO-free tail 46–48 s, ducked under the voice elsewhere |
+| HyperFrames check | 0 errors, 0 safe-zone findings (Reels); remaining warnings are fast UI counters (`line_unread`) and benign media/audio notices |
+| Visual | 12 frames from the final MP4 at full size + 4 at 390 px phone width inspected |
