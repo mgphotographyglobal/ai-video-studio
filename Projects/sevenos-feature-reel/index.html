@@ -19,6 +19,7 @@
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0c1017; }
       #root { width: 100%; height: 100%; font-family: "Inter", sans-serif; }
+      #grain { position: absolute; left: -96px; top: -96px; width: 1272px; height: 2112px; background-image: url("assets/images/grain.png"); background-size: 512px 512px; mix-blend-mode: overlay; opacity: 0.22; pointer-events: none; z-index: 100; }
     </style>
   </head>
   <body>
@@ -53,6 +54,9 @@
       <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html"
         data-start="43.36" data-duration="4.64" data-track-index="1" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index: 10"></div>
+
+      <!-- Paper/film grain over everything (reference look): stronger in the muted pain section -->
+      <div id="grain" data-layout-ignore></div>
 
       <!-- Master clock: the client's original Tamil voice-over, untouched (only decoded to WAV) -->
       <audio id="vo" class="clip" src="assets/audio/vo.wav" data-start="0" data-duration="46.08" data-track-index="10" data-volume="1"></audio>
@@ -108,6 +112,11 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
+      // Grain jitter: 8 deterministic positions per second (seeded LCG, no Math.random)
+      let seed = 12345;
+      const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+      for (let i = 0; i < 48 * 8; i++) tl.set("#grain", { x: Math.round(rnd() * 96 - 48), y: Math.round(rnd() * 96 - 48) }, i / 8);
+      tl.to("#grain", { opacity: 0.1, duration: 1.0, ease: "power2.inOut" }, 21.0);
       window.__timelines["main"] = tl;
     </script>
   </body>

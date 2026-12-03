@@ -1,17 +1,22 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
-    #rv-sol { position: absolute; left: 120px; top: 300px; width: 768px; text-align: center; font-size: 60px; font-weight: 900; letter-spacing: -0.03em; line-height: 72px; white-space: nowrap; }
-    #rv-sol i { font-family: "Playfair Display", serif; font-weight: 700; color: #67e8f9; }
-    #rv-orbit { position: absolute; inset: 0; }
-    .rv-fl { position: absolute; width: 230px; height: 124px; border-radius: 5px; background: #fdfbf8; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5); overflow: hidden; }
-    .rv-fl .p { position: absolute; overflow: hidden; }
-    .rv-fl img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    #rv-burst { position: absolute; left: 140px; top: 360px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(165, 243, 252, 0.9) 0%, rgba(6, 182, 212, 0.45) 30%, rgba(37, 99, 235, 0) 70%); opacity: 0; }
-    #rv-ring { position: absolute; left: 190px; top: 370px; width: 700px; height: 700px; border-radius: 50%; border: 6px solid rgba(103, 232, 249, 0.8); opacity: 0; }
-    #rv-sq { position: absolute; left: 220px; top: 400px; width: 640px; height: 640px; border-radius: 56px; background: #f9fafb; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4), 0 50px 120px rgba(0, 0, 0, 0.55), 0 0 120px rgba(6, 182, 212, 0.35); overflow: hidden; }
-    #rv-vw { position: absolute; left: 0; top: 0; width: 640px; height: 640px; }
-    #rv-vid { position: absolute; left: 0; top: 0; width: 640px; height: 640px; object-fit: cover; }
+    #rv-lead { position: absolute; left: 120px; top: 296px; width: 768px; text-align: center; font-size: 40px; font-weight: 600; letter-spacing: -0.01em; line-height: 48px; color: #bcd3ea; white-space: nowrap; }
+    #rv-big { position: absolute; left: 120px; top: 340px; width: 768px; text-align: center; font-size: 132px; font-weight: 900; letter-spacing: -0.055em; line-height: 150px; white-space: nowrap; }
+    #rv-frame { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .rv-half { position: absolute; top: 500px; width: 280px; height: 700px; overflow: hidden; background: #fff; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55); }
+    .rv-half img { position: absolute; top: 14px; width: 532px; height: 672px; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.1); }
+    #rv-hl { left: 260px; }
+    #rv-hl img { left: 14px; }
+    #rv-hr { left: 540px; }
+    #rv-hr img { left: -266px; }
+    #rv-lines { position: absolute; left: 0; top: 0; overflow: visible; }
+    #rv-lines line { stroke: rgba(165, 243, 252, 0.85); stroke-width: 3; stroke-dasharray: 520; stroke-dashoffset: 520; }
+    #rv-burst { position: absolute; left: 140px; top: 440px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(165, 243, 252, 0.9) 0%, rgba(6, 182, 212, 0.45) 30%, rgba(37, 99, 235, 0) 70%); opacity: 0; }
+    #rv-ring { position: absolute; left: 190px; top: 490px; width: 700px; height: 700px; border-radius: 50%; border: 6px solid rgba(103, 232, 249, 0.8); opacity: 0; }
+    #rv-sq { position: absolute; left: 260px; top: 560px; width: 560px; height: 560px; border-radius: 50px; background: #f9fafb; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4), 0 50px 120px rgba(0, 0, 0, 0.55), 0 0 120px rgba(6, 182, 212, 0.35); overflow: hidden; }
+    #rv-vw { position: absolute; left: 0; top: 0; width: 560px; height: 560px; }
+    #rv-vid { position: absolute; left: 0; top: 0; width: 560px; height: 560px; object-fit: cover; }
     #rv-card { position: absolute; left: 150px; top: 420px; width: 780px; height: 390px; border-radius: 44px; background: #ffffff; overflow: hidden; box-shadow: 0 50px 120px rgba(0, 0, 0, 0.5), 0 0 120px rgba(6, 182, 212, 0.35); opacity: 0; }
     #rv-logo { position: absolute; left: 20px; top: 10px; width: 740px; height: 370px; object-fit: contain; }
     #rv-shine { position: absolute; top: -50%; left: 0; width: 180px; height: 200%; background: linear-gradient(90deg, rgba(6, 182, 212, 0), rgba(6, 182, 212, 0.3), rgba(6, 182, 212, 0)); }
@@ -23,14 +28,13 @@
     .rv-pg img { position: absolute; left: 20px; top: 20px; width: 360px; height: 360px; object-fit: cover; }
   </style>
   <div id="root" data-composition-id="reveal" data-width="1080" data-height="1920">
-    <div id="rv-orbit" data-layout-ignore>
-      <div class="rv-fl" id="rv-o0" style="left: 40px; top: 520px"><div class="p" style="left:8px;top:8px;width:100px;height:108px"><img src="assets/images/p1.webp" alt="" /></div><div class="p" style="left:122px;top:8px;width:100px;height:108px"><img src="assets/images/p5.webp" alt="" /></div></div>
-      <div class="rv-fl" id="rv-o1" style="left: 810px; top: 470px"><div class="p" style="left:8px;top:8px;width:100px;height:108px"><img src="assets/images/p4.webp" alt="" /></div><div class="p" style="left:122px;top:8px;width:100px;height:108px"><img src="assets/images/p6.webp" alt="" /></div></div>
-      <div class="rv-fl" id="rv-o2" style="left: 60px; top: 1010px"><div class="p" style="left:8px;top:8px;width:100px;height:108px"><img src="assets/images/p2.webp" alt="" /></div><div class="p" style="left:122px;top:8px;width:100px;height:108px"><img src="assets/images/p3.webp" alt="" /></div></div>
-      <div class="rv-fl" id="rv-o3" style="left: 790px; top: 980px"><div class="p" style="left:8px;top:8px;width:100px;height:108px"><img src="assets/images/p5.webp" alt="" /></div><div class="p" style="left:122px;top:8px;width:100px;height:108px"><img src="assets/images/p1.webp" alt="" /></div></div>
-      <div class="rv-fl" id="rv-o4" style="left: 425px; top: 1150px"><div class="p" style="left:8px;top:8px;width:100px;height:108px"><img src="assets/images/p6.webp" alt="" /></div><div class="p" style="left:122px;top:8px;width:100px;height:108px"><img src="assets/images/p4.webp" alt="" /></div></div>
+    <div id="rv-frame" data-layout-ignore>
+      <svg id="rv-lines" width="1080" height="1920" viewBox="0 0 1080 1920"><line x1="140" y1="500" x2="540" y2="840"/><line x1="140" y1="1200" x2="540" y2="840"/><line x1="940" y1="500" x2="540" y2="840"/><line x1="940" y1="1200" x2="540" y2="840"/></svg>
+      <div class="rv-half" id="rv-hl"><img src="assets/images/p1.webp" alt="" /></div>
+      <div class="rv-half" id="rv-hr"><img src="assets/images/p1.webp" alt="" /></div>
     </div>
-    <div id="rv-sol">The <i>solution</i> is here.</div>
+    <div id="rv-lead">For this problem, we built a</div>
+    <div id="rv-big">solution.</div>
     <div id="rv-burst" data-layout-ignore></div>
     <div id="rv-ring" data-layout-ignore></div>
     <div id="rv-sq" data-layout-allow-overlap>
@@ -48,15 +52,17 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // 33.04 "for exactly this problem…" — album sheets orbit inward
-    const O = [[300, 120], [-300, 160], [320, -200], [-300, -160], [0, -360]];
-    O.forEach(([dx, dy], i) => {
-      tl.fromTo("#rv-o" + i, { opacity: 0, scale: 0.6, rotation: (i % 2 ? 14 : -14) }, { opacity: 0.85, scale: 1, rotation: (i % 2 ? 6 : -6), duration: 0.5, ease: "power3.out" }, 0.05 + 0.08 * i);
-      tl.to("#rv-o" + i, { x: dx, y: dy, scale: 0.2, opacity: 0, rotation: 0, duration: 0.6, ease: "power3.in" }, 1.25 + 0.04 * i);
-    });
-    // 34.20 "…we brought a solution"
-    tl.fromTo("#rv-sol", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 1.16);
-    tl.to("#rv-sol", { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 2.6);
+    // 33.04 "for exactly this problem…" — one wedding frame, black & white
+    tl.fromTo("#rv-frame", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0.0);
+    tl.fromTo("#rv-lead", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+    // 34.20 "…we brought a solution": small words, then one huge word
+    tl.fromTo("#rv-big", { opacity: 0, scale: 1.5, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 1.16);
+    // The frame splits open; thin lines lead from its edges to what was inside
+    tl.to("#rv-hl", { x: -400, duration: 0.6, ease: "power3.inOut" }, 1.5);
+    tl.to("#rv-hr", { x: 400, duration: 0.6, ease: "power3.inOut" }, 1.5);
+    tl.to("#rv-lines line", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out", stagger: 0.05 }, 1.85);
+    tl.to(["#rv-lead", "#rv-big"], { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 3.2);
+    tl.to("#rv-frame", { opacity: 0, duration: 0.35, ease: "power2.in" }, 3.3);
     // Light burst, the official logo animation plays inside a clean card (35.84 "SevenOS")
     tl.fromTo("#rv-burst", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1.2, duration: 0.5, ease: "power2.out" }, 1.7);
     tl.to("#rv-burst", { opacity: 0.35, scale: 1, duration: 0.8, ease: "power2.inOut" }, 2.2);
