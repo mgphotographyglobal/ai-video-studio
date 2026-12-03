@@ -1,0 +1,4 @@
+# Python tools for the AI Video Studio (installed into .venv by Scripts/setup.sh)
+# torch is installed first from the CPU-only index (no CUDA in Claude cloud containers).
+openai-whisper==20250625
+yt-dlp[default]==2026.11.23

@@ -1,0 +1,82 @@
+<!doctype html>
+<html
+  lang="en"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"navy","type":"color","label":"Navy ground","default":"#080F20"},
+    {"id":"cyan","type":"color","label":"Cyan accent","default":"#06B6D4"},
+    {"id":"blue","type":"color","label":"Brand blue","default":"#2563EB"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --navy: #080f20;
+        --cyan: #06b6d4;
+        --blue: #2563eb;
+        --ink: #ffffff;
+        --font-display: "Inter", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--navy);
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        font-family: var(--font-display);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="backdrop" data-composition-id="backdrop" data-composition-src="compositions/backdrop.html"
+        data-start="0" data-duration="15" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 1"></div>
+
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="2.7" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+
+      <div id="share" data-composition-id="share" data-composition-src="compositions/share.html"
+        data-start="2.7" data-duration="2.9" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 3"></div>
+
+      <div id="select" data-composition-id="select" data-composition-src="compositions/select.html"
+        data-start="5.6" data-duration="3.1" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 4"></div>
+
+      <div id="pin" data-composition-id="pin" data-composition-src="compositions/pin.html"
+        data-start="8.7" data-duration="2.5" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 5"></div>
+
+      <div id="offer" data-composition-id="offer" data-composition-src="compositions/offer.html"
+        data-start="11.2" data-duration="3.8" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 6"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

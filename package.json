@@ -1,0 +1,13 @@
+{
+  "name": "ai-video-studio",
+  "private": true,
+  "description": "Personal AI Video Studio: HyperFrames + FFmpeg + Whisper + yt-dlp",
+  "engines": { "node": ">=22.19.0" },
+  "scripts": {
+    "hf": "hyperframes",
+    "doctor": "hyperframes doctor"
+  },
+  "devDependencies": {
+    "hyperframes": "0.10.10"
+  }
+}

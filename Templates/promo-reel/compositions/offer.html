@@ -1,0 +1,153 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #fff;
+    }
+    #off-just {
+      position: absolute;
+      left: 150px;
+      top: 300px;
+      width: 780px;
+      text-align: center;
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #e2e8f0;
+    }
+    #off-price {
+      position: absolute;
+      left: 150px;
+      top: 385px;
+      width: 780px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      font-size: 240px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      height: 250px;
+    }
+    #off-rupee {
+      display: inline-block;
+      font-size: 170px;
+      margin-top: 34px;
+      margin-right: 8px;
+      color: #06b6d4;
+    }
+    .off-digit {
+      display: inline-block;
+      height: 240px;
+      overflow: hidden;
+    }
+    .off-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .off-col span {
+      display: block;
+      height: 240px;
+      line-height: 240px;
+    }
+    #off-month {
+      position: absolute;
+      left: 150px;
+      top: 650px;
+      width: 780px;
+      text-align: center;
+      font-size: 60px;
+      font-weight: 900;
+      color: #06b6d4;
+      letter-spacing: 0.02em;
+    }
+    #off-card {
+      position: absolute;
+      left: 240px;
+      top: 790px;
+      width: 600px;
+      height: 300px;
+      border-radius: 36px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #off-card img {
+      width: 560px;
+      height: 280px;
+      object-fit: contain;
+      display: block;
+    }
+    #off-shine {
+      position: absolute;
+      top: -50%;
+      left: 0;
+      width: 140px;
+      height: 200%;
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0), rgba(6, 182, 212, 0.35), rgba(6, 182, 212, 0));
+    }
+    #off-url {
+      position: absolute;
+      left: 230px;
+      top: 1134px;
+      width: 620px;
+      height: 104px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+      box-shadow: 0 20px 60px rgba(6, 182, 212, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+  </style>
+  <div id="root" data-composition-id="offer" data-width="1080" data-height="1920">
+    <div id="off-just">Just</div>
+    <div id="off-price" data-layout-allow-overflow>
+      <span id="off-rupee">₹</span>
+      <span class="off-digit" id="off-d1"><span class="off-col" data-layout-ignore><span>1</span><span>8</span><span>3</span><span>7</span><span>5</span></span></span>
+      <span class="off-digit" id="off-d2"><span class="off-col" data-layout-ignore><span>4</span><span>2</span><span>6</span><span>0</span><span>7</span><span>3</span><span>9</span></span></span>
+      <span class="off-digit" id="off-d3"><span class="off-col" data-layout-ignore><span>7</span><span>1</span><span>5</span><span>2</span><span>8</span><span>4</span><span>6</span><span>0</span><span>9</span></span></span>
+    </div>
+    <div id="off-month">/month</div>
+    <div id="off-card">
+      <img src="assets/images/logo-gallery.jpg" alt="SevenOS Gallery" />
+      <div id="off-shine"></div>
+    </div>
+    <div id="off-url">
+      www.sevenos.app
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 240;
+    tl.fromTo("#off-just", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.2);
+    tl.fromTo("#off-rupee", { opacity: 0, x: -40, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.3);
+    // Slot-machine digits roll and land on 5-9-9
+    tl.fromTo("#off-d1 .off-col", { y: 0 }, { y: -D * 4, duration: 0.7, ease: "power4.out" }, 0.3);
+    tl.fromTo("#off-d2 .off-col", { y: 0 }, { y: -D * 6, duration: 0.85, ease: "power4.out" }, 0.3);
+    tl.fromTo("#off-d3 .off-col", { y: 0 }, { y: -D * 8, duration: 1.0, ease: "power4.out" }, 0.3);
+    tl.fromTo("#off-month", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 1.05);
+    // Logo card is performed: it wipes open, then a cyan light sweeps through
+    tl.fromTo(
+      "#off-card",
+      { clipPath: "inset(0% 50% 0% 50% round 36px)", scale: 0.9 },
+      { clipPath: "inset(0% 0% 0% 0% round 36px)", scale: 1, duration: 0.55, ease: "expo.out" },
+      1.35,
+    );
+    tl.fromTo("#off-card img", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 1.45);
+    tl.fromTo("#off-shine", { x: -200, rotation: 18 }, { x: 760, rotation: 18, duration: 0.7, ease: "power2.inOut" }, 1.8);
+    // Call to action lands and holds to the end
+    tl.fromTo("#off-url", { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 1.75);
+    window.__timelines["offer"] = tl;
+  </script>
+</template>
