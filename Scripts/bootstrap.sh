@@ -126,5 +126,6 @@ fi
 
 # 9. Chrome for HyperFrames / Remotion / Playwright (cloud images ship Chromium at /opt/pw-browsers)
 npx --no-install hyperframes browser ensure >/dev/null 2>&1 || log "warning: 'hyperframes browser ensure' failed; rendering needs Chrome"
+[ -d node_modules/.remotion/chrome-headless-shell ] || npx --no-install remotion browser ensure >/dev/null 2>&1 || log "warning: 'remotion browser ensure' failed"
 
 log "done — run: bash Scripts/verify-environment.sh"

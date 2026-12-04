@@ -37,7 +37,7 @@ def vfilter(w, h, fit, fps):
     else:
         v = (f"split[a][b];[a]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=40:2,eq=brightness=-0.08[bg];"
              f"[b]scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
-    return f"[0:v]{v},setsar=1,fps={fps},format=yuv420p[v]"
+    return f"[0:v]{v},setsar=1,format=yuv420p[v]"
 
 
 def loudnorm_filter(src, lufs, tp, lra):
@@ -87,7 +87,7 @@ def main():
 
     venc = ["-c:v", p["vcodec"], "-profile:v", p["profile"], "-preset", p["preset"], "-pix_fmt", p["pix_fmt"]]
     common = ["-filter_complex", fc, "-map", "[v]"]
-    tail = ["-movflags", "+faststart", "-r", str(fps)]
+    tail = ["-movflags", "+faststart", "-fps_mode", "cfr", "-r", str(fps), "-t", f"{dur:.3f}"]
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     if target_mb:
         abps = int(p["abitrate"].rstrip("k")) * 1000 if (has_audio or a.silent_track) else 0
@@ -97,7 +97,7 @@ def main():
         with tempfile.TemporaryDirectory() as td:
             log = os.path.join(td, "x264")
             run(["ffmpeg", "-y", "-v", "error", "-i", a.inp, "-filter_complex", vfilter(p["w"], p["h"], a.fit, fps), "-map", "[v]",
-                 *venc, "-b:v", str(vbps), "-pass", "1",
+                 *venc, "-fps_mode", "cfr", "-r", str(fps), "-b:v", str(vbps), "-pass", "1",
                  "-passlogfile", log, "-an", "-f", "mp4", os.devnull])
             run(["ffmpeg", "-y", "-v", "error", *inputs, *common, *amap, *venc, "-b:v", str(vbps),
                  "-maxrate", str(int(vbps * 1.5)), "-bufsize", str(vbps * 2), "-pass", "2", "-passlogfile", log, *tail, a.out])

@@ -21,7 +21,7 @@ Load only what you need from `references/`: `threejs-fundamentals.md`, `threejs-
 
 ## Seekable Three.js in HyperFrames
 Render in a GSAP `onUpdate`: `tl.eventCallback('onUpdate', () => { obj.rotation.y = tl.time()*0.8; renderer.render(scene, cam); })`
-and call it once at build so frame 0 is drawn. Copy `node_modules/three/build/three.module.min.js` to `assets/vendor/`.
+and call it once at build so frame 0 is drawn. Copy `node_modules/three/build/three.module.js` **and** `three.core.js` (0.187 has no .min builds) to `assets/vendor/`.
 
 ## Brand
 Logos stay flat on a card or as a textured plane — never extrude or re-letter the SevenOS logo without explicit approval.

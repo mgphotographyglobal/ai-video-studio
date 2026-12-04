@@ -106,6 +106,15 @@ def script_cues(words, script, spans):
     return out
 
 
+def snap_to_speech(cues, spans, max_shift=1.5):
+    """Whisper word starts often begin inside the preceding silence; move each cue start to the speech onset."""
+    for c in cues:
+        nxt = next((sp for sp in spans if sp[1] > c["start"]), None)
+        if nxt and c["start"] < nxt[0] and nxt[0] - c["start"] <= max_shift and nxt[0] < c["end"] - 0.3:
+            c["start"] = nxt[0]
+    return cues
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("inp"); ap.add_argument("--lang"); ap.add_argument("--model", help="default: medium for ta, small otherwise")
@@ -144,6 +153,7 @@ def main():
         json.dump({"language": info.language, "text": " ".join(text), "words": words}, open(a.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if a.srt:
         cues = script_cues(words, open(a.script, encoding="utf-8").read(), spans) if a.script else cues_from_words(words, a.max_chars)
+        cues = snap_to_speech(cues, spans)
         with open(a.srt, "w", encoding="utf-8") as f:
             for k, c in enumerate(cues, 1):
                 f.write(f"{k}\n{fmt(c['start'])} --> {fmt(c['end'])}\n{c['text']}\n\n")
