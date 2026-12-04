@@ -152,7 +152,7 @@ def s01():
     js = j + '''
     tl.fromTo("#a1-fl", { opacity: 0 }, { opacity: 0.55, duration: 0.06 }, 0.16);
     tl.to("#a1-fl", { opacity: 0, duration: 0.35, ease: "power2.out" }, 0.22);
-    tl.fromTo("#a1-l1 span", { scale: 1.12 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0); up("#a1-l2 span", 0.82, 0.45); up("#a1-l3 span", 2.0, 0.5);'''
+    tl.fromTo("#a1-l1 span", { scale: 0.9 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0); up("#a1-l2 span", 0.82, 0.45); up("#a1-l3 span", 2.0, 0.5);'''
     write("s01", "", html, js); scenes.append(("s01", S, D))
 
 # ---------------------------------------------------------------- 02 c02  3.02–6.62  "after a wedding shoot … photo selection"
