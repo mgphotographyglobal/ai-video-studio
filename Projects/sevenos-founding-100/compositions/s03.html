@@ -1,0 +1,22 @@
+<template>
+  <style>
+    .bub { position: absolute; left: 120px; top: 600px; padding: 10px 22px; border-radius: 22px 22px 22px 6px; background: rgba(255,255,255,0.94); color: #102542; font: 600 30px/40px Inter, sans-serif; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+    <div class="cam" data-layout-ignore><div class="cam-in" id="a3-cam"><div class="lyr" id="a3-bg"><img class="full" src="assets/shots/c03-bg.jpg" alt="" /></div><div class="lyr" id="a3-fg"><img class="full" src="assets/shots/c03-fg.webp" alt="" /></div></div><div class="vig"></div></div><div class="shade-top"></div><div class="ln f-sans" id="a3-k1" style="top:300px;height:90px;font-size:76px;line-height:90px;"><span>ALBUM DESIGNING</span></div><div class="ln f-sans" id="a3-k2" style="top:396px;height:118px;font-size:100px;line-height:118px;"><span><em class="gold-t">CORRECTIONS</em></span></div><div class="bub" id="a3-b1">Which photos for the album?</div><div class="bub" id="a3-b2" style="top:676px">Can we add a few more?</div><div class="bub" id="a3-b3" style="top:752px">Please make some changes…</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (s, t, d = 0.5) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+    const pop = (s, t, d = 0.45) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)" }, t);
+    const fin = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+    const rise = (s, t, d = 0.5) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const out = (s, t, d = 0.25) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    tl.fromTo("#a3-bg", { scale: 1 }, { scale: 1.036, duration: 1.78, ease: "none", transformOrigin: "703px 689px" }, 0);
+    tl.fromTo("#a3-fg", { scale: 1, x: 0 }, { scale: 1.1, x: -14, duration: 1.78, ease: "none", transformOrigin: "703px 689px" }, 0);
+    tl.fromTo("#a3-cam", { scale: 1.06 }, { scale: 1, duration: 0.7, ease: "expo.out", transformOrigin: "703px 689px" }, 0);
+    up("#a3-k1 span", 0.06, 0.4); up("#a3-k2 span", 1.08, 0.4);
+    rise("#a3-b1", 0.08, 0.3); rise("#a3-b2", 0.3, 0.3); rise("#a3-b3", 0.55, 0.3);
+    window.__timelines["s03"] = tl;
+  </script>
+</template>

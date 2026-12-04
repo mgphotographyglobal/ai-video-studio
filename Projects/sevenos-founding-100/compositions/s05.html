@@ -1,0 +1,20 @@
+<template>
+  <style>
+    
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+    <div class="cam" data-layout-ignore><div class="cam-in" id="a5-cam"><div class="lyr" id="a5-in"><div class="scr" style="width:400px;height:250px;transform:matrix3d(0.263399,0.555310,0,0.00040423,0.186792,-0.691567,0,-0.00168437,0,0,1,0,-1.690,1155.294,0,1)"><div class="sc-white"><img src="assets/images/logo-sevenos.png" style="width:250px;height:250px;object-fit:contain" alt="SevenOS" /></div></div><img class="full" src="assets/shots/c05-key.webp" alt="" /></div></div><div class="vig"></div></div><div class="shade-top"></div><div class="ln f-ta" id="a5-t1" style="top:300px;height:69px;font-size:46px;line-height:69px;"><span>இவை அனைத்தையும்</span></div><div class="ln f-ta cyan-t" id="a5-t2" style="top:372px;height:69px;font-size:46px;line-height:69px;"><span>எளிமையாக்கத்தான்</span></div><div class="ln f-ta" id="a5-t3" style="top:444px;height:69px;font-size:46px;line-height:69px;"><span>உருவாக்கியிருக்கோம்…</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (s, t, d = 0.5) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+    const pop = (s, t, d = 0.45) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)" }, t);
+    const fin = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+    const rise = (s, t, d = 0.5) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const out = (s, t, d = 0.25) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    tl.fromTo("#a5-in", { scale: 1 }, { scale: 1.1, duration: 2.6, ease: "none", transformOrigin: "560px 690px" }, 0);
+    tl.fromTo("#a5-cam", { scale: 1.06 }, { scale: 1, duration: 0.7, ease: "expo.out", transformOrigin: "560px 690px" }, 0);
+    up("#a5-t1 span", 0.0); up("#a5-t2 span", 0.8); up("#a5-t3 span", 1.68);
+    window.__timelines["s05"] = tl;
+  </script>
+</template>

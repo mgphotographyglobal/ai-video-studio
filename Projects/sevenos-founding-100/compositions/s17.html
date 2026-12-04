@@ -1,0 +1,30 @@
+<template>
+  <style>
+    .lcard { position: absolute; left: 430px; top: 290px; width: 220px; height: 220px; border-radius: 40px; background: #fff; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 60px rgba(34,211,238,0.35); }
+    .lcard img { width: 220px; height: 220px; object-fit: contain; display: block; }
+    .pill { position: absolute; left: 120px; top: 650px; width: 768px; height: 150px; border-radius: 75px; background: linear-gradient(90deg, #22D3EE, #2563EB); box-shadow: 0 0 0 4px rgba(255,255,255,0.2), 0 24px 80px rgba(34,211,238,0.6); }
+    .url { position: absolute; left: 0; top: 0; width: 768px; height: 150px; text-align: center; color: #fff; font: 900 76px/150px Inter, sans-serif; letter-spacing: -0.03em; white-space: nowrap; }
+    .off { -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0, #000 300px); mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0, #000 300px); }
+    .join2 { position: absolute; left: 340px; top: 826px; width: 328px; height: 90px; border-radius: 45px; background: linear-gradient(180deg, #F7E7A9, #D4AF37); color: #08182D; font: 900 42px/90px Inter, sans-serif; text-align: center; letter-spacing: 0.06em; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1080" data-height="1920">
+    <div class="cam off" style="top:250px" data-layout-ignore><div class="cam-in" id="e0-cam"><div class="lyr" id="e0-bg"><img class="full" src="assets/shots/c16-bg.jpg" alt="" /></div><div class="lyr" id="e0-fg"><img class="full" src="assets/shots/c16-fg.webp" alt="" /></div></div><div class="vig"></div></div><div class="shade-top"></div><div class="shade-low"></div><div class="lcard" id="e0-logo"><img src="assets/images/logo-sevenos.png" alt="SevenOS" /></div><div class="ln f-sans" id="e0-t" style="top:512px;height:61px;font-size:52px;line-height:61px;letter-spacing:0.02em;"><span>FOUNDING <em class="goldgrad">100</em> STUDIOS</span></div><div class="ln f-sans" id="e0-b" style="top:584px;height:47px;font-size:40px;line-height:47px;"><span>BE ONE OF THE FIRST 100.</span></div><div class="pill" id="e0-p"><div class="url">www.sevenos.app</div></div><div class="join2" id="e0-j">JOIN NOW</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (s, t, d = 0.5) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+    const pop = (s, t, d = 0.45) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)" }, t);
+    const fin = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+    const rise = (s, t, d = 0.5) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const out = (s, t, d = 0.25) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    tl.fromTo("#e0-bg", { scale: 1 }, { scale: 1.022, duration: 4.18, ease: "none", transformOrigin: "512px 743px" }, 0);
+    tl.fromTo("#e0-fg", { scale: 1, x: 0 }, { scale: 1.07, x: -14, duration: 4.18, ease: "none", transformOrigin: "512px 743px" }, 0);
+    tl.fromTo("#e0-cam", { scale: 1.06 }, { scale: 1, duration: 0.7, ease: "expo.out", transformOrigin: "512px 743px" }, 0);
+    tl.fromTo("#e0-logo", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.6)" }, 0.0);
+    up("#e0-t span", 0.25, 0.45); up("#e0-b span", 0.35, 0.45);
+    tl.fromTo("#e0-p", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 0.0);
+    pop("#e0-j", 0.5, 0.4);
+    tl.fromTo("#e0-p", { scale: 1 }, { scale: 1.035, duration: 0.6, yoyo: true, repeat: 4, ease: "sine.inOut", immediateRender: false }, 1.2);
+    window.__timelines["s17"] = tl;
+  </script>
+</template>
