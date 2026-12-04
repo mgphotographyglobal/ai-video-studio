@@ -1,0 +1,18 @@
+{
+  "$note": "Delivery presets used by Scripts/export.py and Scripts/qa.py. Defaults follow CLAUDE.md §5.",
+  "defaults": { "fps": 30, "vcodec": "libx264", "profile": "high", "pix_fmt": "yuv420p", "preset": "slow",
+                "acodec": "aac", "abitrate": "192k", "ar": 48000, "lufs": -14.0, "true_peak": -1.5, "lra": 11, "faststart": true },
+  "presets": {
+    "reels":      { "w": 1080, "h": 1920, "crf": 18, "maxrate": "12M", "bufsize": "24M", "safe_zone": "reels", "use": "Instagram Reels / Facebook Reels" },
+    "shorts":     { "w": 1080, "h": 1920, "crf": 18, "maxrate": "12M", "bufsize": "24M", "safe_zone": "reels", "use": "YouTube Shorts (<= 60 s recommended)" },
+    "tiktok":     { "w": 1080, "h": 1920, "crf": 19, "maxrate": "10M", "bufsize": "20M", "safe_zone": "reels", "use": "TikTok" },
+    "feed45":     { "w": 1080, "h": 1350, "crf": 18, "maxrate": "10M", "bufsize": "20M", "use": "Instagram / Facebook feed 4:5" },
+    "square":     { "w": 1080, "h": 1080, "crf": 18, "maxrate": "10M", "bufsize": "20M", "use": "Feed 1:1, LinkedIn" },
+    "landscape":  { "w": 1920, "h": 1080, "crf": 18, "maxrate": "16M", "bufsize": "32M", "use": "YouTube, website, presentations" },
+    "4k":         { "w": 3840, "h": 2160, "crf": 18, "maxrate": "45M", "bufsize": "90M", "use": "YouTube 4K / film master" },
+    "4k-vertical":{ "w": 2160, "h": 3840, "crf": 18, "maxrate": "45M", "bufsize": "90M", "safe_zone": "reels", "use": "4K vertical master" },
+    "whatsapp":   { "w": 1080, "h": 1920, "target_mb": 15, "use": "WhatsApp status / direct share (<= 16 MB)" },
+    "review":     { "w": 1080, "h": 1920, "target_mb": 19, "use": "claude.ai artifact review upload (<= 20 MB)" }
+  },
+  "safe_zones": { "reels": { "ref": [1080, 1920], "x": [120, 888], "y": [288, 1248] } }
+}

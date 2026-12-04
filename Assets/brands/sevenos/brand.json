@@ -1,0 +1,59 @@
+{
+  "$schema_note": "Owner-approved SevenOS brand profile. Read by skills and Scripts/brand.py. Offers/prices live in offers.json, never here or in templates.",
+  "brand": "SevenOS",
+  "owner": "MG Photography / SevenOS",
+  "version": "2026-12-04",
+  "products": {
+    "sevenos": { "name": "SevenOS", "url": "https://sevenos.app", "display_url": "www.sevenos.app" },
+    "gallery": { "name": "SevenOS Gallery", "url": "https://gallery.sevenos.app", "display_url": "gallery.sevenos.app",
+                 "features_en": ["Photo sharing", "Sheet-by-Sheet Album Photo Selection", "Digital Flipbook"],
+                 "features_ta": ["புகைப்பட பகிர்வு", "Sheet-by-Sheet ஆல்பம் புகைப்படத் தேர்வு", "டிஜிட்டல் ஃபிளிப்புக்"] },
+    "business_os": { "name": "SevenOS Business OS", "status": "coming soon — no logo yet; use the SevenOS logo + COMING SOON" }
+  },
+  "logos": {
+    "sevenos":         { "file": "Assets/logos/sevenos-logo.png", "size": [960, 960], "background": "white", "source": "last frame of the official SevenOS logo animation (supplied by owner)" },
+    "sevenos_icon":    { "file": "Assets/logos/sevenos-icon.jpg", "size": [512, 512], "background": "white" },
+    "gallery":         { "file": "Assets/logos/sevenos-gallery-logo.jpg", "size": [1280, 640], "background": "white" },
+    "animation":       { "file": "Input/brand/sevenos-logo-animation.mp4", "in_git": false, "note": "official animation; keep outside Git, ask owner if missing" },
+    "rules": [
+      "Never redraw, recolour, stretch, crop into, add effects to or re-letter the logos.",
+      "Logos have white backgrounds: on dark scenes place them on a white/near-white rounded card (radius ~6% of card) with clear space >= 12% of logo height.",
+      "Minimum logo width: 28% of the frame's short side for the main end card; 16% for a corner bug.",
+      "Animate the card (scale 0.92->1, opacity, soft shadow), not the logo artwork itself; or play the official animation file.",
+      "Logos are confidential brand assets: do not upload them to external AI services without owner authorisation."
+    ]
+  },
+  "colors": {
+    "navy": "#080F20", "navy_2": "#08182D", "ink": "#0B1B3A",
+    "cyan": "#06B6D4", "cyan_light": "#22D3EE", "teal": "#14C8B4",
+    "blue": "#2563EB", "white": "#FFFFFF", "mist": "#E6F4FA",
+    "gold": "#D4AF37", "gold_soft": "#F2D58A",
+    "gradient_logo": ["#1D4ED8", "#06B6D4", "#2DD4BF"],
+    "usage": "Navy backgrounds, white type, cyan/blue accents; gold only for premium/Founding moments. Keep contrast >= 4.5:1 for body text."
+  },
+  "typography": {
+    "headline": { "family": "Inter", "weight": 900, "file": "Fonts/Inter-Variable.ttf", "case": "UPPERCASE for hooks, tracking -1%" },
+    "body":     { "family": "Inter", "weight": 600, "file": "Fonts/Inter-Variable.ttf" },
+    "tamil":    { "family": "Noto Sans Tamil", "weights": [400, 700], "files": ["Fonts/NotoSansTamil-Regular.ttf", "Fonts/NotoSansTamil-Bold.ttf"],
+                  "rules": "Never fake-bold or letter-space Tamil; line-height >= 1.35; size >= 1.1x the English size beside it; render through HarfBuzz (browser/libass), never per-glyph." },
+    "min_px_at_1080": 28
+  },
+  "voice": {
+    "tone": "confident, warm, photographer-first, premium but practical",
+    "languages": ["ta", "en"],
+    "terminology": { "SevenOS Gallery": "always two words, capital S and OS", "Sheet-by-Sheet": "hyphenated", "Founding 100 Studios": "program name — only with an approved offer" },
+    "never": ["unapproved prices or discounts", "claims of AI-generated realism that was not generated", "competitor names"]
+  },
+  "motion": {
+    "easing": { "enter": "power3.out", "exit": "power2.in", "logo": "expo.out" },
+    "durations_s": { "text_in": 0.5, "hold_min": 1.2, "scene_min": 1.5, "logo_reveal": 1.6 },
+    "transitions": ["cyan light sweep", "blur push", "masked wipe in brand gradient", "hard cut on beat"],
+    "presets": {
+      "logo_card_reveal": "white card scales 0.92->1 with expo.out, cyan glow ring expands behind, URL pill slides up 0.4 s later",
+      "kinetic_hook": "UPPERCASE Inter 900, words stagger 0.06 s, y 40->0, last word in cyan",
+      "feature_chip": "rounded pill, navy_2 fill, cyan 2px border, icon + label, pops in with back.out(1.6)"
+    }
+  },
+  "end_card": { "elements": ["SevenOS or Gallery logo on white card", "display_url pill", "optional CTA from an approved offer"], "hold_s": 3.0 },
+  "safe_zones": { "reels_1080x1920": { "x": [120, 888], "y": [288, 1248] } }
+}

@@ -97,16 +97,17 @@ fi
 # 6. Optional: VMAF CLI from the official Netflix source tag (BSD-2-Clause-Patent). FFmpeg 6.1 (Ubuntu) has no libvmaf.
 VMAF_TAG=v3.0.0; VMAF_COMMIT=17a67b238ce0539bdeafdc95961abac64fa16ea8
 if [ "$WITH_VMAF" -eq 1 ]; then
-  if command -v vmaf >/dev/null && vmaf --version 2>&1 | grep -q "${VMAF_COMMIT:0:7}"; then
+  if command -v vmaf >/dev/null && vmaf --version 2>&1 | grep -q "${VMAF_COMMIT:0:7}" && [ -f /usr/local/share/vmaf/vmaf_v0.6.1.json ]; then
     log "vmaf $VMAF_TAG present"
   else
-    apt_need nasm build-essential git
+    apt_need nasm build-essential git xxd   # xxd embeds the built-in models
     B="${TMPDIR:-/tmp}/vmaf-build"; rm -rf "$B"
     log "building VMAF $VMAF_TAG from github.com/Netflix/vmaf"
     git clone -q --depth 1 --branch "$VMAF_TAG" https://github.com/Netflix/vmaf.git "$B"
     [ "$(git -C "$B" rev-parse HEAD)" = "$VMAF_COMMIT" ] || { echo "VMAF commit mismatch — aborting" >&2; exit 1; }
     (cd "$B/libvmaf" && meson setup build --buildtype release -Denable_float=true -Dbuilt_in_models=true --prefix=/usr/local >/dev/null \
       && ninja -C build >/dev/null && $SUDO ninja -C build install >/dev/null)
+    $SUDO mkdir -p /usr/local/share/vmaf && $SUDO cp "$B"/model/vmaf_v0.6.1.json "$B"/model/vmaf_v0.6.1neg.json "$B"/model/vmaf_4k_v0.6.1.json /usr/local/share/vmaf/
     $SUDO ldconfig || true
     rm -rf "$B"
   fi

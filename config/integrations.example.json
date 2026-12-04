@@ -1,0 +1,24 @@
+{
+  "$note": "TEMPLATE ONLY. Copy to config/integrations.json (git-ignored) to enable a provider after owner approval. API keys are NEVER stored here: each provider reads its key from the environment variable named in key_env (in Claude cloud, add it as an environment network secret / credential). Endpoints and prices change: confirm against the provider's current docs before the first real call.",
+  "policy": {
+    "default_mode": "dry-run",
+    "real_calls_require": ["owner approval recorded in approvals[]", "--i-approve-cost flag", "key present in env"],
+    "max_spend_per_job_usd": 0,
+    "upload_brand_assets": false,
+    "label_ai_footage": "Any AI-generated shot is labelled 'AI-generated' in the edit notes; never presented as real footage."
+  },
+  "approvals": [],
+  "providers": {
+    "google_veo":   { "kind": "text/image-to-video", "billing": "paid (Google AI / Vertex)", "key_env": "GEMINI_API_KEY", "docs": "https://ai.google.dev/gemini-api/docs/video", "enabled": false },
+    "google_flow":  { "kind": "video editor UI (Veo)", "billing": "subscription", "key_env": null, "docs": "https://labs.google/flow", "enabled": false, "note": "web app, no API — manual use by owner" },
+    "kling":        { "kind": "text/image-to-video", "billing": "paid credits", "key_env": "KLING_API_KEY", "docs": "https://app.klingai.com/global/dev/document-api", "enabled": false },
+    "runway":       { "kind": "image-to-video, video-to-video", "billing": "paid credits", "key_env": "RUNWAYML_API_SECRET", "docs": "https://docs.dev.runwayml.com", "enabled": false },
+    "openai_video": { "kind": "text-to-video (Sora)", "billing": "paid", "key_env": "OPENAI_API_KEY", "docs": "https://platform.openai.com/docs/guides/video-generation", "enabled": false },
+    "higgsfield":   { "kind": "image-to-video, camera moves", "billing": "paid credits", "key_env": "HIGGSFIELD_API_KEY", "docs": "https://higgsfield.ai", "enabled": false },
+    "heygen":       { "kind": "avatars, HyperFrames cloud render", "billing": "paid", "key_env": "HEYGEN_API_KEY", "docs": "https://docs.heygen.com", "enabled": false, "note": "hyperframes cloud / --engine heygen are paid — never without approval" },
+    "elevenlabs":   { "kind": "TTS voice-over, SFX", "billing": "paid (free tier limited, attribution rules)", "key_env": "ELEVENLABS_API_KEY", "docs": "https://elevenlabs.io/docs", "enabled": false },
+    "replicate":    { "kind": "hosted open models (video, image, upscale)", "billing": "pay per second", "key_env": "REPLICATE_API_TOKEN", "docs": "https://replicate.com/docs", "enabled": false },
+    "fal":          { "kind": "hosted open models", "billing": "pay per use", "key_env": "FAL_KEY", "docs": "https://docs.fal.ai", "enabled": false },
+    "comfyui":      { "kind": "local node graph (Wan, LTX-Video, Hunyuan, SDXL)", "billing": "free, needs NVIDIA GPU >= 12 GB VRAM", "key_env": null, "endpoint": "http://127.0.0.1:8188", "docs": "https://docs.comfy.org", "enabled": false, "note": "OPTIONAL — GPU REQUIRED; not installed on this CPU-only container" }
+  }
+}

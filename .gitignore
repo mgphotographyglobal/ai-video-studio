@@ -81,3 +81,4 @@ out/
 models/
 .cache/
 tests/out/
+config/integrations.json
