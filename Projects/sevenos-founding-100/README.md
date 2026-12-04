@@ -43,7 +43,7 @@ Each shot also has a short settle-in move and a slow push-in, timed to its VO be
 - **SFX**: effects bundled with HyperFrames, plus a camera-shutter sound synthesised here (`assets/audio/shutter.wav`).
 - **Music**: an original score synthesised in this repo (`tools/make_music.py`, no samples or AI), so it is fully owned.
   It runs tension → optimistic → prestigious build → reveal hit → rhythmic offer groove → premium → uplifting resolve.
-  `tools/finish.sh` ducks it under the voice and normalises to −14 LUFS / −1.5 dBTP.
+  `tools/finish.sh` mixes it at −17 dB, ducks it under the voice and normalises to −14 LUFS (true-peak target −2.3 dBTP, so the AAC file stays under −1.5).
 
 ## Rebuild
 ```bash
@@ -56,3 +56,23 @@ npx hyperframes render --fps 30 --quality delivery -o ../../Output/founding-100/
 tools/finish.sh "$PWD/../../Output/founding-100/render-raw.mp4" "$PWD/../../Output/founding-100/sevenos-founding-100-studios-tamil-1080x1920.mp4"
 ```
 Footage clips in `assets/video/` are cut from the earlier reels in `Output/`. Media is git-ignored.
+
+## QA (final MP4, sha256 592d507e…)
+| Check | Result |
+|---|---|
+| ffprobe | H.264 High, yuv420p, 1080×1920, 30 fps, 2052 frames, 68.400 s; AAC LC 48 kHz stereo ~200 kb/s; 18.8 MB; moov before mdat (fast start) |
+| Full decode | `ffmpeg -v error -f null`: no errors |
+| Loudness (ebur128) | −14.1 LUFS integrated, LRA 2.9 LU, true peak −1.8 dBTP |
+| Mix balance (stems) | voice 7–10 dB above the ducked music in every section; effects subtle |
+| VO sync | cross-correlation vs. the original MP3: 0.00 ms at 3 / 15 / 25 / 35 / 45 / 52 / 60 / 63 s (corr 0.78–0.96) |
+| HyperFrames check | 0 errors; remaining warnings: hold-time hints on lines that continue into the next scene, a false "dead stretch" on the pricing scene, benign audio/media notices |
+| Visual | 20 frames from the final MP4 (`Output/founding-100/storyboard-frames.jpg`) + 5 at 390 px phone width inspected; first frame shows the hook headline |
+
+## Limitations / deviations
+- Tamil on-screen text comes from the supplied storyboard and the VO. Have a Tamil speaker proofread it before publishing.
+- Character continuity: c05, c10 and c13 show a noticeably different face, and c11 is a different pose (blank phone, not looking up). They were used as supplied.
+- No Digital Flipbook or client photo-sharing screen recordings were supplied. Photo sharing uses the real secure-link/PIN footage from the V2 reel, and the Flipbook is a page-turn illustration of wedding photos, not an app screen.
+- Phone screens in the offer scenes show a Founding 100 poster graphic, not a SevenOS app screen.
+- No Business OS logo exists yet, so that row uses the original SevenOS logo with COMING SOON.
+- The stills were upscaled from about 941×1672, so detail is softer than a native 4K shoot.
+- Music is an original synthesised score (owned). Replace it with any licensed track via `tools/finish.sh`.
