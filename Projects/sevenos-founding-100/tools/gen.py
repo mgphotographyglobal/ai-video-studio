@@ -152,7 +152,7 @@ def s01():
     js = j + '''
     tl.fromTo("#a1-fl", { opacity: 0 }, { opacity: 0.55, duration: 0.06 }, 0.16);
     tl.to("#a1-fl", { opacity: 0, duration: 0.35, ease: "power2.out" }, 0.22);
-    up("#a1-l1 span", 0.0, 0.45); up("#a1-l2 span", 0.82, 0.45); up("#a1-l3 span", 2.0, 0.5);'''
+    tl.fromTo("#a1-l1 span", { scale: 1.12 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0); up("#a1-l2 span", 0.82, 0.45); up("#a1-l3 span", 2.0, 0.5);'''
     write("s01", "", html, js); scenes.append(("s01", S, D))
 
 # ---------------------------------------------------------------- 02 c02  3.02–6.62  "after a wedding shoot … photo selection"
@@ -539,13 +539,18 @@ sfx = [  # id, file, global start, volume
 durs = {"shutter.wav": 0.42, "whoosh.mp3": 0.57, "notification.mp3": 2.45, "click.mp3": 0.36, "click-soft.mp3": 0.36,
         "whoosh-cinematic.mp3": 5.54, "sparkle.mp3": 1.8, "impact-bass-1.mp3": 2.11, "impact-bass-2.mp3": 2.59,
         "whoosh-short.mp3": 0.57, "pop.mp3": 0.72, "chime.mp3": 2.54, "ping.mp3": 1.32}
+def sfx_vol(f, v):
+    """Keep effects subtle under the voice: −9 dB overall, bass impacts a further −5 dB (measured on the stems)."""
+    g = 0.35 * (0.55 if f.startswith("impact") or f.startswith("whoosh-cinematic") else 1.0)
+    return round(v * g, 3)
+
 hosts = "\n".join(
     f'      <div id="h-{n}" data-composition-id="{n}" data-composition-src="compositions/{n}.html" data-start="{s}" '
     f'data-duration="{d}" data-track-index="1" data-width="1080" data-height="1920" style="z-index: {i + 1}"></div>'
     for i, (n, s, d) in enumerate(scenes))
 aud = "\n".join(
     f'      <audio id="{i}" class="clip" src="assets/audio/{f}" data-start="{s}" data-duration="{min(durs[f], round(TOTAL - s, 2))}" '
-    f'data-track-index="{11 + k % 4}" data-volume="{v}"></audio>' for k, (i, f, s, v) in enumerate(sfx))
+    f'data-track-index="{11 + k % 4}" data-volume="{sfx_vol(f, v)}"></audio>' for k, (i, f, s, v) in enumerate(sfx))
 SHARED = '''
       @font-face { font-family: "Noto Sans Tamil"; src: url("assets/fonts/NotoSansTamil-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
       @font-face { font-family: "Noto Sans Tamil"; src: url("assets/fonts/NotoSansTamil-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
