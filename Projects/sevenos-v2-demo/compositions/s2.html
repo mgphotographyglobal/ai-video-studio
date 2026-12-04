@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root .ring { position: absolute; left: 140px; top: 460px; width: 800px; height: 800px; }
+    #root .card { position: absolute; left: 150px; top: 680px; width: 780px; height: 390px; border-radius: 44px; background: #fff; overflow: hidden; box-shadow: 0 40px 110px rgba(0,0,0,0.55), 0 0 80px rgba(34,211,238,0.35); }
+    #root .card img { position: absolute; left: 30px; top: 15px; width: 720px; height: 360px; object-fit: contain; display: block; }
+    #root .shine { position: absolute; top: -200px; left: 0; width: 120px; height: 800px; background: linear-gradient(90deg, rgba(34,211,238,0), rgba(34,211,238,0.35), rgba(34,211,238,0)); }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div class="bg-navy"></div><div class="glow"></div>
+    <svg class="ring" viewBox="0 0 200 200">
+      <circle id="b-arc" cx="100" cy="100" r="92" fill="none" stroke="#06b6d4" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578" transform="rotate(-90 100 100)" />
+      <circle id="b-arc2" cx="100" cy="100" r="84" fill="none" stroke="#2563eb" stroke-width="0.7" stroke-dasharray="528" stroke-dashoffset="528" transform="rotate(90 100 100)" />
+    </svg>
+    <div class="card" id="b-card"><img id="b-logo" src="assets/images/logo-gallery.jpg" alt="SevenOS Gallery" /><div class="shine" id="b-sh"></div></div>
+    <div class="flash" id="b-fl"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b-fl", { opacity: 0.85 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, 0);
+    tl.fromTo("#b-arc", { attr: { "stroke-dashoffset": 578 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.8, ease: "power2.inOut" }, 0);
+    tl.fromTo("#b-arc2", { attr: { "stroke-dashoffset": 528 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.9, ease: "power2.inOut" }, 0.08);
+    tl.fromTo("#b-card", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 0.05);
+    tl.fromTo("#b-logo", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 0.2);
+    tl.fromTo("#b-sh", { x: -150, rotation: 16 }, { x: 900, rotation: 16, duration: 0.7, ease: "power2.inOut" }, 0.55);
+    tl.fromTo("#b-card", { scale: 1 }, { scale: 1.03, duration: 0.7, ease: "none", immediateRender: false }, 0.65);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

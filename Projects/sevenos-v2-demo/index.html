@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- SevenOS Gallery — AI Video Studio V2 demo (1080x1920, 14.5 s).
+     Scenes: s1 hook · s2 Gallery logo reveal · s3 photo sharing (product footage) · s4 sheet-by-sheet (product footage)
+     · s5 digital flipbook (illustration) · s6 all in one (live sevenos.app recording) · s7 end card (official logo animation).
+     VO + music are mixed after render by tools/finish.sh; SFX are placed here. Captions: compositions/captions.html (generated). -->
+<html lang="ta" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; }
+      @font-face { font-family: "Noto Sans Tamil"; src: url("assets/fonts/NotoSansTamil-Bold.ttf") format("truetype"); font-weight: 700; }
+      :root { --navy: #080F20; --navy2: #08182D; --cyan: #06B6D4; --cyan2: #22D3EE; --blue: #2563EB; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080F20; }
+      #root { width: 100%; height: 100%; font-family: "Inter", sans-serif; }
+      .bg-navy { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse at 50% 32%, #102a52, #08182D 55%, #080F20 85%); }
+      .glow { position: absolute; left: -200px; top: 150px; width: 1480px; height: 1000px; background: radial-gradient(ellipse, rgba(34,211,238,0.22), rgba(34,211,238,0) 65%); }
+      .ln { position: absolute; left: 120px; width: 840px; overflow: hidden; white-space: nowrap; text-align: center; }
+      .ln > span { display: inline-block; }
+      .h { font-family: Inter, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; color: #fff; text-shadow: 0 6px 28px rgba(0,0,0,0.45); }
+      .ta { font-family: "Noto Sans Tamil", sans-serif; font-weight: 700; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,0.5); line-height: 1.4; }
+      .cy { color: #22D3EE; }
+      .sweep { position: absolute; left: -400px; top: -200px; width: 380px; height: 2400px; background: linear-gradient(90deg, rgba(34,211,238,0), rgba(34,211,238,0.55), rgba(255,255,255,0.75), rgba(34,211,238,0.55), rgba(34,211,238,0)); opacity: 0.9; }
+      .flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; display: block; }
+      #grain { position: absolute; left: -96px; top: -96px; width: 1272px; height: 2112px; background-image: url("assets/images/grain.png"); background-size: 512px 512px; mix-blend-mode: overlay; opacity: 0.1; pointer-events: none; z-index: 100; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="14.5" data-width="1080" data-height="1920">
+      <div id="h-s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0" data-duration="2.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="h-s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="2.4" data-duration="1.38" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="h-s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="3.78" data-duration="1.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="h-s4" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="4.78" data-duration="1.8" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 4"></div>
+      <div id="h-s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="6.58" data-duration="0.92" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="h-s6" data-composition-id="s6" data-composition-src="compositions/s6.html" data-start="7.5" data-duration="2.9" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 6"></div>
+      <div id="h-s7" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="10.4" data-duration="4.1" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 7"></div>
+      <div id="h-cap" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="10.4" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 50"></div>
+      <div id="grain" class="clip" data-start="0" data-duration="14.5" data-track-index="4"></div>
+      <audio id="x-sh" class="clip" src="assets/audio/shutter.wav" data-start="0.05" data-duration="0.42" data-track-index="10" data-volume="0.16"></audio>
+      <audio id="x-w0" class="clip" src="assets/audio/whoosh.mp3" data-start="2.2" data-duration="0.57" data-track-index="11" data-volume="0.08"></audio>
+      <audio id="x-ib" class="clip" src="assets/audio/impact-bass-1.mp3" data-start="2.4" data-duration="2.0" data-track-index="12" data-volume="0.06"></audio>
+      <audio id="x-sp" class="clip" src="assets/audio/sparkle.mp3" data-start="2.95" data-duration="1.6" data-track-index="13" data-volume="0.05"></audio>
+      <audio id="x-w1" class="clip" src="assets/audio/whoosh-short.mp3" data-start="3.7" data-duration="0.57" data-track-index="10" data-volume="0.08"></audio>
+      <audio id="x-w2" class="clip" src="assets/audio/whoosh-short.mp3" data-start="4.7" data-duration="0.57" data-track-index="11" data-volume="0.08"></audio>
+      <audio id="x-w3" class="clip" src="assets/audio/whoosh-short.mp3" data-start="6.5" data-duration="0.57" data-track-index="10" data-volume="0.08"></audio>
+      <audio id="x-pg" class="clip" src="assets/audio/whoosh.mp3" data-start="6.9" data-duration="0.57" data-track-index="12" data-volume="0.05"></audio>
+      <audio id="x-w4" class="clip" src="assets/audio/whoosh-short.mp3" data-start="7.42" data-duration="0.57" data-track-index="11" data-volume="0.08"></audio>
+      <audio id="x-c1" class="clip" src="assets/audio/click-soft.mp3" data-start="7.6" data-duration="0.36" data-track-index="13" data-volume="0.15"></audio>
+      <audio id="x-c2" class="clip" src="assets/audio/click-soft.mp3" data-start="7.75" data-duration="0.36" data-track-index="10" data-volume="0.15"></audio>
+      <audio id="x-c3" class="clip" src="assets/audio/click-soft.mp3" data-start="7.9" data-duration="0.36" data-track-index="12" data-volume="0.15"></audio>
+      <audio id="x-pop" class="clip" src="assets/audio/pop.mp3" data-start="8.3" data-duration="0.5" data-track-index="11" data-volume="0.08"></audio>
+      <audio id="x-w5" class="clip" src="assets/audio/whoosh.mp3" data-start="10.3" data-duration="0.57" data-track-index="10" data-volume="0.07"></audio>
+      <audio id="x-ch" class="clip" src="assets/audio/chime.mp3" data-start="10.6" data-duration="1.6" data-track-index="12" data-volume="0.07"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

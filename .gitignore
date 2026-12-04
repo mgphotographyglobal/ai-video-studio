@@ -82,3 +82,4 @@ models/
 .cache/
 tests/out/
 config/integrations.json
+Projects/*/work/

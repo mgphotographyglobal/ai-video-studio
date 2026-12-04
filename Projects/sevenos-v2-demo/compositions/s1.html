@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root .mos { position: absolute; left: -60px; top: -40px; width: 1200px; height: 2000px; }
+    #root .mos img { position: absolute; width: 400px; height: 400px; object-fit: cover; border-radius: 18px; }
+    #root .veil { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(180deg, rgba(8,15,32,0.72), rgba(8,15,32,0.86) 40%, rgba(8,15,32,0.9)); }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div class="mos" id="a-mos">
+      <img src="assets/images/p1.webp" style="left:0;top:0" alt="" /><img src="assets/images/p2.webp" style="left:410px;top:-120px" alt="" /><img src="assets/images/p3.webp" style="left:820px;top:40px" alt="" />
+      <img src="assets/images/p4.webp" style="left:0;top:410px" alt="" /><img src="assets/images/p5.webp" style="left:410px;top:290px" alt="" /><img src="assets/images/p6.webp" style="left:820px;top:450px" alt="" />
+      <img src="assets/images/p3.webp" style="left:0;top:820px" alt="" /><img src="assets/images/p1.webp" style="left:410px;top:700px" alt="" /><img src="assets/images/p2.webp" style="left:820px;top:860px" alt="" />
+      <img src="assets/images/p6.webp" style="left:0;top:1230px" alt="" /><img src="assets/images/p4.webp" style="left:410px;top:1110px" alt="" /><img src="assets/images/p5.webp" style="left:820px;top:1270px" alt="" />
+      <img src="assets/images/p2.webp" style="left:0;top:1640px" alt="" /><img src="assets/images/p6.webp" style="left:410px;top:1520px" alt="" /><img src="assets/images/p1.webp" style="left:820px;top:1680px" alt="" />
+    </div>
+    <div class="veil"></div>
+    <div class="ln h" id="a-l1" style="top:560px;height:120px;font-size:94px;line-height:120px;"><span>MORE THAN</span></div>
+    <div class="ln h cy" id="a-l2" style="top:680px;height:120px;font-size:94px;line-height:120px;"><span>PHOTO SHARING.</span></div>
+    <div class="ln ta" id="a-t1" style="top:850px;height:72px;font-size:46px;line-height:72px;"><span>புகைப்படக் கலைஞர்களுக்காக</span></div>
+    <div class="ln ta" id="a-t2" style="top:922px;height:72px;font-size:46px;line-height:72px;"><span>உருவாக்கப்பட்டது</span></div>
+    <div class="sweep" id="a-sw"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a-mos", { y: 0, scale: 1.0 }, { y: -160, scale: 1.06, duration: 2.4, ease: "none" }, 0);
+    tl.fromTo("#a-l1 span", { scale: 1.06, opacity: 0.85 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#a-l2 span", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0.18);
+    tl.fromTo("#a-t1 span", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.55);
+    tl.fromTo("#a-t2 span", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.68);
+    tl.fromTo("#a-sw", { x: -500, rotation: 14 }, { x: 1900, rotation: 14, duration: 0.45, ease: "power2.in" }, 1.95);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

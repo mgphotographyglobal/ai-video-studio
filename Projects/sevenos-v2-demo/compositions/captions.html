@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root .cap { position: absolute; left: 120px; top: 1110px; width: 840px; height: 140px; display: flex; align-items: center; justify-content: center; text-align: center; }
+    #root .cap span { display: inline-block; padding: 10px 28px 12px; border-radius: 22px; background: rgba(8,24,45,0.88); border: 2px solid rgba(34,211,238,0.6);
+      color: #fff; font: 800 48px/1.22 Inter, sans-serif; letter-spacing: -0.01em; }
+    #root .cap-ta span { font-family: "Noto Sans Tamil", Inter, sans-serif; font-weight: 700; font-size: 44px; line-height: 1.45; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cp0" class="clip cap" data-start="2.400" data-duration="1.260" data-track-index="0"><span id="cs0">SevenOS Gallery</span></div>
+    <div id="cp1" class="clip cap" data-start="4.020" data-duration="0.800" data-track-index="0"><span id="cs1">Photo sharing</span></div>
+    <div id="cp2" class="clip cap" data-start="4.960" data-duration="1.620" data-track-index="0"><span id="cs2">Sheet-by-Sheet<br/>Album Photo Selection</span></div>
+    <div id="cp3" class="clip cap" data-start="6.840" data-duration="0.700" data-track-index="0"><span id="cs3">Digital Flipbook</span></div>
+    <div id="cp4" class="clip cap cap-ta" data-start="7.560" data-duration="1.722" data-track-index="0"><span id="cs4">அனைத்தும் ஒரே<br/>platform-ல்!</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cs0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 2.400);
+    tl.fromTo("#cs1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 4.020);
+    tl.fromTo("#cs2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 4.960);
+    tl.fromTo("#cs3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 6.840);
+    tl.fromTo("#cs4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 7.560);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
