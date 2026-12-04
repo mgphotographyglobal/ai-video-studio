@@ -11,10 +11,11 @@ sfx = [  # id, file, global start, volume
     ("sfx-r1", "impact-bass-1", 15.34, 0.3), ("sfx-r2", "impact-bass-1", 16.8, 0.3), ("sfx-r3", "impact-bass-1", 17.6, 0.34),
     ("sfx-rq", "whoosh-short", 18.5, 0.18),
     ("sfx-bw", "whoosh-cinematic", 21.0, 0.3), ("sfx-bs", "sparkle", 23.6, 0.16), ("sfx-bp", "pop", 24.4, 0.22),
-    ("sfx-s0", "whoosh", 25.4, 0.22), ("sfx-s1", "click-soft", 25.71, 0.6), ("sfx-s2", "click-soft", 26.06, 0.6),
-    ("sfx-s3", "click-soft", 26.41, 0.6), ("sfx-snav", "click", 26.86, 0.4), ("sfx-s4", "click-soft", 27.21, 0.6),
-    ("sfx-s5", "click-soft", 27.46, 0.6), ("sfx-st2", "whoosh-short", 27.9, 0.2), ("sfx-sup", "click", 28.96, 0.45),
-    ("sfx-swap", "pop", 29.1, 0.25), ("sfx-st3", "whoosh-short", 30.5, 0.2), ("sfx-t1", "click", 30.96, 0.45),
+    ("sfx-s0", "whoosh", 25.4, 0.22), ("sfx-s1", "click-soft", 25.66, 0.6), ("sfx-s2", "click-soft", 25.94, 0.6),
+    ("sfx-s3", "click-soft", 26.22, 0.6), ("sfx-snav", "click", 26.54, 0.4), ("sfx-s4", "click-soft", 26.76, 0.6),
+    ("sfx-s5", "click-soft", 27.04, 0.6), ("sfx-snav2", "click", 27.32, 0.4), ("sfx-s6", "click-soft", 27.54, 0.6),
+    ("sfx-st2", "whoosh-short", 28.1, 0.2), ("sfx-sup", "click", 29.06, 0.45),
+    ("sfx-swap", "pop", 29.2, 0.25), ("sfx-st3", "whoosh-short", 30.5, 0.2), ("sfx-t1", "click", 30.96, 0.45),
     ("sfx-t2", "click", 31.21, 0.45), ("sfx-t3", "click", 31.46, 0.45), ("sfx-sub", "click", 31.96, 0.5),
     ("sfx-ok", "chime", 32.11, 0.2),
     ("sfx-lg", "impact-bass-2", 35.85, 0.34), ("sfx-lsp", "sparkle", 36.0, 0.16), ("sfx-lw", "whoosh-short", 36.5, 0.22),
@@ -76,6 +77,7 @@ html = f'''<!doctype html>
       const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
       for (let i = 0; i < 48 * 8; i++) tl.set("#grain", {{ x: Math.round(rnd() * 96 - 48), y: Math.round(rnd() * 96 - 48) }}, i / 8);
       tl.to("#grain", {{ opacity: 0.1, duration: 1.0, ease: "power2.inOut" }}, 21.0);
+      tl.to("#grain", {{ opacity: 0, duration: 0.6, ease: "power2.inOut" }}, 43.2);
       window.__timelines["main"] = tl;
     </script>
   </body>

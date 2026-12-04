@@ -16,11 +16,12 @@ imgs = [("p1","50% 30%"),("p5","50% 50%"),("p3","50% 25%"),("p4","50% 40%"),("p6
         ("p3","20% 40%"),("p2","80% 40%"),("p4","70% 60%"),("p6","30% 30%"),("p1","70% 20%")]
 TW, TH = 168, 126
 def tpos(i): return 100 + (i % 5) * 178, 1262 + (i // 5) * 136
-picks = [(0, 1, 0), (2, 1, 1), (3, 1, 2), (1, 2, 0), (4, 2, 1)]   # tile, spread, slot
-pick_t = [0.25, 0.6, 0.95, 1.75, 2.0]
-FLY = 0.4
-NAV_T = 1.4
-S2_T, UP_T, S3_T = 2.5, 3.5, 5.1
+picks = [(0, 1, 0), (2, 1, 1), (3, 1, 2), (1, 2, 0), (4, 2, 1), (7, 3, 0)]   # tile, spread, slot — a different photo every time
+pick_t = [0.2, 0.48, 0.76, 1.3, 1.58, 2.08]
+FLY = 0.36
+NAVS = [1.08, 1.86]                         # next-spread taps: Spread 1 → 2 → 3
+NAV_T = NAVS[0]
+S2_T, UP_T, S3_T = 2.7, 3.6, 5.1
 TICKS = [5.5, 5.75, 6.0]
 SUBMIT_T, OK_T, OUT_T = 6.5, 6.65, 7.35
 SPX, SPY, SPW, SPH = 140, 770, 800, 340
@@ -33,10 +34,12 @@ def img(i, extra=""):
 def stack(prefix, texts, cls=""):
     return "".join(f'<span class="{cls}{" on" if i == 0 else ""}" id="{prefix}{i}">{t}</span>' for i, t in enumerate(texts))
 
-head = [f"{n} of {CAP} selected" for n in range(6)]
-navc = [f"{n} of {MAX} photos (at least {MIN})" for n in range(4)] + [f"{n} of {MAX} photos (at least {MIN})" for n in range(3)]
+head = [f"{n} of {CAP} selected" for n in range(7)]
+navc = [f"{n} of {MAX} photos (at least {MIN})" for n in range(4)] + [f"{n} of {MAX} photos (at least {MIN})" for n in range(3)] + [f"{n} of {MAX} photos (at least {MIN})" for n in range(2)]
+NAVBASE = {1: 0, 2: 4, 3: 7}
 chip1 = [f"{n}/{MAX}" for n in range(4)]
 chip2 = [f"{n}/{MAX}" for n in range(3)]
+chip3 = [f"{n}/{MAX}" for n in range(2)]
 
 heart = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'
 tiles = []
@@ -63,7 +66,7 @@ for k, (t, sp, slot) in enumerate(picks):
     flies.append(f'<div class="sl-fly" id="sl-f{k}" style="left:{x}px;top:{y}px">{img(t)}</div>')
     fl.append([pick_t[k], t, sp, slot, k, round(cx - (x + TW / 2), 1), round(cy - (y + TH / 2), 1), s])
 
-chips = [("Opening", ["0/1"], "sl-co"), ("Spread 1", chip1, "sl-c1-"), ("Spread 2", chip2, "sl-c2-"), ("Spread 3", [f"0/{MAX}"], "sl-c3-")]
+chips = [("Opening", ["0/1"], "sl-co"), ("Spread 1", chip1, "sl-c1-"), ("Spread 2", chip2, "sl-c2-"), ("Spread 3", chip3, "sl-c3-")]
 chip_html = ""
 for j, (name, vals, pre) in enumerate(chips):
     chip_html += f'<div class="sl-chip" id="sl-chip{j}" style="left:{120 + j * 144}px"><b>{name}</b><span class="sl-cv">{stack(pre, vals, "sl-cvs")}</span></div>'
@@ -72,7 +75,7 @@ chip_html += '<div class="sl-chip" id="sl-chip4" style="left:744px"><b>Closing</
 
 # Stage 2 rows
 ROW_Y = [700 + i * 96 for i in range(len(ROWS))]
-row_imgs = {0: [5], 1: [0, 2, 3], 2: [1, 4], 3: [6, 9, 12, 15], 4: [7, 10, 13, 16, 19]}
+row_imgs = {0: [5], 1: [0, 2, 3], 2: [1, 4], 3: [7, 9, 12, 15], 4: [6, 10, 13, 16, 19]}
 up = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b3aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>'
 dn = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b3aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
 rows = ""
@@ -89,7 +92,7 @@ for r, (name, n, fixed) in enumerate(ROWS):
 
 # Mini album spreads under the card (stages 2–3) mirror the arrangement: Spread 1–4
 MS = [(90, 1380), (570, 1380), (90, 1590), (570, 1590)]
-ms_imgs = [[0, 2, 3], [1, 4, 8], [6, 9, 12], [7, 10, 13]]
+ms_imgs = [[0, 2, 3], [1, 4, 8], [7, 9, 12], [6, 10, 13]]
 minis = ""
 for m, (x, y) in enumerate(MS):
     a, b, c = ms_imgs[m]
@@ -104,10 +107,14 @@ CB = [("cb0", 836, f"I have reviewed and confirmed my selected photographs ({FIN
       ("cb2", 1012, "I understand that further changes after submission require approval from the photography studio.")]
 cbs = "".join(f'<div class="sl-cb" style="top:{y}px"><div class="sl-box"><div class="sl-boxon" id="sl-{c}">{check}</div></div><div class="sl-cbt">{t}</div></div>' for c, y, t in CB)
 
+tags_html = ""
+for k, (t, sp, slot) in enumerate(picks):
+    cx, cy, s_ = centers[slot]
+    tags_html += f'<div class="sl-to" id="sl-to{k}" style="left:{round(cx - 92)}px;top:{SPY - 30}px">→ Spread {sp}</div>'
 taps = []
 for k, (t, tile, sp, slot, kk, dx, dy, s) in enumerate(fl):
     x, y = tpos(tile); taps.append((t, x + TW / 2, y + TH / 2))
-taps.append((NAV_T, 860, 710))
+for t in NAVS: taps.append((t, 860, 710))
 taps.append((UP_T, 714, ROW_Y[3] + 42))
 for t, (c, y, _) in zip(TICKS, CB): taps.append((t, 140, y + 20))
 taps.append((SUBMIT_T, 540, 1196))
@@ -154,6 +161,7 @@ html = f'''<template>
     .sl-cvs {{ position: absolute; left: 0; top: 0; width: 132px; text-align: center; font-size: 28px; font-weight: 800; color: #8a7f76; line-height: 36px; opacity: 0; }}
     .sl-cvs.on {{ opacity: 1; }}
     #sl-c1-2, #sl-c1-3, #sl-c2-2 {{ color: #2f8a57; }}
+    .sl-to {{ position: absolute; height: 52px; padding: 0 22px; border-radius: 999px; background: #06b6d4; color: #fff; font-size: 30px; font-weight: 900; line-height: 52px; white-space: nowrap; box-shadow: 0 12px 30px rgba(6, 182, 212, 0.5); opacity: 0; }}
     .sl-dots {{ position: absolute; top: 1168px; width: 40px; text-align: center; font-size: 34px; font-weight: 900; color: #978b7f; line-height: 40px; }}
     #sl-ring {{ position: absolute; left: 262px; top: 1148px; width: 140px; height: 92px; border-radius: 18px; border: 4px solid #5b3aa6; }}
     .sl-tile {{ position: absolute; width: {TW}px; height: {TH}px; border-radius: 12px; overflow: hidden; background: #ddd; }}
@@ -214,15 +222,16 @@ html = f'''<template>
         <div id="sl-bar"><div id="sl-fill"></div></div>
         <div class="sl-stk" id="sl-cnt">{stack("sl-hc", head)}</div>
         <div id="sl-spn">{SHEETS} spreads ({SHEETS * 2} pages)</div>
-        <div class="sl-stk" id="sl-navt">{stack("sl-nt", ["Spread 1 (pages 2–3)", "Spread 2 (pages 4–5)"])}</div>
+        <div class="sl-stk" id="sl-navt">{stack("sl-nt", ["Spread 1 (pages 2–3)", "Spread 2 (pages 4–5)", "Spread 3 (pages 6–7)"])}</div>
         <div class="sl-stk" id="sl-navc">{stack("sl-n", navc)}</div>
         <div class="sl-arw" style="left: 764px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a39689" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></div>
         <div class="sl-arw" id="sl-next" style="left: 832px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2a211c" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></div>
-        <div id="sl-view" data-layout-allow-overflow>{spread_html(1)}{spread_html(2)}</div>
+        <div id="sl-view" data-layout-allow-overflow>{spread_html(1)}{spread_html(2)}{spread_html(3)}</div>
         {chip_html}
         <div id="sl-ring"></div>
         {"".join(tiles)}
         {"".join(flies)}
+        {tags_html}
       </div>
 
       <div id="sl-st2">
@@ -292,7 +301,9 @@ html = f'''<template>
         tl.fromTo("#sl-p" + k, {{ opacity: 0, clipPath: "inset(162px 0px 0px 0px)" }}, {{ opacity: 1, clipPath: "inset(162px 0px 0px 0px)", duration: 0.1 }}, land);
       }}
       tl.to("#sl-f" + k, {{ opacity: 0, duration: 0.08 }}, land + 0.02);
-      const navBase = sp === 1 ? 0 : 4;
+      const navBase = {json.dumps(NAVBASE)}[sp];
+      tl.fromTo("#sl-to" + k, {{ opacity: 0, y: 16, scale: 0.7 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "back.out(3)" }}, land - 0.04);
+      tl.to("#sl-to" + k, {{ opacity: 0, y: -12, duration: 0.16, ease: "power2.in" }}, land + 0.24);
       sw("#sl-n" + (navBase + n - 1), "#sl-n" + (navBase + n), land);
       sw("#sl-c" + sp + "-" + (n - 1), "#sl-c" + sp + "-" + n, land);
       total++;
@@ -300,12 +311,15 @@ html = f'''<template>
       tl.to("#sl-fill", {{ scaleX: total / {CAP}, duration: 0.25, ease: "power2.out" }}, land);
     }});
     // Next spread
-    tl.fromTo("#sl-next", {{ scale: 1 }}, {{ scale: 0.88, duration: 0.08, yoyo: true, repeat: 1 }}, {NAV_T});
-    tl.to("#sl-s1", {{ x: -960, duration: 0.4, ease: "power3.inOut" }}, {NAV_T + 0.04});
-    tl.to("#sl-s2", {{ x: 0, duration: 0.4, ease: "power3.inOut" }}, {NAV_T + 0.04});
-    sw("#sl-nt0", "#sl-nt1", {NAV_T + 0.12});
-    sw("#sl-n3", "#sl-n4", {NAV_T + 0.12});
-    tl.to("#sl-ring", {{ x: 144, duration: 0.35, ease: "power3.inOut" }}, {NAV_T + 0.04});
+    tl.set("#sl-s3", {{ x: 960 }}, 0);
+    {json.dumps(NAVS)}.forEach((t, j) => {{
+      tl.fromTo("#sl-next", {{ scale: 1 }}, {{ scale: 0.88, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }}, t);
+      tl.to("#sl-s" + (j + 1), {{ x: -960, duration: 0.36, ease: "power3.inOut" }}, t + 0.04);
+      tl.fromTo("#sl-s" + (j + 2), {{ x: 960 }}, {{ x: 0, duration: 0.36, ease: "power3.inOut", immediateRender: false }}, t + 0.04);
+      sw("#sl-nt" + j, "#sl-nt" + (j + 1), t + 0.12);
+      sw("#sl-n" + (j === 0 ? 3 : 6), "#sl-n" + (j === 0 ? 4 : 7), t + 0.12);
+      tl.to("#sl-ring", {{ x: 144 * (j + 1), duration: 0.32, ease: "power3.inOut" }}, t + 0.04);
+    }});
 
     // Stage 2 (27.86 "which sheet comes first…")
     tl.to("#sl-h1a", {{ opacity: 0, y: -40, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }}, {S2_T - 0.1});
