@@ -7,11 +7,18 @@ work in this repo, render it, verify it, and deliver it. Execute — don't just 
 ## 1. Session start (every new cloud session)
 
 ```bash
-bash Scripts/setup.sh      # idempotent; restores FFmpeg, fonts, HyperFrames, Whisper, yt-dlp
-bash Scripts/verify.sh     # versions + functional checks (add --render for a HyperFrames test)
+bash Scripts/setup.sh      # idempotent bootstrap (Scripts/bootstrap.sh --with-vmaf --with-blender); STUDIO_LIGHT=1 skips both
+bash Scripts/verify.sh     # 44 version + functional checks (--render adds a HyperFrames render, --json F a report)
 ```
 If `node_modules/` and `.venv/` already exist, skip setup unless something fails.
 Python tools live in `.venv` (`. .venv/bin/activate`, or use the Scripts — they activate it).
+Environment, tiers, pins and quirks: `docs/ENVIRONMENT.md`. Every tool and its status: `config/tool-registry.json`
+(rendered to `docs/TOOLS.md` and `docs/SECURITY-LICENSES.md` by `Scripts/registry_docs.py`). Functional tests:
+`.venv/bin/python tests/run_all.py [-k name] [--fresh-restore]` (19 tests, see `tests/README.md`).
+
+**For any new video, start with the `production-workflow-orchestrator` skill**: it runs the 19-step pipeline in
+`docs/PIPELINE.md` (standards in `docs/STANDARDS.md`) and hands each step to one of the 20 role skills in
+`.claude/skills/`. `python Scripts/select_tools.py "<the brief>"` gives the cheapest tool chain and export preset.
 
 ## 2. Tools
 
@@ -21,6 +28,14 @@ Python tools live in `.venv` (`. .venv/bin/activate`, or use the Scripts — the
 | FFmpeg 6.1 | trimming, grading, reformatting, transitions, mixing, encoding | `Scripts/*.sh`, `Scripts/*.py` |
 | OpenAI Whisper | Tamil + English transcription, Tamil→English translation | `Scripts/subtitles.sh` |
 | yt-dlp | downloading **authorised** media only | `Scripts/fetch.sh <url> --authorized` |
+| Remotion 4.0.545 | React/data-driven or batch videos only (one renderer per video) | `npx remotion render entry.jsx Comp out.mp4`; skill `remotion-best-practices`. Licence: free for ≤ 3 people, company licence otherwise — confirm with the owner |
+| Three.js 0.187 / GSAP / anime.js / lottie-web / Motion | 3D and animation inside HyperFrames | skill `3d-animation-designer`; copy `three.module.js` + `three.core.js` to `assets/vendor/`, drive with the `hf-seek` event |
+| Blender 4.0 (headless) | real modelled 3D scenes only | `blender -b -P script.py` (Cycles CPU, `use_denoising=False`) |
+| faster-whisper 1.2.1 | fast word-timestamp transcription, script-aligned captions | `Scripts/transcribe.py in --lang ta\|en [--script approved.txt] --srt out.srt --json words.json` |
+| Playwright (preinstalled) | deterministic app / website screen recordings | `node Scripts/record_web.mjs <url> out.mp4 --device "iPhone 15 Pro" --duration 7` |
+| rembg / MediaPipe / PySceneDetect / auto-editor / librosa | cut-outs, segmentation, shot detection, silence cuts, beat analysis | see `docs/TOOLS.md` |
+| Netflix VMAF 3.0 + MediaInfo | objective quality and file inspection | used by `Scripts/qa.py` |
+| Paid generative video (Veo, Kling, Runway, Sora, Higgsfield, HeyGen, ElevenLabs, Replicate, fal) | **dry-run plans only** | `Scripts/integrations/genai_adapter.py plan --provider <p>`; needs owner approval + key — never run without both |
 
 **Before writing or editing any HyperFrames composition, invoke the `/hyperframes` skill** and
 follow its contract (paused timelines registered on `window.__timelines`, `fromTo` in scenes,
@@ -60,6 +75,12 @@ Never commit original media, large videos/audio, credentials, cookies or temp fi
 | analyse a reference video | `Scripts/analyze_reference.py Input/ref.mp4 [--transcribe --lang ta]` → `Output/analysis/<name>/report.md` |
 | portrait / landscape / square, Full HD / 4K | `Scripts/reformat.sh in out --aspect 9:16|16:9|1:1|4:5 --res 1080|4k --fit blur|crop|pad`; HyperFrames 4K: `--4k` at project creation |
 | download a client's link | `Scripts/fetch.sh <url> --authorized` (YouTube is blocked from cloud IPs — ask for the file) |
+| SaaS / app demo, screen recording | `node Scripts/record_web.mjs <url> out.mp4 --device "iPhone 15 Pro"` (or `--viewport 1920x1080`), then HyperFrames device frame + callouts (skill `saas-product-demo-creator`) |
+| brand colours, logo, prices / offers | `Scripts/brand.py css\|json\|logo <key>\|offer <id>` from `Assets/brands/<brand>/` — offers only when approved and unexpired; never hardcode prices in templates |
+| platform versions / final master | `Scripts/export.py in out --preset reels\|shorts\|tiktok\|feed45\|square\|landscape\|4k\|4k-vertical\|whatsapp\|review [--fit blur\|crop\|pad] [--target-mb N]` (presets in `config/render-presets.json`) |
+| QA any render | `Scripts/qa.py out.mp4 --preset <p> [--ref master.mp4] [--subs x.srt] [--max-mb N] --sheet sheet.jpg --json qa.json` (exit 1 on FAIL) |
+| noisy voice | `Scripts/denoise.sh in out --strength light\|medium\|strong [--voice]` |
+| AI-generated footage / avatar | `Scripts/integrations/genai_adapter.py plan …` → show the plan and cost to the owner; locally use stills + 2.5D camera moves, labelled as animation |
 
 ## 5. Delivery standards
 
@@ -73,9 +94,9 @@ Never commit original media, large videos/audio, credentials, cookies or temp fi
 
 ## 6. Verify before claiming anything works
 
-After every render: `ffprobe` (codec, size, fps, frame count, duration), decode the whole file
-(`ffmpeg -v error -i out.mp4 -f null -`), and look at extracted frames (tile 4–6 frames into one
-JPG and view it). Report exactly what was verified; say plainly what wasn't.
+After every render run `Scripts/qa.py` (spec, full decode, first frame, black/freeze, loudness, optional
+VMAF/SSIM vs master, subtitle sync/overflow, size) and **view its contact sheet** yourself. Report exactly what was
+verified; say plainly what wasn't. Never call stills or motion graphics "AI-generated footage".
 
 ## 7. Rules
 
