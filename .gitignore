@@ -83,3 +83,7 @@ models/
 tests/out/
 config/integrations.json
 Projects/*/work/
+# HyperFrames review snapshots
+Projects/*/snaps/
+# client album photos (regenerated from Input/ by the project prep script)
+Projects/sevenos-flipbook-reel/assets/images/album/

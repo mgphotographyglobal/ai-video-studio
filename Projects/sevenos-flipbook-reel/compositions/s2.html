@@ -1,0 +1,144 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #fff; }
+#root .ln { position: absolute; left: 120px; width: 840px; text-align: center; white-space: nowrap; }
+#root .h { font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; text-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+#root .cy { color: #22D3EE; }
+#root .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .rig { position: absolute; transform-style: preserve-3d; }
+#root .floor { position: absolute; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.6), rgba(0,0,0,0) 70%); }
+#root .tag { position: absolute; font-size: 17px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+
+#root .bk { position: absolute; transform-style: preserve-3d; }
+#root .bp { position: absolute; top: 0; background-size: cover; background-position: center; }
+#root .bp.l { left: 0; box-shadow: -3px 3px 0 #e6dfd3, -6px 6px 0 #d6cfc2, -9px 9px 0 #c9c1b3, 0 40px 70px rgba(0,0,0,0.55); }
+#root .bp.r { box-shadow: 3px 3px 0 #e6dfd3, 6px 6px 0 #d6cfc2, 9px 9px 0 #c9c1b3, 0 40px 70px rgba(0,0,0,0.55); }
+#root .bp.l::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(40,25,10,0.32), rgba(40,25,10,0.08) 7%, rgba(0,0,0,0) 16%); }
+#root .bp.r::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,25,10,0.32), rgba(40,25,10,0.08) 7%, rgba(0,0,0,0) 16%); }
+#root .bsh { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+#root .bsh.r { background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 80%); }
+#root .bsh.l { background: linear-gradient(270deg, rgba(0,0,0,0.55), rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 80%); }
+#root .st { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform-origin: 0 50%; }
+#root .fc { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-repeat: no-repeat; }
+#root .fc.b { transform: rotateY(180deg); }
+#root .fc i { position: absolute; inset: 0; background: #000; opacity: 0; }
+#root .fc.g0 { box-shadow: inset 14px 0 18px -10px rgba(40,25,10,0.35); }
+#root .fc.b.g0 { box-shadow: inset -14px 0 18px -10px rgba(40,25,10,0.35); }
+
+#s2-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #0f2747, #08182D 50%, #080F20 85%); }
+#s2-glow { position: absolute; left: 90px; top: 760px; width: 900px; height: 700px; background: radial-gradient(ellipse, rgba(255,196,140,0.22), rgba(255,196,140,0) 65%); }
+#s2-intro { top: 292px; font-size: 34px; font-weight: 700; letter-spacing: 0.42em; color: rgba(255,255,255,0.82); }
+#s2-logo { position: absolute; left: 340px; top: 350px; width: 400px; height: 200px; border-radius: 26px; background: #fff; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.4); }
+#s2-logo img { position: absolute; left: 0; top: 0; width: 400px; height: 200px; object-fit: contain; }
+#s2-shine { position: absolute; left: -160px; top: -40px; width: 120px; height: 300px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.85), rgba(255,255,255,0)); }
+#s2-dg { top: 574px; font-size: 50px; font-weight: 800; letter-spacing: 0.34em; color: #22D3EE; }
+#s2-fb { top: 632px; font-size: 118px; }
+#s2-cam { perspective: 1600px; perspective-origin: 540px 1010px; }
+#s2-floor { left: 190px; top: 1235px; width: 700px; height: 110px; }
+</style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+
+    <div id="s2-bg"></div><div id="s2-glow"></div>
+    <div class="floor" id="s2-floor"></div>
+    <div class="cam" id="s2-cam" data-layout-ignore><div class="rig" id="s2-rig" style="left: 190px; top: 774px; width: 700px; height: 473px"><div class="bk" id="b2" style="left: 0; top: 0; width: 700px; height: 473px">
+<div class="bp r" style="left: 350px; width: 350px; height: 473px; background-image: url(assets/images/album/p-newborn.jpg)"><div class="bsh r" id="b2-shR"></div></div>
+<div style="position: absolute; left: 350px; top: 0; transform-style: preserve-3d">
+<div class="st" id="b2-l0-s0" style="width: 35.000px; height: 473px"><div class="fc f g0" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/cover.jpg); background-position: 0.00px 0"><i></i></div><div class="fc b g0" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/p-blank.jpg); background-position: -315.00px 0"><i></i></div>
+<div class="st" id="b2-l0-s1" style="width: 35.000px; height: 473px"><div class="fc f" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/cover.jpg); background-position: -35.00px 0"><i></i></div><div class="fc b" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/p-blank.jpg); background-position: -280.00px 0"><i></i></div>
+<div class="st" id="b2-l0-s2" style="width: 35.000px; height: 473px"><div class="fc f" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/cover.jpg); background-position: -70.00px 0"><i></i></div><div class="fc b" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/p-blank.jpg); background-position: -245.00px 0"><i></i></div>
+<div class="st" id="b2-l0-s3" style="width: 35.000px; height: 473px"><div class="fc f" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/cover.jpg); background-position: -105.00px 0"><i></i></div><div class="fc b" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/p-blank.jpg); background-position: -210.00px 0"><i></i></div>
+<div class="st" id="b2-l0-s4" style="width: 35.000px; height: 473px"><div class="fc f" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/cover.jpg); background-position: -140.00px 0"><i></i></div><div class="fc b" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/p-blank.jpg); background-position: -175.00px 0"><i></i></div>
+<div class="st" id="b2-l0-s5" style="width: 35.000px; height: 473px"><div class="fc f" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/cover.jpg); background-position: -175.00px 0"><i></i></div><div class="fc b" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/p-blank.jpg); background-position: -140.00px 0"><i></i></div>
+<div class="st" id="b2-l0-s6" style="width: 35.000px; height: 473px"><div class="fc f" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/cover.jpg); background-position: -210.00px 0"><i></i></div><div class="fc b" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/p-blank.jpg); background-position: -105.00px 0"><i></i></div>
+<div class="st" id="b2-l0-s7" style="width: 35.000px; height: 473px"><div class="fc f" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/cover.jpg); background-position: -245.00px 0"><i></i></div><div class="fc b" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/p-blank.jpg); background-position: -70.00px 0"><i></i></div>
+<div class="st" id="b2-l0-s8" style="width: 35.000px; height: 473px"><div class="fc f" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/cover.jpg); background-position: -280.00px 0"><i></i></div><div class="fc b" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/p-blank.jpg); background-position: -35.00px 0"><i></i></div>
+<div class="st" id="b2-l0-s9" style="width: 35.000px; height: 473px"><div class="fc f" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/cover.jpg); background-position: -315.00px 0"><i></i></div><div class="fc b" style="width: 36.20px; height: 473px; background-size: 350px 473px; background-image: url(assets/images/album/p-blank.jpg); background-position: 0.00px 0"><i></i></div>
+</div></div></div></div></div></div></div></div></div></div></div>
+</div></div></div>
+    <div class="ln" id="s2-intro">INTRODUCING</div>
+    <div id="s2-logo"><img src="assets/images/logo-gallery.jpg" alt="SevenOS Gallery" /><div id="s2-shine"></div></div>
+    <div class="ln" id="s2-dg">DIGITAL</div>
+    <div class="ln h" id="s2-fb">FLIPBOOK</div>
+
+  </div>
+  <script>
+    (function () {
+    const S0 = 9.0, DUR = 3.75;
+    const T = (x) => +(x - S0).toFixed(3);
+    
+function hfBook(bid, N, pw, leaves, B) {
+  const sw = pw / N, L = leaves.length;
+  const els = leaves.map((lf, i) => {
+    const s = [], f = [], b = [];
+    for (let k = 0; k < N; k++) {
+      const e = document.getElementById(bid + "-l" + i + "-s" + k);
+      s.push(e); f.push(e.children[0].firstElementChild); b.push(e.children[1].firstElementChild);
+    }
+    return { s, f, b };
+  });
+  const shR = document.getElementById(bid + "-shR"), shL = document.getElementById(bid + "-shL");
+  const W = [0]; let tot = 0;
+  for (let k = 1; k < N; k++) { W[k] = Math.pow(k, 1.7); tot += W[k]; }
+  for (let k = 1; k < N; k++) W[k] /= tot;
+  const pAt = (lf, t) => {
+    let p = lf.p0;
+    for (const [t0, d, a, b] of lf.flips) {
+      if (t >= t0 + d) p = b; else if (t > t0) { p = a + (b - a) * (t - t0) / d; break; } else break;
+    }
+    return Math.min(1, Math.max(0, p));
+  };
+  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  return function render(t) {
+    let sr = 0, sl = 0;
+    leaves.forEach((lf, i) => {
+      const p = pAt(lf, t), e = ease(p), sn = Math.sin(Math.PI * p);
+      const turning = p > 0.0005 && p < 0.9995;
+      // free edge leads while lifting, trails while landing, plus a soft constant curl
+      const bend = (-0.7 * Math.sin(2 * Math.PI * p) + 0.35 * sn) * B;
+      const A0 = -180 * e;
+      const z = turning ? (L + 2) * 0.9 + 26 * sn : p >= 0.9995 ? (i + 1) * 0.9 : (L - i) * 0.9;
+      const E = els[i];
+      let th = A0;
+      for (let k = 0; k < N; k++) {
+        const a = k === 0 ? A0 : bend * W[k];
+        if (k > 0) th += a;
+        E.s[k].style.transform = k === 0 ? "translateZ(" + z.toFixed(2) + "px) rotateY(" + a.toFixed(3) + "deg)"
+                                         : "translateX(" + sw.toFixed(3) + "px) rotateY(" + a.toFixed(3) + "deg)";
+        const c = Math.abs(Math.cos((th * Math.PI) / 180));
+        const o = turning ? (0.5 * (1 - c) + 0.06 * sn).toFixed(3) : 0;
+        E.f[k].style.opacity = o; E.b[k].style.opacity = o;
+      }
+      if (turning) { if (p < 0.5) sr = Math.max(sr, sn); else sl = Math.max(sl, sn); }
+    });
+    if (shR) shR.style.opacity = (0.5 * sr).toFixed(3);
+    if (shL) shL.style.opacity = (0.5 * sl).toFixed(3);
+  };
+}
+
+    const tl = gsap.timeline({ paused: true });
+    tl.set({}, {}, DUR);
+const B2 = hfBook("b2", 10, 350, [{"p0": 0, "flips": [[11.78, 0.75, 0, 1]]}], 55);
+    tl.eventCallback("onUpdate", () => B2(tl.time() + S0)); B2(S0);
+    tl.fromTo("#s2-bg", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+    // the closed album comes forward out of the dark (centred: only the right half exists while closed)
+    tl.fromTo("#s2-rig", { x: -175, z: -1500, rotationY: 38, rotationX: 24, y: -80 }, { x: -175, z: 0, rotationY: -8, rotationX: 18, y: 0, duration: 2.3, ease: "expo.out" }, T(9.12));
+    tl.fromTo("#s2-floor", { opacity: 0, scaleX: 0.3 }, { opacity: 1, scaleX: 0.55, duration: 1.6, ease: "power2.out" }, T(9.4));
+    tl.fromTo("#s2-glow", { opacity: 0 }, { opacity: 1, duration: 1.2 }, T(9.4));
+    tl.fromTo("#s2-intro", { opacity: 0, scale: 1.18, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "power3.out" }, T(9.12));
+    // logo on its white card (10.34 "SevenOS Gallery")
+    tl.fromTo("#s2-logo", { opacity: 0, scale: 0.86, y: 20, filter: "blur(10px)" }, { opacity: 1, scale: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, T(10.3));
+    tl.fromTo("#s2-shine", { x: 0 }, { x: 700, duration: 0.8, ease: "power2.inOut" }, T(10.6));
+    // 11.72 "Digital Flipbook"
+    tl.fromTo("#s2-dg", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T(11.68));
+    tl.fromTo("#s2-fb", { opacity: 0, scale: 1.25, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, T(11.74));
+    // cover opens (11.78–12.53) while the book slides to centre the spread
+    tl.to("#s2-rig", { x: 0, rotationY: 0, duration: 0.75, ease: "power3.inOut" }, T(11.78));
+    tl.to("#s2-floor", { scaleX: 1, duration: 0.75, ease: "power3.inOut" }, T(11.78));
+    // hand-off to the carousel: straighten to the carousel's centre pose
+    tl.to("#s2-rig", { rotationX: 0, duration: 0.35, ease: "power2.inOut" }, T(12.4));
+    tl.to(["#s2-intro", "#s2-logo", "#s2-dg", "#s2-fb"], { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.3, ease: "power2.in", stagger: 0.03 }, T(12.42));
+
+    window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

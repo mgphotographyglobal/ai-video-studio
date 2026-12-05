@@ -1,0 +1,146 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #fff; }
+#root .ln { position: absolute; left: 120px; width: 840px; text-align: center; white-space: nowrap; }
+#root .h { font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; text-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+#root .cy { color: #22D3EE; }
+#root .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .rig { position: absolute; transform-style: preserve-3d; }
+#root .floor { position: absolute; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.6), rgba(0,0,0,0) 70%); }
+#root .tag { position: absolute; font-size: 17px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+
+#root .bk { position: absolute; transform-style: preserve-3d; }
+#root .bp { position: absolute; top: 0; background-size: cover; background-position: center; }
+#root .bp.l { left: 0; box-shadow: -3px 3px 0 #e6dfd3, -6px 6px 0 #d6cfc2, -9px 9px 0 #c9c1b3, 0 40px 70px rgba(0,0,0,0.55); }
+#root .bp.r { box-shadow: 3px 3px 0 #e6dfd3, 6px 6px 0 #d6cfc2, 9px 9px 0 #c9c1b3, 0 40px 70px rgba(0,0,0,0.55); }
+#root .bp.l::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(40,25,10,0.32), rgba(40,25,10,0.08) 7%, rgba(0,0,0,0) 16%); }
+#root .bp.r::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,25,10,0.32), rgba(40,25,10,0.08) 7%, rgba(0,0,0,0) 16%); }
+#root .bsh { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+#root .bsh.r { background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 80%); }
+#root .bsh.l { background: linear-gradient(270deg, rgba(0,0,0,0.55), rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 80%); }
+#root .st { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform-origin: 0 50%; }
+#root .fc { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-repeat: no-repeat; }
+#root .fc.b { transform: rotateY(180deg); }
+#root .fc i { position: absolute; inset: 0; background: #000; opacity: 0; }
+#root .fc.g0 { box-shadow: inset 14px 0 18px -10px rgba(40,25,10,0.35); }
+#root .fc.b.g0 { box-shadow: inset -14px 0 18px -10px rgba(40,25,10,0.35); }
+
+#s3-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 52%, #10284a, #08182D 45%, #060b16 85%); }
+#s3-fl { position: absolute; left: 0; top: 1250px; width: 1080px; height: 670px; background: linear-gradient(180deg, rgba(6,182,212,0.07), rgba(0,0,0,0) 60%); }
+#s3-halo { position: absolute; left: 140px; top: 700px; width: 800px; height: 620px; background: radial-gradient(ellipse, rgba(34,211,238,0.22), rgba(34,211,238,0) 65%); }
+#s3-a { top: 290px; font-size: 46px; font-weight: 800; letter-spacing: 0.3em; color: rgba(255,255,255,0.85); }
+#s3-b { top: 352px; font-size: 104px; }
+#s3-c { top: 458px; font-size: 104px; }
+#s3-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 1400px; perspective-origin: 540px 1010px; }
+#s3-ring { position: absolute; left: 190px; top: 774px; width: 700px; height: 473px; transform-style: preserve-3d; }
+#root .ci { position: absolute; left: 0; top: 0; width: 700px; height: 473px; box-shadow: 0 40px 80px rgba(0,0,0,0.55);
+  -webkit-box-reflect: below 14px linear-gradient(rgba(0,0,0,0) 66%, rgba(255,255,255,0.2)); }
+#root .ci img { position: absolute; left: 0; top: 0; width: 700px; height: 473px; object-fit: cover; display: block; }
+#root .ci .gut { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0) 44%, rgba(40,25,10,0.28) 50%, rgba(0,0,0,0) 56%); }
+</style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+
+    <div id="s3-bg"></div><div id="s3-fl"></div><div id="s3-halo"></div>
+    <div id="s3-stage" data-layout-ignore><div id="s3-ring"><div class="ci" id="s3-i0"><img src="assets/images/album/thumb-spread2.jpg" alt="" /><div class="gut"></div></div>
+<div class="ci" id="s3-i1"><img src="assets/images/album/spread-e.jpg" alt="" /><div class="gut"></div></div>
+<div class="ci" id="s3-i2"><img src="assets/images/album/spread-b.jpg" alt="" /><div class="gut"></div></div>
+<div class="ci" id="s3-i3"><img src="assets/images/album/spread-c.jpg" alt="" /><div class="gut"></div></div>
+<div class="ci" id="s3-i4"><img src="assets/images/album/spread-d.jpg" alt="" /><div class="gut"></div></div>
+<div class="ci" id="s3-i5"><img src="assets/images/album/spread-a.jpg" alt="" /><div class="gut"></div></div>
+<div class="ci" id="s3-i6"><img src="assets/images/album/thumb-spread3.jpg" alt="" /><div class="gut"></div></div></div></div>
+    <div class="ln" id="s3-a">A NEW WAY TO</div>
+    <div class="ln h" id="s3-b">EXPERIENCE</div>
+    <div class="ln h cy" id="s3-c">ALBUMS</div>
+
+  </div>
+  <script>
+    (function () {
+    const S0 = 12.55, DUR = 3.75;
+    const T = (x) => +(x - S0).toFixed(3);
+    
+function hfBook(bid, N, pw, leaves, B) {
+  const sw = pw / N, L = leaves.length;
+  const els = leaves.map((lf, i) => {
+    const s = [], f = [], b = [];
+    for (let k = 0; k < N; k++) {
+      const e = document.getElementById(bid + "-l" + i + "-s" + k);
+      s.push(e); f.push(e.children[0].firstElementChild); b.push(e.children[1].firstElementChild);
+    }
+    return { s, f, b };
+  });
+  const shR = document.getElementById(bid + "-shR"), shL = document.getElementById(bid + "-shL");
+  const W = [0]; let tot = 0;
+  for (let k = 1; k < N; k++) { W[k] = Math.pow(k, 1.7); tot += W[k]; }
+  for (let k = 1; k < N; k++) W[k] /= tot;
+  const pAt = (lf, t) => {
+    let p = lf.p0;
+    for (const [t0, d, a, b] of lf.flips) {
+      if (t >= t0 + d) p = b; else if (t > t0) { p = a + (b - a) * (t - t0) / d; break; } else break;
+    }
+    return Math.min(1, Math.max(0, p));
+  };
+  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  return function render(t) {
+    let sr = 0, sl = 0;
+    leaves.forEach((lf, i) => {
+      const p = pAt(lf, t), e = ease(p), sn = Math.sin(Math.PI * p);
+      const turning = p > 0.0005 && p < 0.9995;
+      // free edge leads while lifting, trails while landing, plus a soft constant curl
+      const bend = (-0.7 * Math.sin(2 * Math.PI * p) + 0.35 * sn) * B;
+      const A0 = -180 * e;
+      const z = turning ? (L + 2) * 0.9 + 26 * sn : p >= 0.9995 ? (i + 1) * 0.9 : (L - i) * 0.9;
+      const E = els[i];
+      let th = A0;
+      for (let k = 0; k < N; k++) {
+        const a = k === 0 ? A0 : bend * W[k];
+        if (k > 0) th += a;
+        E.s[k].style.transform = k === 0 ? "translateZ(" + z.toFixed(2) + "px) rotateY(" + a.toFixed(3) + "deg)"
+                                         : "translateX(" + sw.toFixed(3) + "px) rotateY(" + a.toFixed(3) + "deg)";
+        const c = Math.abs(Math.cos((th * Math.PI) / 180));
+        const o = turning ? (0.5 * (1 - c) + 0.06 * sn).toFixed(3) : 0;
+        E.f[k].style.opacity = o; E.b[k].style.opacity = o;
+      }
+      if (turning) { if (p < 0.5) sr = Math.max(sr, sn); else sl = Math.max(sl, sn); }
+    });
+    if (shR) shR.style.opacity = (0.5 * sr).toFixed(3);
+    if (shL) shL.style.opacity = (0.5 * sl).toFixed(3);
+  };
+}
+
+    const tl = gsap.timeline({ paused: true });
+    tl.set({}, {}, DUR);
+
+    const NI = 7, STEPS = [[13.15, 0.72, 1, 2], [13.93, 0.72, 2, 3], [14.71, 0.72, 3, 4]], FLY = [15.42, 0.7], ACT = 4;
+    const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+    const cl = (x) => Math.min(1, Math.max(0, x));
+    const centre = (t) => { let c = 1; for (const [t0, d, a, b] of STEPS) { if (t >= t0 + d) c = b; else if (t > t0) { c = a + (b - a) * ease((t - t0) / d); break; } else break; } return c; };
+    const els = Array.from({ length: NI }, (_, i) => document.getElementById("s3-i" + i));
+    function pose(t) {
+      const c = centre(t), v = Math.abs(centre(t + 1 / 60) - centre(t - 1 / 60)) * 30;  // index units per second
+      const k = ease(cl((t - FLY[0]) / FLY[1]));
+      els.forEach((el, i) => {
+        const s = i - c, a = Math.abs(s), sg = Math.sign(s), m = Math.min(a, 1);
+        let x = a < 1 ? 440 * s : sg * (440 + (a - 1) * 150);
+        let z = -m * 380 - Math.max(a - 1, 0) * 170 + (a < 0.5 ? 40 * (1 - 2 * a) : 0);
+        let ry = -sg * m * 60, y = 0, sc = 1, op = a > 2.6 ? Math.max(0, 1 - (a - 2.6) * 2) : 1;
+        let blur = Math.min(a * 2.6, 7) + v * 1.6 * (a < 1.2 ? 1 : 0.6);
+        if (i === ACT) { z += k * 490; y = -50 * k; } else { op *= 1 - k; }
+        if (i === ACT) blur = blur * (1 - k);
+        el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px," + z.toFixed(2) + "px) rotateY(" + ry.toFixed(3) + "deg)";
+        el.style.filter = "blur(" + blur.toFixed(2) + "px) brightness(" + (1 - Math.min(a, 2) * 0.2).toFixed(3) + ")";
+        el.style.opacity = op.toFixed(3);
+        el.style.zIndex = String(100 - Math.round(a * 10));
+      });
+    }
+    tl.eventCallback("onUpdate", () => pose(tl.time() + S0)); pose(S0);
+    tl.fromTo("#s3-a", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, T(12.72));
+    tl.fromTo("#s3-b", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, T(12.82));
+    tl.fromTo("#s3-c", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, T(12.94));
+    tl.fromTo("#s3-halo", { opacity: 0.4 }, { opacity: 1, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, T(12.6));
+    tl.to(["#s3-a", "#s3-b", "#s3-c"], { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.3, ease: "power2.in" }, T(15.42));
+    tl.to(["#s3-fl", "#s3-halo"], { opacity: 0, duration: 0.5 }, T(15.5));
+
+    window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

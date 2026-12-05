@@ -1,0 +1,153 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #fff; }
+#root .ln { position: absolute; left: 120px; width: 840px; text-align: center; white-space: nowrap; }
+#root .h { font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; text-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+#root .cy { color: #22D3EE; }
+#root .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .rig { position: absolute; transform-style: preserve-3d; }
+#root .floor { position: absolute; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.6), rgba(0,0,0,0) 70%); }
+#root .tag { position: absolute; font-size: 17px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+
+#root .bk { position: absolute; transform-style: preserve-3d; }
+#root .bp { position: absolute; top: 0; background-size: cover; background-position: center; }
+#root .bp.l { left: 0; box-shadow: -3px 3px 0 #e6dfd3, -6px 6px 0 #d6cfc2, -9px 9px 0 #c9c1b3, 0 40px 70px rgba(0,0,0,0.55); }
+#root .bp.r { box-shadow: 3px 3px 0 #e6dfd3, 6px 6px 0 #d6cfc2, 9px 9px 0 #c9c1b3, 0 40px 70px rgba(0,0,0,0.55); }
+#root .bp.l::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(40,25,10,0.32), rgba(40,25,10,0.08) 7%, rgba(0,0,0,0) 16%); }
+#root .bp.r::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,25,10,0.32), rgba(40,25,10,0.08) 7%, rgba(0,0,0,0) 16%); }
+#root .bsh { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+#root .bsh.r { background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 80%); }
+#root .bsh.l { background: linear-gradient(270deg, rgba(0,0,0,0.55), rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 80%); }
+#root .st { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform-origin: 0 50%; }
+#root .fc { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-repeat: no-repeat; }
+#root .fc.b { transform: rotateY(180deg); }
+#root .fc i { position: absolute; inset: 0; background: #000; opacity: 0; }
+#root .fc.g0 { box-shadow: inset 14px 0 18px -10px rgba(40,25,10,0.35); }
+#root .fc.b.g0 { box-shadow: inset -14px 0 18px -10px rgba(40,25,10,0.35); }
+
+#s7-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, #2a1a10, #120d0c 55%, #07060a); }
+#s7-key { position: absolute; left: -60px; top: 480px; width: 1200px; height: 1000px; background: radial-gradient(ellipse, rgba(255,196,140,0.38), rgba(255,170,110,0) 62%); }
+#s7-vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6)); }
+#s7-cam { perspective: 1800px; perspective-origin: 540px 900px; }
+#s7-floor { left: 110px; top: 1160px; width: 860px; height: 120px; }
+#s7-a { top: 300px; font-size: 62px; }
+#s7-b { top: 376px; font-size: 86px; }
+#s7-c { top: 300px; font-size: 62px; }
+#s7-d { top: 376px; font-size: 104px; }
+</style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+
+    <div id="s7-bg"></div><div id="s7-key"></div>
+    <div class="floor" id="s7-floor"></div>
+    <div class="cam" id="s7-cam" data-layout-ignore><div class="rig" id="s7-rig" style="left: 110px; top: 610px; width: 860px; height: 581px"><div class="bk" id="b7" style="left: 0; top: 0; width: 860px; height: 581px">
+<div class="bp l" style="width: 430px; height: 581px; background-image: url(assets/images/album/p-grandma.jpg)"><div class="bsh l" id="b7-shL"></div></div>
+<div class="bp r" style="left: 430px; width: 430px; height: 581px; background-image: url(assets/images/album/p-boy-right.jpg)"><div class="bsh r" id="b7-shR"></div></div>
+<div style="position: absolute; left: 430px; top: 0; transform-style: preserve-3d">
+<div class="st" id="b7-l0-s0" style="width: 43.000px; height: 581px"><div class="fc f g0" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-newborn.jpg); background-position: 0.00px 0"><i></i></div><div class="fc b g0" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-family.jpg); background-position: -387.00px 0"><i></i></div>
+<div class="st" id="b7-l0-s1" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -43.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-family.jpg); background-position: -344.00px 0"><i></i></div>
+<div class="st" id="b7-l0-s2" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -86.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-family.jpg); background-position: -301.00px 0"><i></i></div>
+<div class="st" id="b7-l0-s3" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -129.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-family.jpg); background-position: -258.00px 0"><i></i></div>
+<div class="st" id="b7-l0-s4" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -172.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-family.jpg); background-position: -215.00px 0"><i></i></div>
+<div class="st" id="b7-l0-s5" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -215.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-family.jpg); background-position: -172.00px 0"><i></i></div>
+<div class="st" id="b7-l0-s6" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -258.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-family.jpg); background-position: -129.00px 0"><i></i></div>
+<div class="st" id="b7-l0-s7" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -301.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-family.jpg); background-position: -86.00px 0"><i></i></div>
+<div class="st" id="b7-l0-s8" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -344.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-family.jpg); background-position: -43.00px 0"><i></i></div>
+<div class="st" id="b7-l0-s9" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -387.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-family.jpg); background-position: 0.00px 0"><i></i></div>
+</div></div></div></div></div></div></div></div></div></div></div>
+<div style="position: absolute; left: 430px; top: 0; transform-style: preserve-3d">
+<div class="st" id="b7-l1-s0" style="width: 43.000px; height: 581px"><div class="fc f g0" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-father.jpg); background-position: 0.00px 0"><i></i></div><div class="fc b g0" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -387.00px 0"><i></i></div>
+<div class="st" id="b7-l1-s1" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-father.jpg); background-position: -43.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -344.00px 0"><i></i></div>
+<div class="st" id="b7-l1-s2" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-father.jpg); background-position: -86.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -301.00px 0"><i></i></div>
+<div class="st" id="b7-l1-s3" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-father.jpg); background-position: -129.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -258.00px 0"><i></i></div>
+<div class="st" id="b7-l1-s4" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-father.jpg); background-position: -172.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -215.00px 0"><i></i></div>
+<div class="st" id="b7-l1-s5" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-father.jpg); background-position: -215.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -172.00px 0"><i></i></div>
+<div class="st" id="b7-l1-s6" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-father.jpg); background-position: -258.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -129.00px 0"><i></i></div>
+<div class="st" id="b7-l1-s7" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-father.jpg); background-position: -301.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -86.00px 0"><i></i></div>
+<div class="st" id="b7-l1-s8" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-father.jpg); background-position: -344.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -43.00px 0"><i></i></div>
+<div class="st" id="b7-l1-s9" style="width: 43.000px; height: 581px"><div class="fc f" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-father.jpg); background-position: -387.00px 0"><i></i></div><div class="fc b" style="width: 44.20px; height: 581px; background-size: 430px 581px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: 0.00px 0"><i></i></div>
+</div></div></div></div></div></div></div></div></div></div></div>
+</div></div></div>
+    <div id="s7-vig"></div>
+    <div class="ln h" id="s7-a">DON'T JUST</div>
+    <div class="ln h" id="s7-b">DELIVER PHOTOS.</div>
+    <div class="ln h" id="s7-c">DELIVER AN</div>
+    <div class="ln h cy" id="s7-d">EXPERIENCE.</div>
+
+  </div>
+  <script>
+    (function () {
+    const S0 = 34.6, DUR = 5.7;
+    const T = (x) => +(x - S0).toFixed(3);
+    
+function hfBook(bid, N, pw, leaves, B) {
+  const sw = pw / N, L = leaves.length;
+  const els = leaves.map((lf, i) => {
+    const s = [], f = [], b = [];
+    for (let k = 0; k < N; k++) {
+      const e = document.getElementById(bid + "-l" + i + "-s" + k);
+      s.push(e); f.push(e.children[0].firstElementChild); b.push(e.children[1].firstElementChild);
+    }
+    return { s, f, b };
+  });
+  const shR = document.getElementById(bid + "-shR"), shL = document.getElementById(bid + "-shL");
+  const W = [0]; let tot = 0;
+  for (let k = 1; k < N; k++) { W[k] = Math.pow(k, 1.7); tot += W[k]; }
+  for (let k = 1; k < N; k++) W[k] /= tot;
+  const pAt = (lf, t) => {
+    let p = lf.p0;
+    for (const [t0, d, a, b] of lf.flips) {
+      if (t >= t0 + d) p = b; else if (t > t0) { p = a + (b - a) * (t - t0) / d; break; } else break;
+    }
+    return Math.min(1, Math.max(0, p));
+  };
+  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  return function render(t) {
+    let sr = 0, sl = 0;
+    leaves.forEach((lf, i) => {
+      const p = pAt(lf, t), e = ease(p), sn = Math.sin(Math.PI * p);
+      const turning = p > 0.0005 && p < 0.9995;
+      // free edge leads while lifting, trails while landing, plus a soft constant curl
+      const bend = (-0.7 * Math.sin(2 * Math.PI * p) + 0.35 * sn) * B;
+      const A0 = -180 * e;
+      const z = turning ? (L + 2) * 0.9 + 26 * sn : p >= 0.9995 ? (i + 1) * 0.9 : (L - i) * 0.9;
+      const E = els[i];
+      let th = A0;
+      for (let k = 0; k < N; k++) {
+        const a = k === 0 ? A0 : bend * W[k];
+        if (k > 0) th += a;
+        E.s[k].style.transform = k === 0 ? "translateZ(" + z.toFixed(2) + "px) rotateY(" + a.toFixed(3) + "deg)"
+                                         : "translateX(" + sw.toFixed(3) + "px) rotateY(" + a.toFixed(3) + "deg)";
+        const c = Math.abs(Math.cos((th * Math.PI) / 180));
+        const o = turning ? (0.5 * (1 - c) + 0.06 * sn).toFixed(3) : 0;
+        E.f[k].style.opacity = o; E.b[k].style.opacity = o;
+      }
+      if (turning) { if (p < 0.5) sr = Math.max(sr, sn); else sl = Math.max(sl, sn); }
+    });
+    if (shR) shR.style.opacity = (0.5 * sr).toFixed(3);
+    if (shL) shL.style.opacity = (0.5 * sl).toFixed(3);
+  };
+}
+
+    const tl = gsap.timeline({ paused: true });
+    tl.set({}, {}, DUR);
+const B7 = hfBook("b7", 10, 430, [{"p0": 0, "flips": [[36.95, 1.25, 0, 1]]}, {"p0": 0, "flips": [[38.55, 1.2, 0, 1]]}], 75);
+    tl.eventCallback("onUpdate", () => B7(tl.time() + S0)); B7(S0);
+    tl.fromTo("#s7-bg", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0);
+    // slow push on the newborn page, then the camera opens up as the pages turn
+    tl.fromTo("#s7-rig", { scale: 1.42, x: -250, y: 70, rotationX: 10, rotationY: -4 }, { scale: 1.52, x: -270, y: 60, rotationX: 9, rotationY: -2, duration: 2.3, ease: "sine.inOut", transformOrigin: "50% 50%" }, 0);
+    tl.to("#s7-rig", { scale: 1.08, x: 0, y: 10, rotationX: 16, rotationY: 0, duration: 1.4, ease: "power2.inOut" }, T(36.9));
+    tl.to("#s7-rig", { scale: 1.16, y: 0, duration: 2.0, ease: "sine.inOut" }, T(38.3));
+    tl.fromTo("#s7-key", { opacity: 0.6 }, { opacity: 1, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+    tl.fromTo("#s7-floor", { opacity: 0 }, { opacity: 1, duration: 1.0 }, T(36.9));
+    // 34.64 "don't just give photos" / 36.78 "give the experience of reliving those memories"
+    tl.fromTo("#s7-a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, T(34.68));
+    tl.fromTo("#s7-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, T(34.86));
+    tl.to(["#s7-a", "#s7-b"], { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.3, ease: "power2.in" }, T(36.5));
+    tl.fromTo("#s7-c", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, T(36.8));
+    tl.fromTo("#s7-d", { opacity: 0, scale: 1.2, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, T(37.0));
+    tl.to(["#s7-c", "#s7-d"], { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.3, ease: "power2.in" }, T(39.9));
+
+    window.__timelines["s7"] = tl;
+    })();
+  </script>
+</template>
