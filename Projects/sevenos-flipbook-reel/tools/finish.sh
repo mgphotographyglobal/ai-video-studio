@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."; R=../..; O=$R/Output/flipbook-reel; PY=$R/.venv/bin/python
 VO=$R/Input/flipbook-reel/vo.mp3
-VO_GAIN=${VO_GAIN:-10}; MUSIC_GAIN=${MUSIC_GAIN:--15}; SFX_GAIN=${SFX_GAIN:--9}
+VO_GAIN=${VO_GAIN:-10}; MUSIC_GAIN=${MUSIC_GAIN:--11}; SFX_GAIN=${SFX_GAIN:--7}
 [ -f work/music.wav ] || "$PY" tools/make_audio.py work/music.wav work/sfx.wav
 ffmpeg -v error -y -i "$VO" -i work/music.wav -i work/sfx.wav -filter_complex "
   [0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,highpass=f=70,acompressor=threshold=-22dB:ratio=2.2:attack=8:release=160:makeup=1,
