@@ -67,3 +67,19 @@ npx hyperframes check --json --safe-zone reels
 npx hyperframes render -o ../../Output/flipbook-reel/render-raw.mp4
 bash tools/finish.sh                                  # score + SFX, mix under VO, reels export, QA
 ```
+
+## QA of the delivered file (`Scripts/qa.py --preset reels`: PASS)
+
+| Check | Result |
+|---|---|
+| Spec | H.264 High, yuv420p, 1080×1920, 30 fps, 1395 frames, 46.500 s, AAC 48 kHz stereo, fast start |
+| Decode | 0 errors |
+| First frame | Hook text on the PDF viewer (mean luma 66), not black |
+| Black frames | none ≥ 0.5 s |
+| Freeze | WARN 43.77–46.50 s: the intentional end-card hold (URL on screen from 41.9 s) |
+| Loudness | −14.0 LUFS integrated, −2.1 dBTP, LRA 3.5 LU |
+| Mix | VO at 0 s, unaltered; music + SFX bed 12–14 dB under the voice during speech (side-chain ducked) |
+| Fidelity vs master render | VMAF 97.56 (min 93.3), SSIM 0.9964 |
+| Size | 14.92 MB |
+
+The contact sheet and 11 key frames from the final MP4 were viewed: no clipped type, no stretched photos, text inside the reels safe zone.
