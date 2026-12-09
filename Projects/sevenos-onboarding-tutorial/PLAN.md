@@ -1,6 +1,6 @@
 # SevenOS Gallery — Getting Started tutorial (YouTube, 1920×1080) — production plan
 
-Status (rev 8, 9 Dec): **owner decision 13 — client-side narration cut (VO 178.0–218.55 s removed, −40.58 s); studio side only.** New length ≈ 214.9 s. Rev 7: recordings 01–05 received and mapped (§6b). rec04+05 cover missing item 4 (upload in progress → finished). Previously rev 6: rec03 adds real motion to Create a project. Previously rev 4: **Option A chosen — the owner records the missing workflow on a dedicated demo project with
+Status (rev 9, 9 Dec): rec06 covers Publish (141.3–151.4). Rev 8: **owner decision 13 — client-side narration cut (VO 178.0–218.55 s removed, −40.58 s); studio side only.** New length ≈ 214.9 s. Rev 7: recordings 01–05 received and mapped (§6b). rec04+05 cover missing item 4 (upload in progress → finished). Previously rev 6: rec03 adds real motion to Create a project. Previously rev 4: **Option A chosen — the owner records the missing workflow on a dedicated demo project with
 non-client sample photos. Waiting for those recordings and the official logo. No build or render until every narration
 span is verified against authentic current screens and the full timeline is approved.** Nothing published or changed.
 
@@ -105,7 +105,7 @@ What was done (read-only, no form submitted, no POST requests made):
 | Albums tab → New Album | 103.3–106.3 | `08-album/IMG_2524-albums-tab-new-album.png` | ✅ |
 | Name, orientation, sheets, opening/full/closing limits, min–max, one-sheet rule, preview, Add album | 106.3–141.3 | `08-album/IMG_2525-new-album-form.png`, `IMG_2526-new-album-form-scrolled.png` | ✅ |
 | Limits lock once the client starts | 127.9–133.2 | **IMG_2526 / IMG_2524** real text: *A client selection exists: sheets and limits are locked…* | ✅ new |
-| Click **Publish** at the top | 141.3–151.4 | project in Draft with Publish button (IMG_2524 is already Published) | ❌ |
+| Click **Publish** at the top | 141.3–151.4 | `09-publish/rec06@0.5.png` (Vino, Draft, **Publish** enabled, Albums tab with the Wedding album), `rec06@1.6.png` (pressed), `rec06@6.0.png` (publishing spinner), `rec06@14.5.png` (**Published**); clip rec06 0–17 s; sidebar email blurred | ✅ rec |
 | Sharing tab, Create a Secure Link, Client Access, 4–8 digit PIN | 151.4–163.4 | current Sharing tab | ❌ |
 | Create secure link, **Copy link** | 163.4–166.3 | created link row with Copy | ❌ |
 | Send via WhatsApp; PIN separately; no auto-message | 166.7–176.9 | — | text card (no fake chat UI) |
@@ -115,8 +115,8 @@ What was done (read-only, no form submitted, no POST requests made):
 | Selections tab, export TXT, reopen selection | 182.1–197.2 | Vino → Selections tab with the demo submission; Export TXT; Reopen | ❌ |
 | Help & Support; thank you | 197.2–210.7 | rec sidebar (Help & Support) + official logo end card | ✅ screen · ⏳ logo |
 
-Coverage (rev 8, cut VO 210.98 s): ≈ 167 s of 211 s covered (79 %). Still open, all studio side:
-**141.3–166.3** (publish → share link, 25.0 s) and **178.2–197.2** (dashboard notification → Selections/export/reopen,
+Coverage (rev 8, cut VO 210.98 s): ≈ 177 s of 211 s covered (84 %, rev 9). Still open, all studio side:
+**151.4–166.3** (Sharing tab → client access + PIN → Create Secure Link → Copy link, 14.9 s) and **178.2–197.2** (dashboard notification → Selections/export/reopen,
 19.0 s), plus the official logo.
 
 Label note: the form says **First half spread / Full spread / Last half spread**, the preview says **Opening / Closing
@@ -158,7 +158,9 @@ blurred with a Gaussian mask on the plate (also in thumbnail/contact sheet).
 | 08g | 127.9–133.4 | Limits lock | IMG_2526 album card (thumbnail blurred) | "Selection Locked" chip 128.5; locked-text highlight 130.5 | LOCKED ONCE THE CLIENT STARTS |
 | 08h | 133.4–138.3 | Structure preview | IMG_2525 Automatic Structure Preview | push in 134.4; Opening → Full → Closing cards 135.9–137.6 | — |
 | 08i | 138.3–141.3 | Add album | IMG_2525/2526 | click Add album 140.1 | — |
-| 09 | 141.3–151.4 | Publish | ❌ | — | 6 · PUBLISH |
+| 09a | 141.3–144.0 | Ready to publish | rec06 0.0–1.4 (Vino · Draft · Publish enabled; Albums tab shows the new Wedding album → continuity from row 08) | settle on the album card; push to the header on "publish" 143.0 | 6 · PUBLISH |
+| 09b | 144.0–146.3 | Click Publish | rec06 1.4–13.3, spinner time-compressed ≈ 5× (no UI change) | **Publish** highlight 143.8, tap on "Publish" 144.02; spinner | — |
+| 09c | 146.3–151.4 | Published | rec06 13.3–17.3 real time, then hold | **Published** badge pops on "Publishing" 146.3; held through "…a working client link" 149.7 | PUBLISH BEFORE SHARING |
 | 10 | 151.4–176.9 | Share a secure link | ❌ + send-the-PIN text card | — | 7 · SHARE WITH YOUR CLIENT · SEND THE PIN SEPARATELY |
 | 10 (end) | …–178.0 | | text card holds through *"does not automatically message your client"* (173.9–177.7) | hard cut on the VO join | — |
 | ~~11~~ | — | ~~Your client's side~~ | **cut (decision 13)** | — | — |
@@ -182,7 +184,7 @@ at build). Every item below is in the **current** production UI only.
 | 2 | Google account chooser | ✅ **received** in rec02 (see §6b) | | | |
 | 3 | Google consent screen with Allow | ✅ **received** in rec02 (see §6b) | | | |
 | 4 | ✅ **received** in rec04+rec05 (see §6b) — Upload in progress + finished | 95.0–102.8 | uploading sample photos to a demo project (writes to the demo account's Drive) | upload to the demo project; which non-client photos |
-| 5 | Draft project with Publish button | 141.3–151.4 | a demo project in Draft (click not needed for the screenshot) | — |
+| 5 | ✅ **received** in rec06 (see §6b) — Draft project with Publish button | 141.3–151.4 | a demo project in Draft (click not needed for the screenshot) | — |
 | 6 | Sharing form: Client Access + PIN | 151.4–163.4 | demo project Sharing tab (form filled, not submitted) | — |
 | 7 | Created secure link + Copy link | 163.4–166.3 | publishing the demo project and creating a link | **publish + create link on the demo project** |
 | 8–13 | ~~Client screens~~ | — | **not needed (decision 13)**. A demo selection must still be *submitted off camera* on the Vino link so the studio screens below have something to show | already approved (decision 12) |
@@ -211,6 +213,7 @@ Optional: Orientation selector opened; New Album form filled so the preview show
 | `rec/03-ScreenRecording_23-12-50.mp4` | 18.7 s | 2732×2048 landscape, HEVC, VFR | 9 Dec 23:12 | Projects list → New project → name "Vino", client "Mr.vino", event 1 Dec 2026, due 30 Dec 2026 → Create project (ends on press, before the workspace) | ✅ current form incl. *"For a Digital Flipbook-only project, turn off Album selection…"* line; Active 7 / Draft 4 / Published 3 / Archived 0 tabs | ⚠ projects list shows real project and client names (Vel, Mr.Arun / Arun Priya, Azar Wedding, Saravanan Weds / Mr.Saravana, …) → all list rows blurred; "Vino / Mr.vino" **confirmed demo name by the owner (9 Dec)**, shown unblurred |
 | `rec/04-ScreenRecording_23-15-58.mp4` | 27.48 s | 2732×2048 landscape, HEVC, VFR ~22 fps | 9 Dec 23:15 | Vino → Upload Photographs: Balanced (default), 2 files MGR03425/03426.JPG uploading (0 of 2, Uploading original, 2.8 MB/s) | ✅ current panel: Destination Folder, three quality cards, "Optimization saved 21 MB…" | ⚠ sidebar shows the account email → blurred; no photo thumbnails or file picker appear |
 | `rec/05-ScreenRecording_23-16-32.mp4` | 24.28 s | 2732×2048 landscape, HEVC, VFR ~24 fps | 9 Dec 23:16 | upload continues → 2 of 2, both Ready (20.8 s) → scrolls to the Vino workspace header (Draft, Publish, six tabs) | ✅ six tabs incl. Digital Flipbook | ⚠ sidebar email → blurred |
+| `rec/06-ScreenRecording_23-25-08.mp4` | 17.35 s | 2732×2048 landscape, HEVC, VFR ~49 fps | 9 Dec 23:25 | Vino Albums tab (Wedding album, Portrait, 25 sheets, 1–8 per sheet, up to 195) → Publish tap 1.5 s → spinner → **Published** ≈ 13.3 s | ✅ six tabs, mobile banner, same header layout as rec05 | ⚠ sidebar email → blurred; browser tab strip visible → cropped with the chrome |
 | `rec/02-ScreenRecording_22-57-58.mp4` | 28.25 s | 2732×2048 landscape, HEVC, variable ~40 fps | 9 Dec 22:57 | checklist 1: Drive not connected → Connect → Google chooser → consent → "Google Drive is connected." | ✅ same sidebar/banners/type as IMG_2519/2520 | ⚠ Google chooser lists ~6 real account emails; consent and Connected rows show an email → all blurred |
 
 ### 6c. Notes from the recordings
