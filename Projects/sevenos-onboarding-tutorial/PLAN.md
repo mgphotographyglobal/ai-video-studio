@@ -213,7 +213,7 @@ Optional: Orientation selector opened; New Album form filled so the preview show
 
 - **"Allow" vs "Continue"**: the narration says "click allow"; Google's current consent screen button is **Continue**
   (it does not show an "Allow" button). The video shows the real screen and points at Continue; the voice-over is not
-  changed, and the burned subtitle keeps the spoken words. Owner to confirm this is acceptable.
+  changed, and the burned subtitle keeps the spoken words. **Owner confirmed (9 Dec): Continue is fine; voice-over kept as is.**
 - Recordings are **landscape** (2732×2048, 4:3) while IMG_2518–2526 are **portrait**. Both work inside the 16:9 screen
   card, but one orientation reads more consistently; landscape is the better fit for YouTube 16:9 → please record the
   remaining steps in landscape (the portrait album screenshots stay usable).
