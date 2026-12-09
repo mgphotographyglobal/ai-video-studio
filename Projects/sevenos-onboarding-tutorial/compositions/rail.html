@@ -1,0 +1,94 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #0E1430; }
+#root .card { position: absolute; left: 300px; top: 28px; width: 1400px; height: 912px; border-radius: 26px; overflow: hidden;
+  background: #fff; box-shadow: 0 30px 70px rgba(30,20,60,0.16), 0 6px 18px rgba(30,20,60,0.08), 0 0 0 1px rgba(60,40,120,0.10); }
+#root .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#root .plate { position: absolute; left: 0; top: 0; display: block; }
+#root .hl { position: absolute; border-radius: 18px; border: 7px solid #5B3FB0; opacity: 0;
+  box-shadow: 0 0 0 5000px rgba(28,16,64,0.20), 0 0 30px rgba(108,74,200,0.55); }
+#root .tap { position: absolute; width: 0; height: 0; opacity: 0; }
+#root .tap i { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%;
+  border: 6px solid #fff; background: rgba(108,74,200,0.45); box-shadow: 0 0 0 4px #5B3FB0, 0 8px 24px rgba(30,20,60,0.35); }
+#root .tap b { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; border: 6px solid #5B3FB0; opacity: 0; }
+#root .chip { position: absolute; left: 326px; top: 50px; height: 60px; padding: 0 28px 0 12px; border-radius: 30px; background: #0E1430;
+  color: #fff; display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 800; letter-spacing: 0.05em; opacity: 0;
+  box-shadow: 0 10px 26px rgba(8,15,32,0.30); white-space: nowrap; }
+#root .chip span.n { width: 40px; height: 40px; border-radius: 20px; background: #5B3FB0; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+#root .call { position: absolute; right: 246px; top: 856px; height: 60px; padding: 0 26px; border-radius: 30px; background: #5B3FB0;
+  color: #fff; display: flex; align-items: center; font-size: 28px; font-weight: 800; letter-spacing: 0.05em; opacity: 0; white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(70,40,160,0.35); }
+
+#root .rail { position: absolute; left: 26px; top: 210px; width: 262px; }
+#root .st { position: relative; height: 100px; display: flex; align-items: center; gap: 14px; }
+#root .st .dot { position: relative; flex: 0 0 44px; height: 44px; border-radius: 22px; background: #E4DDF0; color: #4F4A6B;
+  font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+#root .st .dot i { position: absolute; inset: 0; border-radius: 22px; background: #5B3FB0; opacity: 0; }
+#root .st .dot em { position: absolute; inset: 0; border-radius: 22px; background: #2E9E6B; opacity: 0; color: #fff; font-style: normal;
+  display: flex; align-items: center; justify-content: center; font-size: 24px; }
+#root .st .dot span { position: relative; }
+#root .st .lb { font-size: 28px; font-weight: 700; color: #5C5878; line-height: 1.1; }
+#root .st .lb2 { position: absolute; left: 58px; right: 0; font-size: 28px; font-weight: 800; color: #0E1430; line-height: 1.15; opacity: 0; }
+#root .line { position: absolute; left: 21px; top: 22px; width: 2px; height: 500px; background: #E4DDF0; }
+</style>
+  <div id="root" data-composition-id="rail" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+<div class="rail" id="rail"><div class="line"></div><div class="st" id="st0"><div class="dot"><i id="st0i"></i><em id="st0d">&#10003;</em><span id="st0n">1</span></div><div class="lb">Sign in</div><div class="lb2" id="st0b">Sign in</div></div><div class="st" id="st1"><div class="dot"><i id="st1i"></i><em id="st1d">&#10003;</em><span id="st1n">2</span></div><div class="lb">Connect Google Drive</div><div class="lb2" id="st1b">Connect Google Drive</div></div><div class="st" id="st2"><div class="dot"><i id="st2i"></i><em id="st2d">&#10003;</em><span id="st2n">3</span></div><div class="lb">Create a project</div><div class="lb2" id="st2b">Create a project</div></div><div class="st" id="st3"><div class="dot"><i id="st3i"></i><em id="st3d">&#10003;</em><span id="st3n">4</span></div><div class="lb">Upload photos</div><div class="lb2" id="st3b">Upload photos</div></div><div class="st" id="st4"><div class="dot"><i id="st4i"></i><em id="st4d">&#10003;</em><span id="st4n">5</span></div><div class="lb">Create an album</div><div class="lb2" id="st4b">Create an album</div></div><div class="st" id="st5"><div class="dot"><i id="st5i"></i><em id="st5d">&#10003;</em><span id="st5n">6</span></div><div class="lb">Publish</div><div class="lb2" id="st5b">Publish</div></div></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rail", {opacity:0, x:-20}, {opacity:1, x:0, duration:0.6, ease:"power3.out"}, 3.0);
+    tl.fromTo("#st0i", {opacity:0}, {opacity:1, duration:0.3}, 5.2);
+    tl.fromTo("#st0b", {opacity:0}, {opacity:1, duration:0.3}, 5.2);
+    tl.fromTo("#st0n", {color:"#4F4A6B"}, {color:"#ffffff", duration:0.3}, 5.2);
+    tl.fromTo("#st0", {scale:1}, {scale:1.06, duration:0.25, yoyo:true, repeat:1, transformOrigin:"0% 50%"}, 12.0);
+    tl.fromTo("#st0d", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.35, ease:"back.out(2)"}, 21.36);
+    tl.fromTo("#st1i", {opacity:0}, {opacity:1, duration:0.3}, 6.7);
+    tl.fromTo("#st1b", {opacity:0}, {opacity:1, duration:0.3}, 6.7);
+    tl.fromTo("#st1n", {color:"#4F4A6B"}, {color:"#ffffff", duration:0.3}, 6.7);
+    tl.to(["#st1i", "#st1b"], {opacity:0, duration:0.3}, 11.7);
+    tl.to("#st1n", {color:"#4F4A6B", duration:0.3}, 11.7);
+    tl.to(["#st1i", "#st1b"], {opacity:1, duration:0.35}, 21.36);
+    tl.to("#st1n", {color:"#ffffff", duration:0.35}, 21.36);
+    tl.fromTo("#st1", {scale:1}, {scale:1.06, duration:0.25, yoyo:true, repeat:1, transformOrigin:"0% 50%"}, 21.36);
+    tl.fromTo("#st1d", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.35, ease:"back.out(2)"}, 60.96);
+    tl.fromTo("#st2i", {opacity:0}, {opacity:1, duration:0.3}, 7.9);
+    tl.fromTo("#st2b", {opacity:0}, {opacity:1, duration:0.3}, 7.9);
+    tl.fromTo("#st2n", {color:"#4F4A6B"}, {color:"#ffffff", duration:0.3}, 7.9);
+    tl.to(["#st2i", "#st2b"], {opacity:0, duration:0.3}, 11.7);
+    tl.to("#st2n", {color:"#4F4A6B", duration:0.3}, 11.7);
+    tl.to(["#st2i", "#st2b"], {opacity:1, duration:0.35}, 60.96);
+    tl.to("#st2n", {color:"#ffffff", duration:0.35}, 60.96);
+    tl.fromTo("#st2", {scale:1}, {scale:1.06, duration:0.25, yoyo:true, repeat:1, transformOrigin:"0% 50%"}, 60.96);
+    tl.fromTo("#st2d", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.35, ease:"back.out(2)"}, 83.48);
+    tl.fromTo("#st3i", {opacity:0}, {opacity:1, duration:0.3}, 9.08);
+    tl.fromTo("#st3b", {opacity:0}, {opacity:1, duration:0.3}, 9.08);
+    tl.fromTo("#st3n", {color:"#4F4A6B"}, {color:"#ffffff", duration:0.3}, 9.08);
+    tl.to(["#st3i", "#st3b"], {opacity:0, duration:0.3}, 11.7);
+    tl.to("#st3n", {color:"#4F4A6B", duration:0.3}, 11.7);
+    tl.to(["#st3i", "#st3b"], {opacity:1, duration:0.35}, 83.48);
+    tl.to("#st3n", {color:"#ffffff", duration:0.35}, 83.48);
+    tl.fromTo("#st3", {scale:1}, {scale:1.06, duration:0.25, yoyo:true, repeat:1, transformOrigin:"0% 50%"}, 83.48);
+    tl.fromTo("#st3d", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.35, ease:"back.out(2)"}, 101.76);
+    tl.fromTo("#st4i", {opacity:0}, {opacity:1, duration:0.3}, 10.0);
+    tl.fromTo("#st4b", {opacity:0}, {opacity:1, duration:0.3}, 10.0);
+    tl.fromTo("#st4n", {color:"#4F4A6B"}, {color:"#ffffff", duration:0.3}, 10.0);
+    tl.to(["#st4i", "#st4b"], {opacity:0, duration:0.3}, 11.7);
+    tl.to("#st4n", {color:"#4F4A6B", duration:0.3}, 11.7);
+    tl.to(["#st4i", "#st4b"], {opacity:1, duration:0.35}, 101.76);
+    tl.to("#st4n", {color:"#ffffff", duration:0.35}, 101.76);
+    tl.fromTo("#st4", {scale:1}, {scale:1.06, duration:0.25, yoyo:true, repeat:1, transformOrigin:"0% 50%"}, 101.76);
+    tl.fromTo("#st4d", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.35, ease:"back.out(2)"}, 139.68);
+    tl.fromTo("#st5i", {opacity:0}, {opacity:1, duration:0.3}, 11.0);
+    tl.fromTo("#st5b", {opacity:0}, {opacity:1, duration:0.3}, 11.0);
+    tl.fromTo("#st5n", {color:"#4F4A6B"}, {color:"#ffffff", duration:0.3}, 11.0);
+    tl.to(["#st5i", "#st5b"], {opacity:0, duration:0.3}, 11.7);
+    tl.to("#st5n", {color:"#4F4A6B", duration:0.3}, 11.7);
+    tl.to(["#st5i", "#st5b"], {opacity:1, duration:0.35}, 139.68);
+    tl.to("#st5n", {color:"#ffffff", duration:0.35}, 139.68);
+    tl.fromTo("#st5", {scale:1}, {scale:1.06, duration:0.25, yoyo:true, repeat:1, transformOrigin:"0% 50%"}, 139.68);
+    tl.fromTo("#st5d", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.35, ease:"back.out(2)"}, 149.2);
+    tl.set({}, {}, 166.6);
+    window.__timelines["rail"] = tl;
+  </script>
+</template>

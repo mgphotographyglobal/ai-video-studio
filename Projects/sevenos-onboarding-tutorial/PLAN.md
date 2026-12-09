@@ -1,8 +1,9 @@
 # SevenOS Gallery — Getting Started tutorial (YouTube, 1920×1080) — production plan
 
-Status (rev 11, 9 Dec): **the video ends at Publish (owner decision 14).** Every retained narration span is now
-covered by authentic current application screens (§4); the complete revised timeline is §5 (≈ 168.2 s). Awaiting owner
-approval of the timeline before any build or render. Nothing published or changed.
+Status (rev 12, 9 Dec): **built and rendered.** Owner approved the timeline with the shorter intro (decision 15):
+final length **166.6 s (4998 frames)**, VO `build/vo-final.wav` = `vo-publish-only-introcut.wav` (162.66 s); every
+§5 time after 11.1 s is 1.58 s earlier than written there. Build, audio and QA record: §8. Nothing published or changed
+in the app.
 History: rev 10 logo confirmed (`assets/images/logo-gallery.jpg`); rev 9 rec06 Publish; rev 8 client-side cut
 (decision 13, now superseded by 14); rev 7 rec04–05 upload; rev 6 rec03 create project; rev 5 rec01–02; rev 4 Option A.
 
@@ -287,3 +288,22 @@ Optional: Orientation selector opened; New Album form filled so the preview show
 
 Not available: a long-form YouTube packaging skill (youtube-shorts-creator is Shorts-only) → `export.py --preset
 landscape` + `qa.py`; a thumbnail skill → 1280×720 JPG built as a HyperFrames still from real UI + the official logo.
+
+## 8. Build record (rev 12)
+
+Decision 15 (9 Dec): *"Approved, use shorter intro, go ahead and render"* → intro drops "and sharing it with your
+client"; VO 162.66 s + end hold = 166.6 s.
+
+- Plates: `tools/prep_plates.py` (crop chrome, Gaussian/box blur on every email, other project names and a private
+  cover; retime by segment) → `assets/plates/` (git-ignored, rebuilt from `Input/`). Label positions from Tesseract
+  (`tools/ocr.py`); white-on-purple buttons read off grid images.
+- Composition: `tools/spec.py` (shots, camera keyframes, highlights, taps, chips, callouts, step rail) compiled by
+  `tools/build.py` into `index.html` + `compositions/s00…s10, rail`. `hyperframes check` clean of errors;
+  snapshots reviewed (work/, git-ignored).
+- Render: `hyperframes render --fps 30 -q delivery --video-frame-format png`.
+- Audio: VO + 15 soft synthesized UI clicks on the tap frames (≈ −24 dB under VO peaks); **no music** (none
+  licensed was supplied; decision 6 allows none). Master −14.0 LUFS, true peak −2.1 dBTP.
+- Subtitles: 50 hand-checked cues (≤ 42 chars/line) → `sevenos-gallery-getting-started.srt` sidecar + burned ASS
+  (Inter Bold 42, navy on cream outline, in the 950–1070 px band under the screen card).
+- Thumbnail: `tools/thumbnail.html` (real Published/Albums screen of the demo project + official logo), 1280×720.
+- Export `Scripts/export.py --preset landscape`; QA `Scripts/qa.py` (results in the delivery note).

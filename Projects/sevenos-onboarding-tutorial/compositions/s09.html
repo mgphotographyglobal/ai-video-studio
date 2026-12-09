@@ -1,0 +1,49 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #0E1430; }
+#root .card { position: absolute; left: 300px; top: 28px; width: 1400px; height: 912px; border-radius: 26px; overflow: hidden;
+  background: #fff; box-shadow: 0 30px 70px rgba(30,20,60,0.16), 0 6px 18px rgba(30,20,60,0.08), 0 0 0 1px rgba(60,40,120,0.10); }
+#root .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#root .plate { position: absolute; left: 0; top: 0; display: block; }
+#root .hl { position: absolute; border-radius: 18px; border: 7px solid #5B3FB0; opacity: 0;
+  box-shadow: 0 0 0 5000px rgba(28,16,64,0.20), 0 0 30px rgba(108,74,200,0.55); }
+#root .tap { position: absolute; width: 0; height: 0; opacity: 0; }
+#root .tap i { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%;
+  border: 6px solid #fff; background: rgba(108,74,200,0.45); box-shadow: 0 0 0 4px #5B3FB0, 0 8px 24px rgba(30,20,60,0.35); }
+#root .tap b { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; border: 6px solid #5B3FB0; opacity: 0; }
+#root .chip { position: absolute; left: 326px; top: 50px; height: 60px; padding: 0 28px 0 12px; border-radius: 30px; background: #0E1430;
+  color: #fff; display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 800; letter-spacing: 0.05em; opacity: 0;
+  box-shadow: 0 10px 26px rgba(8,15,32,0.30); white-space: nowrap; }
+#root .chip span.n { width: 40px; height: 40px; border-radius: 20px; background: #5B3FB0; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+#root .call { position: absolute; right: 246px; top: 856px; height: 60px; padding: 0 26px; border-radius: 30px; background: #5B3FB0;
+  color: #fff; display: flex; align-items: center; font-size: 28px; font-weight: 800; letter-spacing: 0.05em; opacity: 0; white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(70,40,160,0.35); }
+</style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+<div class="card" id="s09-card">
+<div class="cam" id="s09-help" style="width:2048px;height:1334px"><img class="clip plate" id="s09-help-p" src="assets/plates/published.png" alt="" data-start="0.0" data-duration="3.5" data-track-index="1" width="2048" height="1334" />
+<div class="hl" id="s09-help-h0" style="left:0px;top:338px;width:358px;height:80px"></div>
+<div class="tap" id="s09-help-t0" style="left:50px;top:378px"><b id="s09-help-t0b"></b><i id="s09-help-t0i"></i></div>
+</div>
+</div>
+<div class="call" id="s09-c0">HELP &amp; SUPPORT</div>
+
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s09-help-h0", {opacity:0, scale:1.06}, {opacity:1, scale:1, duration:0.35, ease:"power2.out"}, 1.1);
+    tl.to("#s09-help-h0", {opacity:0, duration:0.3, ease:"power1.in"}, 3.2);
+    tl.fromTo("#s09-help-t0", {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.3, ease:"back.out(2)"}, 1.15);
+    tl.fromTo("#s09-help-t0i", {scale:1}, {scale:0.72, duration:0.12, ease:"power2.in", yoyo:true, repeat:1}, 1.64);
+    tl.fromTo("#s09-help-t0b", {opacity:0.9, scale:1}, {opacity:0, scale:2.1, duration:0.6, ease:"power2.out"}, 1.7);
+    tl.to("#s09-help-t0", {opacity:0, duration:0.3}, 2.25);
+    tl.set("#s09-help", {x:0, y:0.043, scale:0.68359}, 0);
+    tl.to("#s09-help", {x:0, y:-89.508, scale:1.29883, duration:0.8, ease:"power2.inOut"}, 0.4);
+    tl.fromTo("#s09-card", {opacity:0, scale:0.965, y:18}, {opacity:1, scale:1, y:0, duration:0.45, ease:"power3.out"}, 0);
+    tl.fromTo("#s09-c0", {opacity:0, y:14}, {opacity:1, y:0, duration:0.4, ease:"power3.out"}, 0.5);
+    tl.to("#s09-c0", {opacity:0, duration:0.3}, 3.2);
+    tl.set({}, {}, 3.5);
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

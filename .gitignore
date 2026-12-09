@@ -89,3 +89,5 @@ Projects/*/snaps/
 Projects/sevenos-flipbook-reel/assets/images/album/
 # raw product screenshots (real emails/client names; blurred plates are generated at build)
 Projects/sevenos-onboarding-tutorial/assets/screens/
+Projects/sevenos-onboarding-tutorial/assets/plates/
+Projects/sevenos-onboarding-tutorial/work/
