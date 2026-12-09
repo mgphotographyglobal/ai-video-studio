@@ -1,8 +1,10 @@
 # SevenOS Gallery — Getting Started tutorial (YouTube, 1920×1080) — production plan
 
-Status (rev 10, 9 Dec): official logo confirmed (owner: use the one already supplied) → `assets/images/logo-gallery.jpg`. Rev 9: rec06 covers Publish (141.3–151.4). Rev 8: **owner decision 13 — client-side narration cut (VO 178.0–218.55 s removed, −40.58 s); studio side only.** New length ≈ 214.9 s. Rev 7: recordings 01–05 received and mapped (§6b). rec04+05 cover missing item 4 (upload in progress → finished). Previously rev 6: rec03 adds real motion to Create a project. Previously rev 4: **Option A chosen — the owner records the missing workflow on a dedicated demo project with
-non-client sample photos. Waiting for those recordings and the official logo. No build or render until every narration
-span is verified against authentic current screens and the full timeline is approved.** Nothing published or changed.
+Status (rev 11, 9 Dec): **the video ends at Publish (owner decision 14).** Every retained narration span is now
+covered by authentic current application screens (§4); the complete revised timeline is §5 (≈ 168.2 s). Awaiting owner
+approval of the timeline before any build or render. Nothing published or changed.
+History: rev 10 logo confirmed (`assets/images/logo-gallery.jpg`); rev 9 rec06 Publish; rev 8 client-side cut
+(decision 13, now superseded by 14); rev 7 rec04–05 upload; rev 6 rec03 create project; rev 5 rec01–02; rev 4 Option A.
 
 ## 0. Owner decisions (9 Dec, binding)
 
@@ -30,6 +32,25 @@ span is verified against authentic current screens and the full timeline is appr
       notification on your dashboard."* Verified by re-transcribing the join (faster-whisper): no clipped words.
     - Preview: `Output/onboarding/preview/vo-cut-join-170-184.m4a`; full cut VO `vo-cut-full.wav` (210.98 s).
     - Times below the cut shift by **−40.58 s** (old → new: 218.80 → 178.22, 237.8 → 197.2, 251.3 → 210.7).
+    - *Superseded by 14.*
+14. (9 Dec) **The video runs until Publish only** (owner: "This video is until publish only, so plan accordingly").
+    Sharing, client link, PIN, client side, notification, Selections/export/reopen are out of scope. VO edit (the
+    ElevenLabs file itself is untouched; segments removed only, nothing re-voiced):
+    - Kept **0.00–150.30 s** (intro → *"…before you can create a working client link."*; speech ends 150.15).
+    - Removed **150.30–238.17 s** (87.87 s: *"To share the project open the Sharing tab…"* → *"…reopen the selection
+      from this page."*). Cut points in measured silence (−91 dB at 150.20–150.35; −86 dB at 238.10–238.20).
+    - Inserted **0.55 s** of digital silence at the join, so the pause before the outro is ≈ 0.8 s (a section break,
+      not a jump). 10 ms fades at both edges.
+    - Kept **238.17–251.61 s**: *"That's it! You're ready to use SevenOS Gallery to manage your studio projects and
+      collect client photo selections. For help, visit the Help & Support section. Thank you for choosing SevenOS
+      Gallery."*
+    - Result `Output/onboarding/preview/vo-publish-only.wav` = **164.24 s**. Outro times shift by **−87.32 s**.
+      Join verified by re-transcription (faster-whisper): no clipped or doubled words.
+    - Intro still says *"…building an album and sharing it with your client"* (11.11–12.98). Kept by default (the
+      publish narration itself ends on "a working client link"). Alternative ready for the owner to choose:
+      `vo-publish-only-introcut.wav` (162.66 s) drops *"and sharing it with your client"* with a 0.4 s pause after
+      "album"; it would shift every later time by −1.58 s. Previews: `preview-intro-as-is.m4a`,
+      `preview-intro-without-sharing.m4a`, `preview-ending-from-143s.m4a`.
 
 ## 1. Assets
 
@@ -106,23 +127,18 @@ What was done (read-only, no form submitted, no POST requests made):
 | Name, orientation, sheets, opening/full/closing limits, min–max, one-sheet rule, preview, Add album | 106.3–141.3 | `08-album/IMG_2525-new-album-form.png`, `IMG_2526-new-album-form-scrolled.png` | ✅ |
 | Limits lock once the client starts | 127.9–133.2 | **IMG_2526 / IMG_2524** real text: *A client selection exists: sheets and limits are locked…* | ✅ new |
 | Click **Publish** at the top | 141.3–151.4 | `09-publish/rec06@0.5.png` (Vino, Draft, **Publish** enabled, Albums tab with the Wedding album), `rec06@1.6.png` (pressed), `rec06@6.0.png` (publishing spinner), `rec06@14.5.png` (**Published**); clip rec06 0–17 s; sidebar email blurred | ✅ rec |
-| Sharing tab, Create a Secure Link, Client Access, 4–8 digit PIN | 151.4–163.4 | current Sharing tab | ❌ |
-| Create secure link, **Copy link** | 163.4–166.3 | created link row with Copy | ❌ |
-| Send via WhatsApp; PIN separately; no auto-message | 166.7–176.9 | — | text card (no fake chat UI) |
-| ~~Client side (PIN → landing → Stages 1–3 → submit)~~ | ~~178.0–218.55~~ | **cut from the VO (decision 13)** | — |
-| *Times below are on the cut VO (new = old − 40.58)* | | | |
-| "Once submitted" — notification on your dashboard | 178.2–181.5 | studio dashboard with the demo submission notification (IMG_2519's "3 submitted selections to review" counts real projects → not used unless re-recorded on demo) | ❌ |
-| Selections tab, export TXT, reopen selection | 182.1–197.2 | Vino → Selections tab with the demo submission; Export TXT; Reopen | ❌ |
-| Help & Support; thank you | 197.2–210.7 | rec sidebar (Help & Support) + official logo end card | ✅ |
+| ~~Sharing → client → selections~~ | ~~150.30–238.17~~ | **removed from the VO (decision 14)** | — |
+| *Times below are on the publish-only VO (new = old − 87.32)* | | | |
+| That's it; manage projects, collect selections | 150.85–157.5 | official logo card on cream (no product claim beyond the spoken words) | ✅ |
+| Help & Support; thank you | 157.5–163.9 | rec06 sidebar **Help & Support** highlighted (email blurred) → logo end card | ✅ |
 
-Coverage (rev 8, cut VO 210.98 s): ≈ 177 s of 211 s covered (84 %, rev 9). Still open, all studio side:
-**151.4–166.3** (Sharing tab → client access + PIN → Create Secure Link → Copy link, 14.9 s) and **178.2–197.2** (dashboard notification → Selections/export/reopen,
-19.0 s). Logo ✅.
+Coverage (rev 11, publish-only VO 164.24 s): **100 %** of retained narration mapped to authentic current screens
+(recordings rec01–06 + IMG_2518–2526) or the logo. Nothing missing.
 
 Label note: the form says **First half spread / Full spread / Last half spread**, the preview says **Opening / Closing
 Half Spread**, the narration says opening/closing. The video shows the real labels; highlights follow the spoken order.
 
-## 5. Revised timeline (1920×1080, 30 fps, ≈ 214.9 s = cut VO 210.98 s + 3.9 s end hold = 6447 frames; rev 8)
+## 5. Revised timeline (1920×1080, 30 fps, **168.17 s** = publish-only VO 164.24 s + 3.93 s end hold = **5045 frames**; rev 11)
 
 Look: Gallery cream ground (sampled from the UI, ≈ #F8F5F0) with soft-shadowed rounded screen cards, navy text, the
 UI's purple (≈ #5B3FB0, sampled at build) for highlights, cursor ring and step chips; UI type face for chapter titles
@@ -131,7 +147,7 @@ blurred with a Gaussian mask on the plate (also in thumbnail/contact sheet).
 
 | # | In–Out (s) | Chapter | Picture | Hero move / highlight cues | On-screen text |
 |---|---|---|---|---|---|
-| 00 | 0.0–14.9 | Intro + roadmap | dashboard card on cream; logo card on "SevenOS Gallery" (0.4); roadmap of steps lit as named | fast reference-style cuts, then hold | GET STARTED WITH SEVENOS GALLERY |
+| 00 | 0.0–14.9 | Intro + roadmap | dashboard card on cream; logo card on "SevenOS Gallery" (0.4); roadmap chips lit as named: Studio 6.0 · Google Drive 7.3 · Project 8.5 · Upload 9.5 · Album 10.8 · **Publish** on "sharing it with your client" 11.5 (the video's last step; no Share chip, decision 14) | fast reference-style cuts, then hold | GET STARTED WITH SEVENOS GALLERY |
 | 01a | 14.9–17.2 | Sign in | `live-login-1920x1080@2x.png` / IMG_2518 (empty form) | URL pill types gallery.sevenos.app 14.9–16.4 | 1 · SIGN IN |
 | 01b | 17.2–21.1 | Sign in | rec01 4.0 still (email blurred) → rec01 4.5–6.6 real time | Email highlight 18.0, Password 18.6; tap Sign in lands 20.06; "Signing in…" to 21.1 (rec01 6.6–12.0 loading cut) | — |
 | 02 | 21.1–24.1 | Dashboard | rec01 12.8 / rec02 1.0 (Google Drive card "Not connected") | settle; push to the Google Drive card on "connect your Google drive" 23.56 | — |
@@ -160,13 +176,10 @@ blurred with a Gaussian mask on the plate (also in thumbnail/contact sheet).
 | 08i | 138.3–141.3 | Add album | IMG_2525/2526 | click Add album 140.1 | — |
 | 09a | 141.3–144.0 | Ready to publish | rec06 0.0–1.4 (Vino · Draft · Publish enabled; Albums tab shows the new Wedding album → continuity from row 08) | settle on the album card; push to the header on "publish" 143.0 | 6 · PUBLISH |
 | 09b | 144.0–146.3 | Click Publish | rec06 1.4–13.3, spinner time-compressed ≈ 5× (no UI change) | **Publish** highlight 143.8, tap on "Publish" 144.02; spinner | — |
-| 09c | 146.3–151.4 | Published | rec06 13.3–17.3 real time, then hold | **Published** badge pops on "Publishing" 146.3; held through "…a working client link" 149.7 | PUBLISH BEFORE SHARING |
-| 10 | 151.4–176.9 | Share a secure link | ❌ + send-the-PIN text card | — | 7 · SHARE WITH YOUR CLIENT · SEND THE PIN SEPARATELY |
-| 10 (end) | …–178.0 | | text card holds through *"does not automatically message your client"* (173.9–177.7) | hard cut on the VO join | — |
-| ~~11~~ | — | ~~Your client's side~~ | **cut (decision 13)** | — | — |
-| 12a | 178.0–181.8 | Notification | ❌ demo dashboard notification | push to the notification on "notification" 179.8 | 8 · REVIEW & EXPORT |
-| 12b | 181.8–197.2 | Selections, TXT, Reopen | ❌ Vino Selections tab | Selections tab on "selections" 184.1; Export on "export" 187.7, TXT 190.4; Reopen on "reopen" 195.5 | EXPORT FILE NAMES AS TXT |
-| 13 | 197.2–214.9 | Outro | Help & Support highlight → official logo end card, gallery.sevenos.app | logo carried in, hold ≥ 3 s | YOU'RE READY |
+| 09c | 146.3–150.6 | Published | rec06 13.3–17.3 real time, then hold | **Published** badge pops on "Publishing" 146.3; held through "…a working client link" 149.7 | PUBLISH BEFORE SHARING |
+| 13a | 150.6–157.5 | You're ready | soft push out of the Published header to cream; official logo card lands on "That's it!" 150.96 | logo scale-in only (no recolour/redraw); headline on "ready" 151.8 | YOU'RE READY |
+| 13b | 157.5–161.9 | Help & Support | rec06 sidebar (email blurred) | **Help & Support** highlight on "Help" 160.0 | HELP & SUPPORT |
+| 13c | 161.9–168.17 | End card | official logo card + gallery.sevenos.app | logo held from "Thank you" 161.9 through "SevenOS Gallery" 163.5; VO ends 163.94; hold 4.2 s | gallery.sevenos.app |
 
 Subtitles: burned-in (2 lines max, ≤ 42 chars/line, ≤ 20 cps, lower band 80–120 px from the bottom; screens are framed
 above that band so captions never cover the UI being explained) plus `sevenos-gallery-getting-started.srt`.
@@ -185,12 +198,8 @@ at build). Every item below is in the **current** production UI only.
 | 3 | Google consent screen with Allow | ✅ **received** in rec02 (see §6b) | | | |
 | 4 | ✅ **received** in rec04+rec05 (see §6b) — Upload in progress + finished | 95.0–102.8 | uploading sample photos to a demo project (writes to the demo account's Drive) | upload to the demo project; which non-client photos |
 | 5 | ✅ **received** in rec06 (see §6b) — Draft project with Publish button | 141.3–151.4 | a demo project in Draft (click not needed for the screenshot) | — |
-| 6 | Sharing form: Client Access + PIN | 151.4–163.4 | demo project Sharing tab (form filled, not submitted) | — |
-| 7 | Created secure link + Copy link | 163.4–166.3 | publishing the demo project and creating a link | **publish + create link on the demo project** |
-| 8–13 | ~~Client screens~~ | — | **not needed (decision 13)**. A demo selection must still be *submitted off camera* on the Vino link so the studio screens below have something to show | already approved (decision 12) |
-| 14 | Dashboard notification (new timing) | 178.2–181.5 | after the off-camera demo submission | — |
-| 15 | Selections tab, TXT export, Reopen (new timing) | 182.1–197.2 | after the off-camera demo submission; the reopen click changes the demo selection | **reopen on the demo project** (approved) |
-| 16 | ✅ Official SevenOS Gallery logo — `assets/images/logo-gallery.jpg` | 0.4, 197.2– | owner file | — |
+| 6–15 | ~~Sharing, secure link, client side, notification, Selections/export/reopen~~ | — | **not needed (decision 14: video ends at Publish)** | — |
+| 16 | ✅ Official SevenOS Gallery logo — `assets/images/logo-gallery.jpg` | 0.4, 150.96– | owner file | — |
 
 Optional: Orientation selector opened; New Album form filled so the preview shows real totals.
 
