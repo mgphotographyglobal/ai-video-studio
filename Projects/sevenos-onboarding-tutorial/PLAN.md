@@ -162,8 +162,8 @@ blurred with a Gaussian mask on the plate (also in thumbnail/contact sheet).
 | 10 | 151.4–176.9 | Share a secure link | ❌ + send-the-PIN text card | — | 7 · SHARE WITH YOUR CLIENT · SEND THE PIN SEPARATELY |
 | 10 (end) | …–178.0 | | text card holds through *"does not automatically message your client"* (173.9–177.7) | hard cut on the VO join | — |
 | ~~11~~ | — | ~~Your client's side~~ | **cut (decision 13)** | — | — |
-| 12a | 178.0–181.8 | Notification | ❌ demo dashboard notification | push to the notification on "notification" 179.9 | 8 · REVIEW & EXPORT |
-| 12b | 181.8–197.2 | Selections, TXT, Reopen | ❌ Vino Selections tab | Selections tab 183.8; export TXT 188.1–190.6; Reopen 195.5 | EXPORT FILE NAMES AS TXT |
+| 12a | 178.0–181.8 | Notification | ❌ demo dashboard notification | push to the notification on "notification" 179.8 | 8 · REVIEW & EXPORT |
+| 12b | 181.8–197.2 | Selections, TXT, Reopen | ❌ Vino Selections tab | Selections tab on "selections" 184.1; Export on "export" 187.7, TXT 190.4; Reopen on "reopen" 195.5 | EXPORT FILE NAMES AS TXT |
 | 13 | 197.2–214.9 | Outro | Help & Support highlight → official logo end card, gallery.sevenos.app | logo carried in, hold ≥ 3 s | YOU'RE READY |
 
 Subtitles: burned-in (2 lines max, ≤ 42 chars/line, ≤ 20 cps, lower band 80–120 px from the bottom; screens are framed
