@@ -1,6 +1,6 @@
 # SevenOS Gallery — Getting Started tutorial (YouTube, 1920×1080) — production plan
 
-Status (rev 6, 9 Dec): recordings 01–03 received and mapped (§6b); rec03 adds real motion to Create a project, no new missing step covered. Previously rev 4: **Option A chosen — the owner records the missing workflow on a dedicated demo project with
+Status (rev 7, 9 Dec): recordings 01–05 received and mapped (§6b). rec04+05 cover missing item 4 (upload in progress → finished). Previously rev 6: rec03 adds real motion to Create a project. Previously rev 4: **Option A chosen — the owner records the missing workflow on a dedicated demo project with
 non-client sample photos. Waiting for those recordings and the official logo. No build or render until every narration
 span is verified against authentic current screens and the full timeline is approved.** Nothing published or changed.
 
@@ -91,7 +91,7 @@ What was done (read-only, no form submitted, no POST requests made):
 | Name, client, email, event date, Create Project | 66.9–75.2 | `05-create-project/rec03@04.5.png` (name typed), `rec03@09.5.png` (client name), `rec03@12.0.png` (date picker), `rec03@15.2.png` (filled form), `rec03@16.2.png` (Create project pressed) — clip rec03 2–16.5 s; email field left empty in the recording | ✅ rec |
 | Project workspace: Photos, Albums, Selections | 75.5–85.0 | `06-workspace/IMG_2523-workspace-photos-tab.png` | ✅ |
 | Photos tab, upload quality, Choose Photographs / drag-drop | 85.0–95.0 | IMG_2523 | ✅ |
-| Keep tab open; every file shows upload finished | 95.0–102.8 | upload in progress / finished | ❌ |
+| Keep tab open; every file shows upload finished | 95.0–102.8 | `07-upload/rec04@1.0.png`, `rec04@8.0.png` (0 of 2, Uploading original), `rec05@12.0.png`, `rec05@22.5.png` (2 of 2, both Ready); clips rec04 1–27 s, rec05 15–22 s; **sidebar account email blurred** | ✅ rec |
 | Albums tab → New Album | 103.3–106.3 | `08-album/IMG_2524-albums-tab-new-album.png` | ✅ |
 | Name, orientation, sheets, opening/full/closing limits, min–max, one-sheet rule, preview, Add album | 106.3–141.3 | `08-album/IMG_2525-new-album-form.png`, `IMG_2526-new-album-form-scrolled.png` | ✅ |
 | Limits lock once the client starts | 127.9–133.2 | **IMG_2526 / IMG_2524** real text: *A client selection exists: sheets and limits are locked…* | ✅ new |
@@ -108,8 +108,9 @@ What was done (read-only, no form submitted, no POST requests made):
 | Selections tab, export TXT, reopen selection | 222.7–237.8 | current Selections tab | ❌ |
 | Help & Support; thank you | 237.8–251.3 | IMG_2519 sidebar + official logo end card | ✅ screen · ⏳ logo |
 
-Coverage: ≈ 148 s of 251.6 s mapped to current screens (59 %); the open spans are 27–33.5, 47.6–50.6, 95–102.8 and
-141.3–237.8 s (the publish → share → client → review stretch).
+Coverage (rev 7): ≈ 166 s of 251.6 s covered by authentic current screens or the planned 166.3–176.9 text card (66 %).
+Still open: **141.3–166.3** (publish → share link, 25.0 s) and **176.9–237.8** (client PIN → stages → submitted →
+studio notification → Selections/export/reopen, 60.9 s), plus the official logo.
 
 Label note: the form says **First half spread / Full spread / Last half spread**, the preview says **Opening / Closing
 Half Spread**, the narration says opening/closing. The video shows the real labels; highlights follow the spoken order.
@@ -138,7 +139,9 @@ blurred with a Gaussian mask on the plate (also in thumbnail/contact sheet).
 | 05c | 69.7–72.4 | Client name, email, event date | rec03 5.0–10.0 → 11.0–12.5 (client name typing sped ≈2×; date picker) | client name 69.88, email field ring 70.62 (left empty), event date 71.70 | — |
 | 05d | 72.4–75.5 | Create project | rec03 13.5–16.5 (filled form, Album selection ticked) | push to the button; **Create project** tap on "Create" 74.16; recording ends on the pressed state, cut on 75.47 to the workspace (06) | — |
 | 06 | 75.5–85.0 | Project workspace | IMG_2523 | tab underline Photos 78.6, Albums 79.6, Selections 81.6 | PROJECT WORKSPACE |
-| 07 | 85.0–102.8 | Upload photos | IMG_2523 Photos tab → ❌ (95.0–102.8) | Upload quality 88.1, Choose Photographs 91.4, drop zone 93.0 | 4 · UPLOAD PHOTOS · KEEP THIS TAB OPEN |
+| 07a | 85.0–95.0 | Upload photos | IMG_2523 Photos tab → rec04 1.0 still (Upload Photographs panel, top) | Photos tab 87.66; Upload quality / **Balanced (default)** ring 89.4–90.9; **Choose Photographs** highlight + tap 92.06; drop zone outline 93.6–94.6 (no file picker shown) | 4 · UPLOAD PHOTOS |
+| 07b | 95.0–99.6 | Uploading | rec04 1–27 s → rec05 0–17 s, time-compressed ≈9× (progress bars only, no UI change; dissolve at the join) | push to the Uploads card; "Uploading 2 at a time…" visible on "keep the browser tab open" 95.3 | KEEP THIS TAB OPEN |
+| 07c | 99.6–102.8 | Finished | rec05 17.0–22.0 real time (1 of 2 → **2 of 2**, both rows **Ready** at 20.8) | Completed 2 of 2 ring 100.1; both **Ready** labels highlighted on "finished" 102.4 | — |
 | 08a | 103.3–106.3 | Create an album | IMG_2524 | Albums tab 104.6; cursor to + New Album, click 105.9 → zoom through into the form | 5 · CREATE AN ALBUM |
 | 08b | 106.3–112.5 | Name + orientation | IMG_2525 top | Album name field 107.5; Orientation selector 109.3 (held while "portrait, landscape or square" is spoken) | — |
 | 08c | 112.5–114.3 | Sheets | IMG_2525 | Total number of sheets 112.9 | — |
@@ -169,7 +172,7 @@ at build). Every item below is in the **current** production UI only.
 | 1 | Google Drive page before connecting | ✅ **received** in rec02 (see §6b) | | | |
 | 2 | Google account chooser | ✅ **received** in rec02 (see §6b) | | | |
 | 3 | Google consent screen with Allow | ✅ **received** in rec02 (see §6b) | | | |
-| 4 | Upload in progress + finished | 95.0–102.8 | uploading sample photos to a demo project (writes to the demo account's Drive) | upload to the demo project; which non-client photos |
+| 4 | ✅ **received** in rec04+rec05 (see §6b) — Upload in progress + finished | 95.0–102.8 | uploading sample photos to a demo project (writes to the demo account's Drive) | upload to the demo project; which non-client photos |
 | 5 | Draft project with Publish button | 141.3–151.4 | a demo project in Draft (click not needed for the screenshot) | — |
 | 6 | Sharing form: Client Access + PIN | 151.4–163.4 | demo project Sharing tab (form filled, not submitted) | — |
 | 7 | Created secure link + Copy link | 163.4–166.3 | publishing the demo project and creating a link | **publish + create link on the demo project** |
@@ -202,6 +205,8 @@ Optional: Orientation selector opened; New Album form filled so the preview show
 |---|---|---|---|---|---|---|
 | `rec/01-ScreenRecording_22-57-33.mp4` | 14.08 s | 2732×2048 landscape, HEVC, variable 29–30 fps | 9 Dec 22:57 | sign-in, dashboard | ✅ 6 tabs n/a; mobile banner, same labels as IMG_2518/2519 | ⚠ personal emails in the password-manager sheet (0.8–3.9 s, excluded) and the email field (blurred) |
 | `rec/03-ScreenRecording_23-12-50.mp4` | 18.7 s | 2732×2048 landscape, HEVC, VFR | 9 Dec 23:12 | Projects list → New project → name "Vino", client "Mr.vino", event 1 Dec 2026, due 30 Dec 2026 → Create project (ends on press, before the workspace) | ✅ current form incl. *"For a Digital Flipbook-only project, turn off Album selection…"* line; Active 7 / Draft 4 / Published 3 / Archived 0 tabs | ⚠ projects list shows real project and client names (Vel, Mr.Arun / Arun Priya, Azar Wedding, Saravanan Weds / Mr.Saravana, …) → all list rows blurred; owner to confirm "Vino / Mr.vino" is a demo name |
+| `rec/04-ScreenRecording_23-15-58.mp4` | 27.48 s | 2732×2048 landscape, HEVC, VFR ~22 fps | 9 Dec 23:15 | Vino → Upload Photographs: Balanced (default), 2 files MGR03425/03426.JPG uploading (0 of 2, Uploading original, 2.8 MB/s) | ✅ current panel: Destination Folder, three quality cards, "Optimization saved 21 MB…" | ⚠ sidebar shows the account email → blurred; no photo thumbnails or file picker appear |
+| `rec/05-ScreenRecording_23-16-32.mp4` | 24.28 s | 2732×2048 landscape, HEVC, VFR ~24 fps | 9 Dec 23:16 | upload continues → 2 of 2, both Ready (20.8 s) → scrolls to the Vino workspace header (Draft, Publish, six tabs) | ✅ six tabs incl. Digital Flipbook | ⚠ sidebar email → blurred |
 | `rec/02-ScreenRecording_22-57-58.mp4` | 28.25 s | 2732×2048 landscape, HEVC, variable ~40 fps | 9 Dec 22:57 | checklist 1: Drive not connected → Connect → Google chooser → consent → "Google Drive is connected." | ✅ same sidebar/banners/type as IMG_2519/2520 | ⚠ Google chooser lists ~6 real account emails; consent and Connected rows show an email → all blurred |
 
 ### 6c. Notes from the recordings
@@ -214,6 +219,14 @@ Optional: Orientation selector opened; New Album form filled so the preview show
   remaining steps in landscape (the portrait album screenshots stay usable).
 - rec03 is speed-adjusted only inside typing pauses (no UI changes); the on-screen keyboard is cropped out by framing
   the form, never painted over.
+- Upload (rec04/05): only **2 photos** were uploaded, so the video shows a 2-file queue. That's accurate, just short;
+  the narration does not state a number. If you'd prefer a fuller queue (6–10 files), re-record; otherwise it is used as is.
+- rec05 22.5–24.2 scrolls to the workspace header, which still reads **0 photos / Total Photos 0** right after the
+  upload (count not refreshed yet). That frame is **not used** next to "upload is finished" to avoid showing a
+  contradiction.
+- rec05 header shows **Publish disabled** with *"Album selection needs at least one album. Add an album first."*
+  That's real UI, but it contradicts narration 141.3 ("Now your project is ready to publish"), so it is **not used for
+  row 09**. Item 5 (Draft project with Publish enabled, after an album is added) is still needed.
 - Browser chrome (tabs, address bar) occupies the top ~268 px of the recordings and is cropped; open tab titles are
   never shown.
 - Clips are variable-frame-rate HEVC; they will be converted to CFR 30 fps H.264 intermediates at build (no speed change).
