@@ -306,4 +306,6 @@ client"; VO 162.66 s + end hold = 166.6 s.
 - Subtitles: 50 hand-checked cues (≤ 42 chars/line) → `sevenos-gallery-getting-started.srt` sidecar + burned ASS
   (Inter Bold 42, navy on cream outline, in the 950–1070 px band under the screen card).
 - Thumbnail: `tools/thumbnail.html` (real Published/Albums screen of the demo project + official logo), 1280×720.
-- Export `Scripts/export.py --preset landscape`; QA `Scripts/qa.py` (results in the delivery note).
+- Export `Scripts/export.py --preset landscape --target-mb 19` → 18.2 MB. QA `Scripts/qa.py` PASSED: spec, decode, first
+  frame, black, loudness −14.0 LUFS / −2.0 dBTP, subtitles, size; WARN freeze = intentional narration holds (longest
+  5.7 s, 40.6–46.3 s). Key frames of the final MP4 viewed. Delivered as a private claude.ai artifact (MP4, SRT, thumbnail).
