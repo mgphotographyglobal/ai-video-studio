@@ -1,6 +1,6 @@
 # SevenOS Gallery — Getting Started tutorial (YouTube, 1920×1080) — production plan
 
-Status (rev 5, 9 Dec): recordings 01–02 received and mapped (§6b). Previously rev 4: **Option A chosen — the owner records the missing workflow on a dedicated demo project with
+Status (rev 6, 9 Dec): recordings 01–03 received and mapped (§6b); rec03 adds real motion to Create a project, no new missing step covered. Previously rev 4: **Option A chosen — the owner records the missing workflow on a dedicated demo project with
 non-client sample photos. Waiting for those recordings and the official logo. No build or render until every narration
 span is verified against authentic current screens and the full timeline is approved.** Nothing published or changed.
 
@@ -87,8 +87,8 @@ What was done (read-only, no form submitted, no POST requests made):
 | drive.file permission explained | 33.9–47.6 | `03-google-drive/IMG_2520-drive-connected.png` (real text: *narrowest permission available ("drive.file")…*) | ✅ |
 | Review the permission, click **Allow** | 47.6–50.6 | `03-google-drive/rec02@15.5-google-consent.png` (real drive-files scope text; button reads **Continue**, see §6c; email blurred) | ✅ rec |
 | "Google Drive is connected"; your own Drive | 51.1–63.5 | `03-google-drive/rec02@26.0-drive-is-connected.png` (real banner "Google Drive is connected."; email blurred) + IMG_2520 | ✅ rec |
-| Projects → New project | 63.5–66.9 | `05-create-project/IMG_2521-projects-list.png` | ✅ |
-| Name, client, email, event date, Create Project | 66.9–75.2 | `05-create-project/IMG_2522-new-project-form.png` (empty form; filled fields not shown) | ✅ |
+| Projects → New project | 63.5–66.9 | `05-create-project/rec03@00.5.png`, `rec03@01.5.png` (clip rec03 0–2 s; **project-list names/clients blurred**) + IMG_2521 | ✅ rec |
+| Name, client, email, event date, Create Project | 66.9–75.2 | `05-create-project/rec03@04.5.png` (name typed), `rec03@09.5.png` (client name), `rec03@12.0.png` (date picker), `rec03@15.2.png` (filled form), `rec03@16.2.png` (Create project pressed) — clip rec03 2–16.5 s; email field left empty in the recording | ✅ rec |
 | Project workspace: Photos, Albums, Selections | 75.5–85.0 | `06-workspace/IMG_2523-workspace-photos-tab.png` | ✅ |
 | Photos tab, upload quality, Choose Photographs / drag-drop | 85.0–95.0 | IMG_2523 | ✅ |
 | Keep tab open; every file shows upload finished | 95.0–102.8 | upload in progress / finished | ❌ |
@@ -133,7 +133,10 @@ blurred with a Gaussian mask on the plate (also in thumbnail/contact sheet).
 | 03d | 33.9–47.6 | Approve access | rec02 15.5 Google consent (email blurred) | appears on "approve access" 35.4; scope line *"See, edit, create, and delete only the specific Google Drive files you use with this app"* highlighted 36.7–47.6 (matches drive.file narration) | DRIVE.FILE · ONLY FILES GALLERY CREATES |
 | 03e | 47.6–51.0 | Continue | rec02 15.5–16.6 | push to the buttons 48.5; **Continue** highlighted, tap 50.16 (Google's button text; narration says "allow", §6c); loading 17–24 s cut | — |
 | 04 | 51.0–63.5 | Connected | rec02 25.0–27.5 (+ IMG_2520 for the push) | "Google Drive is connected." banner pops 55.2; push to *Your photos are stored in your own Google Drive…* 57.1–61.8 | GOOGLE DRIVE IS CONNECTED |
-| 05 | 63.5–75.5 | Create a project | IMG_2521 → IMG_2522 | zoom through New project 66.0; field highlights 67.5 name, 70.0 client name, 71.2 email, 71.8 event date; click Create project 74.8 | 3 · CREATE A PROJECT |
+| 05a | 63.5–66.4 | Projects list | rec03 0–1.2 (list rows **blurred**: real project and client names) | New project highlight 65.6, tap on "new project" 65.82–66.1 | 3 · CREATE A PROJECT |
+| 05b | 66.4–69.7 | Project name | rec03 2.0–4.8 (keyboard cropped below the form; ≈1.2× speed) | Project name field highlight on "project name" 67.64; typing "Vino" | — |
+| 05c | 69.7–72.4 | Client name, email, event date | rec03 5.0–10.0 → 11.0–12.5 (client name typing sped ≈2×; date picker) | client name 69.88, email field ring 70.62 (left empty), event date 71.70 | — |
+| 05d | 72.4–75.5 | Create project | rec03 13.5–16.5 (filled form, Album selection ticked) | push to the button; **Create project** tap on "Create" 74.16; recording ends on the pressed state, cut on 75.47 to the workspace (06) | — |
 | 06 | 75.5–85.0 | Project workspace | IMG_2523 | tab underline Photos 78.6, Albums 79.6, Selections 81.6 | PROJECT WORKSPACE |
 | 07 | 85.0–102.8 | Upload photos | IMG_2523 Photos tab → ❌ (95.0–102.8) | Upload quality 88.1, Choose Photographs 91.4, drop zone 93.0 | 4 · UPLOAD PHOTOS · KEEP THIS TAB OPEN |
 | 08a | 103.3–106.3 | Create an album | IMG_2524 | Albums tab 104.6; cursor to + New Album, click 105.9 → zoom through into the form | 5 · CREATE AN ALBUM |
@@ -198,6 +201,7 @@ Optional: Orientation selector opened; New Album form filled so the preview show
 | File | Duration | Resolution | Recorded | Covers checklist steps | Verified current UI | Demo data only |
 |---|---|---|---|---|---|---|
 | `rec/01-ScreenRecording_22-57-33.mp4` | 14.08 s | 2732×2048 landscape, HEVC, variable 29–30 fps | 9 Dec 22:57 | sign-in, dashboard | ✅ 6 tabs n/a; mobile banner, same labels as IMG_2518/2519 | ⚠ personal emails in the password-manager sheet (0.8–3.9 s, excluded) and the email field (blurred) |
+| `rec/03-ScreenRecording_23-12-50.mp4` | 18.7 s | 2732×2048 landscape, HEVC, VFR | 9 Dec 23:12 | Projects list → New project → name "Vino", client "Mr.vino", event 1 Dec 2026, due 30 Dec 2026 → Create project (ends on press, before the workspace) | ✅ current form incl. *"For a Digital Flipbook-only project, turn off Album selection…"* line; Active 7 / Draft 4 / Published 3 / Archived 0 tabs | ⚠ projects list shows real project and client names (Vel, Mr.Arun / Arun Priya, Azar Wedding, Saravanan Weds / Mr.Saravana, …) → all list rows blurred; owner to confirm "Vino / Mr.vino" is a demo name |
 | `rec/02-ScreenRecording_22-57-58.mp4` | 28.25 s | 2732×2048 landscape, HEVC, variable ~40 fps | 9 Dec 22:57 | checklist 1: Drive not connected → Connect → Google chooser → consent → "Google Drive is connected." | ✅ same sidebar/banners/type as IMG_2519/2520 | ⚠ Google chooser lists ~6 real account emails; consent and Connected rows show an email → all blurred |
 
 ### 6c. Notes from the recordings
@@ -208,6 +212,8 @@ Optional: Orientation selector opened; New Album form filled so the preview show
 - Recordings are **landscape** (2732×2048, 4:3) while IMG_2518–2526 are **portrait**. Both work inside the 16:9 screen
   card, but one orientation reads more consistently; landscape is the better fit for YouTube 16:9 → please record the
   remaining steps in landscape (the portrait album screenshots stay usable).
+- rec03 is speed-adjusted only inside typing pauses (no UI changes); the on-screen keyboard is cropped out by framing
+  the form, never painted over.
 - Browser chrome (tabs, address bar) occupies the top ~268 px of the recordings and is cropped; open tab titles are
   never shown.
 - Clips are variable-frame-rate HEVC; they will be converted to CFR 30 fps H.264 intermediates at build (no speed change).
