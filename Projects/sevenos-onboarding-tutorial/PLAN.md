@@ -1,8 +1,8 @@
 # SevenOS Gallery — Getting Started tutorial (YouTube, 1920×1080) — production plan
 
-Status (rev 3, 9 Dec): **live capture attempted; the signed-in app cannot be reached from this cloud session (§3b).
-Waiting for authenticated access or owner captures, and the official logo. No build or render until every narration
-span is mapped to a real, current screen (owner decision 10).** Nothing published, shared or changed in the app.
+Status (rev 4, 9 Dec): **Option A chosen — the owner records the missing workflow on a dedicated demo project with
+non-client sample photos. Waiting for those recordings and the official logo. No build or render until every narration
+span is verified against authentic current screens and the full timeline is approved.** Nothing published or changed.
 
 ## 0. Owner decisions (9 Dec, binding)
 
@@ -16,6 +16,10 @@ span is mapped to a real, current screen (owner decision 10).** Nothing publishe
 8. ElevenLabs voiceover used exactly as supplied (no regeneration, edits or omissions).
 9. Sequence: Project Workspace → Upload Photos → Create an Album.
 10. Final render only after the missing screens are supplied and mapped.
+11. (9 Dec) Option A: owner screen recording of a dedicated demo project with non-client sample photos.
+12. (9 Dec) Approved **for the dedicated demo project only, never real customer projects**: show uploading sample
+    photos, publishing, creating a secure client link, a test client selection, submitting, reopening, exporting
+    selected file names. All existing captured assets are kept.
 
 ## 1. Assets
 
@@ -174,7 +178,24 @@ at build). Every item below is in the **current** production UI only.
 
 Optional: Orientation selector opened; New Album form filled so the preview shows real totals.
 
-### Ways to get them (owner choice)
+### Intake procedure for the owner's recordings (rev 4)
+
+1. Copy each recording to `Input/onboarding/rec/` (git-ignored); log file, duration, resolution, date in §6b.
+2. Confirm it is the current UI: six project tabs incl. Digital Flipbook, mobile-number banner, same labels as IMG_2518–2526.
+3. Confirm it is the demo project (project name, sample photos); any real customer name, email, phone or photo found
+   → flagged and masked, or the clip is not used.
+4. Cut stills (lossless PNG) and short clips per checklist step into `assets/screens/<chapter>/` with source timecodes.
+5. Map each to the narration span in §4, mark ✅, and recompute coverage. Missing or unclear steps are listed back to
+   the owner instead of being filled in.
+6. Show the complete revised timeline for approval before any build.
+
+### 6b. Recordings received
+
+| File | Duration | Resolution | Recorded | Covers checklist steps | Verified current UI | Demo data only |
+|---|---|---|---|---|---|---|
+| — | | | | | | |
+
+### Ways to get them (owner choice — A selected)
 
 - **A — Owner screen recording (fastest, no access granted):** one iPad screen recording (Control Centre → Screen
   Recording) of a demo project, following the checklist below in order; I cut stills and clips from it and map them to
