@@ -1,6 +1,6 @@
 # SevenOS Gallery — Getting Started tutorial (YouTube, 1920×1080) — production plan
 
-Status (rev 9, 9 Dec): rec06 covers Publish (141.3–151.4). Rev 8: **owner decision 13 — client-side narration cut (VO 178.0–218.55 s removed, −40.58 s); studio side only.** New length ≈ 214.9 s. Rev 7: recordings 01–05 received and mapped (§6b). rec04+05 cover missing item 4 (upload in progress → finished). Previously rev 6: rec03 adds real motion to Create a project. Previously rev 4: **Option A chosen — the owner records the missing workflow on a dedicated demo project with
+Status (rev 10, 9 Dec): official logo confirmed (owner: use the one already supplied) → `assets/images/logo-gallery.jpg`. Rev 9: rec06 covers Publish (141.3–151.4). Rev 8: **owner decision 13 — client-side narration cut (VO 178.0–218.55 s removed, −40.58 s); studio side only.** New length ≈ 214.9 s. Rev 7: recordings 01–05 received and mapped (§6b). rec04+05 cover missing item 4 (upload in progress → finished). Previously rev 6: rec03 adds real motion to Create a project. Previously rev 4: **Option A chosen — the owner records the missing workflow on a dedicated demo project with
 non-client sample photos. Waiting for those recordings and the official logo. No build or render until every narration
 span is verified against authentic current screens and the full timeline is approved.** Nothing published or changed.
 
@@ -8,7 +8,7 @@ span is verified against authentic current screens and the full timeline is appr
 
 1. Never fabricate product screens; the owner supplies real screenshots/recordings for missing workflows.
 2. Recheck 3 Dec screenshots against the current interface before use (done, §3: outdated).
-3. Official logo supplied separately by the owner; never pick or recreate one.
+3. Official logo supplied by the owner; never pick or recreate one. **(9 Dec) Owner: use the logo already supplied** = `Assets/logos/sevenos-gallery-logo.jpg` (1280×640, same file as the flipbook reel's `logo-gallery.jpg`), copied to `assets/images/logo-gallery.jpg`.
 4. Look = the Gallery UI's own cream + purple identity, navy text, purple highlights.
 5. Blur every real email address and client name; no identifiable client information.
 6. Narration is the primary audio; music, if any, very subtle.
@@ -39,7 +39,7 @@ span is verified against authentic current screens and the full timeline is appr
 | Reference video | `Input/onboarding/reference.mp4` | 90.0 s, 1280×720 25 fps; 68 shots, 44.7 cuts/min, median shot 0.66 s, max 16.2 s; −14.1 LUFS |
 | Current screenshots (9 Dec) | `Input/onboarding/src/IMG_2518–2526.png` | 2048×2732 iPad portrait |
 | 3 Dec screenshots | `Input/onboarding/dec03/` | **outdated — not used** (§3) |
-| Official logo | — | pending from owner |
+| Official logo | `assets/images/logo-gallery.jpg` (1280×640 JPG on white) | ✅ owner-confirmed 9 Dec; shown as supplied on a white rounded card (as in the flipbook reel), uniform scale only, never recoloured, cropped into or redrawn |
 
 Transcript: `Output/onboarding/vo-words.json` / `vo-raw.srt` (faster-whisper medium, word timestamps). The delivery SRT
 corrects ASR spellings only ("7os" → SevenOS Gallery, gallery.sevenos.app, drive.file); the spoken words are untouched.
@@ -89,7 +89,7 @@ What was done (read-only, no form submitted, no POST requests made):
 
 | Narration | Time | Current screen | Status |
 |---|---|---|---|
-| Intro: welcome + roadmap | 0.0–14.9 | IMG_2519 dashboard plate + official logo | ✅ screen · ⏳ logo |
+| Intro: welcome + roadmap | 0.0–14.9 | IMG_2519 dashboard plate + official logo | ✅ |
 | Open gallery.sevenos.app, email, password, Sign in | 14.9–21.1 | `01-sign-in/rec01@05.0-signin-filled.png`, `rec01@07.0-signing-in.png` (clip rec01 4.0–12.0 s; email blurred; password-manager sheet 0.8–3.9 s **excluded**) + IMG_2518 | ✅ rec |
 | Land on dashboard | 21.1–24.1 | `02-dashboard/IMG_2519-dashboard.png` | ✅ |
 | Menu → Google Drive → Click **Connect Google Drive** | 24.1–30.3 | `03-google-drive/rec02@01.0-dashboard-drive-not-connected.png`, `rec02@04.6-drive-page-connect-button.png` (Not connected + Connect Google Drive; clip rec02 0–8.5 s) | ✅ rec |
@@ -113,11 +113,11 @@ What was done (read-only, no form submitted, no POST requests made):
 | *Times below are on the cut VO (new = old − 40.58)* | | | |
 | "Once submitted" — notification on your dashboard | 178.2–181.5 | studio dashboard with the demo submission notification (IMG_2519's "3 submitted selections to review" counts real projects → not used unless re-recorded on demo) | ❌ |
 | Selections tab, export TXT, reopen selection | 182.1–197.2 | Vino → Selections tab with the demo submission; Export TXT; Reopen | ❌ |
-| Help & Support; thank you | 197.2–210.7 | rec sidebar (Help & Support) + official logo end card | ✅ screen · ⏳ logo |
+| Help & Support; thank you | 197.2–210.7 | rec sidebar (Help & Support) + official logo end card | ✅ |
 
 Coverage (rev 8, cut VO 210.98 s): ≈ 177 s of 211 s covered (84 %, rev 9). Still open, all studio side:
 **151.4–166.3** (Sharing tab → client access + PIN → Create Secure Link → Copy link, 14.9 s) and **178.2–197.2** (dashboard notification → Selections/export/reopen,
-19.0 s), plus the official logo.
+19.0 s). Logo ✅.
 
 Label note: the form says **First half spread / Full spread / Last half spread**, the preview says **Opening / Closing
 Half Spread**, the narration says opening/closing. The video shows the real labels; highlights follow the spoken order.
@@ -190,7 +190,7 @@ at build). Every item below is in the **current** production UI only.
 | 8–13 | ~~Client screens~~ | — | **not needed (decision 13)**. A demo selection must still be *submitted off camera* on the Vino link so the studio screens below have something to show | already approved (decision 12) |
 | 14 | Dashboard notification (new timing) | 178.2–181.5 | after the off-camera demo submission | — |
 | 15 | Selections tab, TXT export, Reopen (new timing) | 182.1–197.2 | after the off-camera demo submission; the reopen click changes the demo selection | **reopen on the demo project** (approved) |
-| 16 | Official SevenOS Gallery logo | 0.4, 197.2– | owner file | — |
+| 16 | ✅ Official SevenOS Gallery logo — `assets/images/logo-gallery.jpg` | 0.4, 197.2– | owner file | — |
 
 Optional: Orientation selector opened; New Album form filled so the preview shows real totals.
 
