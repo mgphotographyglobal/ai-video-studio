@@ -1,6 +1,6 @@
 # SevenOS Gallery — Getting Started tutorial (YouTube, 1920×1080) — production plan
 
-Status (rev 4, 9 Dec): **Option A chosen — the owner records the missing workflow on a dedicated demo project with
+Status (rev 5, 9 Dec): recordings 01–02 received and mapped (§6b). Previously rev 4: **Option A chosen — the owner records the missing workflow on a dedicated demo project with
 non-client sample photos. Waiting for those recordings and the official logo. No build or render until every narration
 span is verified against authentic current screens and the full timeline is approved.** Nothing published or changed.
 
@@ -80,14 +80,13 @@ What was done (read-only, no form submitted, no POST requests made):
 | Narration | Time | Current screen | Status |
 |---|---|---|---|
 | Intro: welcome + roadmap | 0.0–14.9 | IMG_2519 dashboard plate + official logo | ✅ screen · ⏳ logo |
-| Open gallery.sevenos.app, email, password, Sign in | 14.9–21.1 | `01-sign-in/IMG_2518-login-ipad.png` (+ live 16:9 capture) | ✅ |
+| Open gallery.sevenos.app, email, password, Sign in | 14.9–21.1 | `01-sign-in/rec01@05.0-signin-filled.png`, `rec01@07.0-signing-in.png` (clip rec01 4.0–12.0 s; email blurred; password-manager sheet 0.8–3.9 s **excluded**) + IMG_2518 | ✅ rec |
 | Land on dashboard | 21.1–24.1 | `02-dashboard/IMG_2519-dashboard.png` | ✅ |
-| Menu → Google Drive | 24.1–27.2 | IMG_2519 sidebar | ✅ |
-| Click **Connect Google Drive** | 27.2–30.3 | Drive page before connecting | ❌ |
-| Choose the Google account | 30.3–33.5 | Google account chooser | ❌ |
+| Menu → Google Drive → Click **Connect Google Drive** | 24.1–30.3 | `03-google-drive/rec02@01.0-dashboard-drive-not-connected.png`, `rec02@04.6-drive-page-connect-button.png` (Not connected + Connect Google Drive; clip rec02 0–8.5 s) | ✅ rec |
+| Choose the Google account | 30.3–33.5 | `03-google-drive/rec02@10.5-google-choose-account.png` (clip rec02 8.6–13.0 s; **all account emails blurred**) | ✅ rec |
 | drive.file permission explained | 33.9–47.6 | `03-google-drive/IMG_2520-drive-connected.png` (real text: *narrowest permission available ("drive.file")…*) | ✅ |
-| Review the permission, click **Allow** | 47.6–50.6 | Google consent screen | ❌ |
-| "Google Drive is connected"; your own Drive | 51.1–63.5 | IMG_2520 | ✅ |
+| Review the permission, click **Allow** | 47.6–50.6 | `03-google-drive/rec02@15.5-google-consent.png` (real drive-files scope text; button reads **Continue**, see §6c; email blurred) | ✅ rec |
+| "Google Drive is connected"; your own Drive | 51.1–63.5 | `03-google-drive/rec02@26.0-drive-is-connected.png` (real banner "Google Drive is connected."; email blurred) + IMG_2520 | ✅ rec |
 | Projects → New project | 63.5–66.9 | `05-create-project/IMG_2521-projects-list.png` | ✅ |
 | Name, client, email, event date, Create Project | 66.9–75.2 | `05-create-project/IMG_2522-new-project-form.png` (empty form; filled fields not shown) | ✅ |
 | Project workspace: Photos, Albums, Selections | 75.5–85.0 | `06-workspace/IMG_2523-workspace-photos-tab.png` | ✅ |
@@ -125,10 +124,15 @@ blurred with a Gaussian mask on the plate (also in thumbnail/contact sheet).
 | # | In–Out (s) | Chapter | Picture | Hero move / highlight cues | On-screen text |
 |---|---|---|---|---|---|
 | 00 | 0.0–14.9 | Intro + roadmap | dashboard card on cream; logo card on "SevenOS Gallery" (0.4); roadmap of steps lit as named | fast reference-style cuts, then hold | GET STARTED WITH SEVENOS GALLERY |
-| 01 | 14.9–21.1 | Sign in | IMG_2518; URL pill types gallery.sevenos.app | cursor Email 18.0 → Password 18.6 → Sign in click 19.8 | 1 · SIGN IN |
-| 02 | 21.1–24.1 | Dashboard | IMG_2519 | match cut on the click, settle | — |
-| 03 | 24.1–51.0 | Connect Google Drive | IMG_2519 sidebar → ❌ (27.2–33.5, 47.6–50.6) → IMG_2520 permission text | push-in on the drive.file paragraph, highlight band word-synced | 2 · CONNECT GOOGLE DRIVE |
-| 04 | 51.0–63.5 | Connected | IMG_2520 | badge pop on "connected" 55.1 | GOOGLE DRIVE IS CONNECTED |
+| 01a | 14.9–17.2 | Sign in | `live-login-1920x1080@2x.png` / IMG_2518 (empty form) | URL pill types gallery.sevenos.app 14.9–16.4 | 1 · SIGN IN |
+| 01b | 17.2–21.1 | Sign in | rec01 4.0 still (email blurred) → rec01 4.5–6.6 real time | Email highlight 18.0, Password 18.6; tap Sign in lands 20.06; "Signing in…" to 21.1 (rec01 6.6–12.0 loading cut) | — |
+| 02 | 21.1–24.1 | Dashboard | rec01 12.8 / rec02 1.0 (Google Drive card "Not connected") | settle; push to the Google Drive card on "connect your Google drive" 23.56 | — |
+| 03a | 24.1–27.1 | Google Drive menu | rec02 1.0–4.6 | sidebar Google Drive highlight 26.0, tap 26.34 → Drive page | 2 · CONNECT GOOGLE DRIVE |
+| 03b | 27.1–29.3 | Connect | rec02 4.6–8.5 (Connection: Not connected) | Connect Google Drive highlight 27.94, tap 28.36 | — |
+| 03c | 29.3–33.9 | Choose account | rec02 9.0–12.8 Google "Choose an account" (**all emails blurred**) | account row highlight 30.34, tap 33.16 | — |
+| 03d | 33.9–47.6 | Approve access | rec02 15.5 Google consent (email blurred) | appears on "approve access" 35.4; scope line *"See, edit, create, and delete only the specific Google Drive files you use with this app"* highlighted 36.7–47.6 (matches drive.file narration) | DRIVE.FILE · ONLY FILES GALLERY CREATES |
+| 03e | 47.6–51.0 | Continue | rec02 15.5–16.6 | push to the buttons 48.5; **Continue** highlighted, tap 50.16 (Google's button text; narration says "allow", §6c); loading 17–24 s cut | — |
+| 04 | 51.0–63.5 | Connected | rec02 25.0–27.5 (+ IMG_2520 for the push) | "Google Drive is connected." banner pops 55.2; push to *Your photos are stored in your own Google Drive…* 57.1–61.8 | GOOGLE DRIVE IS CONNECTED |
 | 05 | 63.5–75.5 | Create a project | IMG_2521 → IMG_2522 | zoom through New project 66.0; field highlights 67.5 name, 70.0 client name, 71.2 email, 71.8 event date; click Create project 74.8 | 3 · CREATE A PROJECT |
 | 06 | 75.5–85.0 | Project workspace | IMG_2523 | tab underline Photos 78.6, Albums 79.6, Selections 81.6 | PROJECT WORKSPACE |
 | 07 | 85.0–102.8 | Upload photos | IMG_2523 Photos tab → ❌ (95.0–102.8) | Upload quality 88.1, Choose Photographs 91.4, drop zone 93.0 | 4 · UPLOAD PHOTOS · KEEP THIS TAB OPEN |
@@ -159,9 +163,9 @@ at build). Every item below is in the **current** production UI only.
 
 | # | Screen | Narration (s) | Needs | Owner approval needed for |
 |---|---|---|---|---|
-| 1 | Google Drive page before connecting (Connect Google Drive) | 27.2–30.3 | a studio account **without** Drive connected (demo account) — disconnecting the real account is not acceptable | creating/using a demo account |
-| 2 | Google account chooser | 30.3–33.5 | the owner signing in to Google | **owner participation** (Google blocks automated sign-in; never captured from here) |
-| 3 | Google consent screen with Allow | 47.6–50.6 | as #2 | **owner participation** |
+| 1 | Google Drive page before connecting | ✅ **received** in rec02 (see §6b) | | | |
+| 2 | Google account chooser | ✅ **received** in rec02 (see §6b) | | | |
+| 3 | Google consent screen with Allow | ✅ **received** in rec02 (see §6b) | | | |
 | 4 | Upload in progress + finished | 95.0–102.8 | uploading sample photos to a demo project (writes to the demo account's Drive) | upload to the demo project; which non-client photos |
 | 5 | Draft project with Publish button | 141.3–151.4 | a demo project in Draft (click not needed for the screenshot) | — |
 | 6 | Sharing form: Client Access + PIN | 151.4–163.4 | demo project Sharing tab (form filled, not submitted) | — |
@@ -193,7 +197,22 @@ Optional: Orientation selector opened; New Album form filled so the preview show
 
 | File | Duration | Resolution | Recorded | Covers checklist steps | Verified current UI | Demo data only |
 |---|---|---|---|---|---|---|
-| — | | | | | | |
+| `rec/01-ScreenRecording_22-57-33.mp4` | 14.08 s | 2732×2048 landscape, HEVC, variable 29–30 fps | 9 Dec 22:57 | sign-in, dashboard | ✅ 6 tabs n/a; mobile banner, same labels as IMG_2518/2519 | ⚠ personal emails in the password-manager sheet (0.8–3.9 s, excluded) and the email field (blurred) |
+| `rec/02-ScreenRecording_22-57-58.mp4` | 28.25 s | 2732×2048 landscape, HEVC, variable ~40 fps | 9 Dec 22:57 | checklist 1: Drive not connected → Connect → Google chooser → consent → "Google Drive is connected." | ✅ same sidebar/banners/type as IMG_2519/2520 | ⚠ Google chooser lists ~6 real account emails; consent and Connected rows show an email → all blurred |
+
+### 6c. Notes from the recordings
+
+- **"Allow" vs "Continue"**: the narration says "click allow"; Google's current consent screen button is **Continue**
+  (it does not show an "Allow" button). The video shows the real screen and points at Continue; the voice-over is not
+  changed, and the burned subtitle keeps the spoken words. Owner to confirm this is acceptable.
+- Recordings are **landscape** (2732×2048, 4:3) while IMG_2518–2526 are **portrait**. Both work inside the 16:9 screen
+  card, but one orientation reads more consistently; landscape is the better fit for YouTube 16:9 → please record the
+  remaining steps in landscape (the portrait album screenshots stay usable).
+- Browser chrome (tabs, address bar) occupies the top ~268 px of the recordings and is cropped; open tab titles are
+  never shown.
+- Clips are variable-frame-rate HEVC; they will be converted to CFR 30 fps H.264 intermediates at build (no speed change).
+- The Google consent screen shows the SevenOS OAuth app icon (blue "7"); it is Google's display of the app, shown as is,
+  and is **not** taken as the official logo decision.
 
 ### Ways to get them (owner choice — A selected)
 
