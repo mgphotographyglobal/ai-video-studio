@@ -87,3 +87,5 @@ Projects/*/work/
 Projects/*/snaps/
 # client album photos (regenerated from Input/ by the project prep script)
 Projects/sevenos-flipbook-reel/assets/images/album/
+# raw product screenshots (real emails/client names; blurred plates are generated at build)
+Projects/sevenos-onboarding-tutorial/assets/screens/

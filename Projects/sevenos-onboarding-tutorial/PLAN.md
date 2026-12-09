@@ -1,7 +1,8 @@
 # SevenOS Gallery — Getting Started tutorial (YouTube, 1920×1080) — production plan
 
-Status (rev 2, 9 Dec): **waiting for the remaining current screens and the official logo. No build or render
-until every narration span is mapped to a real, current screen (owner decision 10).** Nothing published.
+Status (rev 3, 9 Dec): **live capture attempted; the signed-in app cannot be reached from this cloud session (§3b).
+Waiting for authenticated access or owner captures, and the official logo. No build or render until every narration
+span is mapped to a real, current screen (owner decision 10).** Nothing published, shared or changed in the app.
 
 ## 0. Owner decisions (9 Dec, binding)
 
@@ -50,26 +51,46 @@ Compared side by side with today's screens (`IMG_2522`, `IMG_2524`):
 
 Result: none of the 3 Dec screenshots is used. Every 🟡 item of rev 1 is now a request for a current capture.
 
+## 3b. Live capture attempt (9 Dec, 16:57 UTC)
+
+Tool inventory in this session:
+
+| Tool | Available | Result |
+|---|---|---|
+| Playwright + headless Chromium (container) | yes | reaches gallery.sevenos.app; **no signed-in session** → redirected to `/login` |
+| Computer Use / built-in browser / Claude in Chrome | no (not in this session's tools) | — |
+| Remote Control to the owner's computer | no computer attached (`list_computer_folders` empty) | — |
+| Owner's signed-in iPad Safari | not reachable from the cloud | — |
+
+What was done (read-only, no form submitted, no POST requests made):
+- `gallery.sevenos.app/login` captured at 1920×1080 @2x → `assets/screens/01-sign-in/live-login-1920x1080@2x.png`.
+  Identical to IMG_2518 (verifies the login page is current).
+- `sevenos.app/demo` (public "Aanya & Rohan" interactive demo) inspected: it is a **separate marketing re-implementation**
+  (white/navy/blue site design, Inter headlines, "50 sheets · Max 4 photos per sheet"), not the cream/purple production
+  Gallery UI → **not used** (decision 1: actual application screens only).
+- Not done, by rule: no sign-in (no credentials; authentication is never bypassed), no sign-up (creates a production
+  account, possibly a subscription), no Google consent, no upload, publish, share or submission.
+
 ## 4. Narration → screen map (times in s, from word timestamps)
 
 | Narration | Time | Current screen | Status |
 |---|---|---|---|
 | Intro: welcome + roadmap | 0.0–14.9 | IMG_2519 dashboard plate + official logo | ✅ screen · ⏳ logo |
-| Open gallery.sevenos.app, email, password, Sign in | 14.9–21.1 | IMG_2518 | ✅ |
-| Land on dashboard | 21.1–24.1 | IMG_2519 | ✅ |
+| Open gallery.sevenos.app, email, password, Sign in | 14.9–21.1 | `01-sign-in/IMG_2518-login-ipad.png` (+ live 16:9 capture) | ✅ |
+| Land on dashboard | 21.1–24.1 | `02-dashboard/IMG_2519-dashboard.png` | ✅ |
 | Menu → Google Drive | 24.1–27.2 | IMG_2519 sidebar | ✅ |
 | Click **Connect Google Drive** | 27.2–30.3 | Drive page before connecting | ❌ |
 | Choose the Google account | 30.3–33.5 | Google account chooser | ❌ |
-| drive.file permission explained | 33.9–47.6 | IMG_2520 (real text: *narrowest permission available ("drive.file")…*) | ✅ |
+| drive.file permission explained | 33.9–47.6 | `03-google-drive/IMG_2520-drive-connected.png` (real text: *narrowest permission available ("drive.file")…*) | ✅ |
 | Review the permission, click **Allow** | 47.6–50.6 | Google consent screen | ❌ |
 | "Google Drive is connected"; your own Drive | 51.1–63.5 | IMG_2520 | ✅ |
-| Projects → New project | 63.5–66.9 | IMG_2521 | ✅ |
-| Name, client, email, event date, Create Project | 66.9–75.2 | IMG_2522 (empty form; filled fields not shown) | ✅ |
-| Project workspace: Photos, Albums, Selections | 75.5–85.0 | IMG_2523 | ✅ |
+| Projects → New project | 63.5–66.9 | `05-create-project/IMG_2521-projects-list.png` | ✅ |
+| Name, client, email, event date, Create Project | 66.9–75.2 | `05-create-project/IMG_2522-new-project-form.png` (empty form; filled fields not shown) | ✅ |
+| Project workspace: Photos, Albums, Selections | 75.5–85.0 | `06-workspace/IMG_2523-workspace-photos-tab.png` | ✅ |
 | Photos tab, upload quality, Choose Photographs / drag-drop | 85.0–95.0 | IMG_2523 | ✅ |
 | Keep tab open; every file shows upload finished | 95.0–102.8 | upload in progress / finished | ❌ |
-| Albums tab → New Album | 103.3–106.3 | **IMG_2524** | ✅ new |
-| Name, orientation, sheets, opening/full/closing limits, min–max, one-sheet rule, preview, Add album | 106.3–141.3 | **IMG_2525 / IMG_2526** | ✅ new |
+| Albums tab → New Album | 103.3–106.3 | `08-album/IMG_2524-albums-tab-new-album.png` | ✅ |
+| Name, orientation, sheets, opening/full/closing limits, min–max, one-sheet rule, preview, Add album | 106.3–141.3 | `08-album/IMG_2525-new-album-form.png`, `IMG_2526-new-album-form-scrolled.png` | ✅ |
 | Limits lock once the client starts | 127.9–133.2 | **IMG_2526 / IMG_2524** real text: *A client selection exists: sheets and limits are locked…* | ✅ new |
 | Click **Publish** at the top | 141.3–151.4 | project in Draft with Publish button (IMG_2524 is already Published) | ❌ |
 | Sharing tab, Create a Secure Link, Client Access, 4–8 digit PIN | 151.4–163.4 | current Sharing tab | ❌ |
@@ -127,22 +148,53 @@ above that band so captions never cover the UI being explained) plus `sevenos-ga
 Audio: narration unaltered at 0 s; optional very subtle bed ≥ 20 dB under the voice, ducked; click SFX only on visible
 clicks; master −14 LUFS, TP ≤ −1.5 dBTP.
 
-## 6. Still needed from the owner (current interface only)
+## 6. Missing screens, and what each needs
 
-1. Google Drive page **before** connecting (Connect Google Drive button).
-2. Google account chooser and the consent screen with **Allow** (owner's own capture).
-3. Photos tab **during upload** and **after upload finished**.
-4. A project in **Draft** showing the **Publish** button.
-5. **Sharing tab**: create-link form with Client Access + PIN, then the created link row with **Copy link**.
-6. **Client side**: PIN screen (Open gallery), gallery landing, Stage 1 selection, Stage 2 arrange, Stage 3 review &
-   confirm, submitted screen.
-7. **Selections tab**: client choices, export TXT, reopen selection.
-8. Dashboard notification after submission, if it differs from "3 submitted selections to review".
-9. Official SevenOS Gallery logo file.
+Raw screens live in `assets/screens/<chapter>/` (git-ignored: they contain real emails/names; blurred plates are made
+at build). Every item below is in the **current** production UI only.
 
-Optional, improves the album chapter: the Orientation selector opened, and the New Album form filled in (preview showing
-real totals) — today's preview shows "–" values. Privacy: the client-side screens are mostly client photos; a demo
-project with non-client sample photos avoids blurring whole screens (confirm whether the newborn photos may appear).
+| # | Screen | Narration (s) | Needs | Owner approval needed for |
+|---|---|---|---|---|
+| 1 | Google Drive page before connecting (Connect Google Drive) | 27.2–30.3 | a studio account **without** Drive connected (demo account) — disconnecting the real account is not acceptable | creating/using a demo account |
+| 2 | Google account chooser | 30.3–33.5 | the owner signing in to Google | **owner participation** (Google blocks automated sign-in; never captured from here) |
+| 3 | Google consent screen with Allow | 47.6–50.6 | as #2 | **owner participation** |
+| 4 | Upload in progress + finished | 95.0–102.8 | uploading sample photos to a demo project (writes to the demo account's Drive) | upload to the demo project; which non-client photos |
+| 5 | Draft project with Publish button | 141.3–151.4 | a demo project in Draft (click not needed for the screenshot) | — |
+| 6 | Sharing form: Client Access + PIN | 151.4–163.4 | demo project Sharing tab (form filled, not submitted) | — |
+| 7 | Created secure link + Copy link | 163.4–166.3 | publishing the demo project and creating a link | **publish + create link on the demo project** |
+| 8 | Client PIN screen → Open gallery | 176.9–183.0 | the demo link from #7 | — |
+| 9 | Client gallery landing | 183.5–192.3 | as #8 | — |
+| 10 | Stage 1 selection | 192.3–200.6 | as #8 | selecting photos (autosaves to the demo project) |
+| 11 | Stage 2 arrangement | 201.0–210.4 | as #8 | as #10 |
+| 12 | Stage 3 review & confirm | 211.0–219.0 | as #8 | — |
+| 13 | Submitted confirmation | 219.0–220.2 | submitting the demo selection | **submit on the demo link** (creates the studio notification) |
+| 14 | Dashboard notification | 220.2–222.1 | after #13 (or confirm "3 submitted selections to review" is it) | — |
+| 15 | Selections tab, TXT export, Reopen | 222.7–237.8 | after #13; the reopen click changes the demo selection | **reopen on the demo project** |
+| 16 | Official SevenOS Gallery logo | 0.4, 237.8– | owner file | — |
+
+Optional: Orientation selector opened; New Album form filled so the preview shows real totals.
+
+### Ways to get them (owner choice)
+
+- **A — Owner screen recording (fastest, no access granted):** one iPad screen recording (Control Centre → Screen
+  Recording) of a demo project, following the checklist below in order; I cut stills and clips from it and map them to
+  the narration. Real client data never appears if a demo project and non-client photos are used.
+- **B — Remote Control:** open the Claude desktop app on a Mac/PC that is signed in to gallery.sevenos.app and connect
+  it to this session; I then drive that browser and capture, pausing for you at Google sign-in/consent and before each
+  approved action (publish, link, submit, reopen).
+- **C — Demo account for this container:** not recommended — there is no safe way here to hand over a password
+  (it must never be pasted in chat or stored as a plain environment variable), and Google consent still needs you.
+
+### Capture checklist (A or B), in narration order
+
+1. Demo studio: Google Drive page showing Connect Google Drive → Google account chooser → consent screen → back to "Connected".
+2. Demo project → Photos tab: choose upload quality, Choose Photographs, ~6–10 non-client photos uploading, all finished.
+3. Albums tab → New Album filled in (name, orientation list open, sheets, limits) → preview with totals → Add album.
+4. Project header in Draft with **Publish** → Publish.
+5. Sharing tab: Client Access, 4–8 digit PIN → Create Secure Link → link row with **Copy link**.
+6. Open the link in a private window: PIN → Open gallery → landing → Stage 1 select → Stage 2 arrange → Stage 3 review,
+   tick boxes → Confirm and Submit → submitted screen.
+7. Studio dashboard notification → project Selections tab → export TXT → Reopen.
 
 ## 7. Skills and tools
 
