@@ -293,6 +293,7 @@ def s4():
   <div class="mask"><div class="bg gold" id="s4-a4">COST.</div></div>
 </div>
 <div id="s4-strike"></div>
+<div id="s4-yes" class="abs" data-layout-allow-overlap style="left:0;top:700px;width:1080px;text-align:center"><div class="mask"><div class="bg lil" id="s4-yes1" style="font-size:200px">YES.</div></div></div>
 <div id="s4-b" data-layout-allow-overlap>
   <div class="sm" id="s4-b1">your studio branding</div>
   <div class="mask"><div id="s4-pct" class="grad"><span id="s4-num">0</span>%</div></div>
@@ -311,8 +312,10 @@ def s4():
     js.append('tl.fromTo("#s4-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, T(31.85));')
     js.append('tl.set("#s4-strike", { scaleX: 0 }, 0);')
     js.append('tl.to(["#s4-a", "#s4-strike"], { opacity: 0, y: -160, filter: "blur(10px)", duration: 0.45, ease: "power3.in" }, T(32.6));')
+    js.append('tl.fromTo("#s4-yes1", { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: "expo.out" }, T(32.97));')
+    js.append('tl.to("#s4-yes", { opacity: 0, y: -120, scale: 0.9, duration: 0.35, ease: "power3.in" }, T(33.62));')
     # "ஆம், உங்கள் Studio branding முழுவதுமே Absolutely Free." 32.97–37.46
-    js.append('tl.fromTo("#s4-b1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T(33.9));')
+    js.append('tl.fromTo("#s4-b1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T(33.85));')
     js.append('tl.fromTo("#s4-pct", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, T(34.25));')
     js.append('const num = { v: 0 }; tl.fromTo(num, { v: 0 }, { v: 100, duration: 1.5, ease: "power2.out", onUpdate: () => { document.querySelector("#s4-num").textContent = Math.round(num.v); } }, T(34.3));')
     js.append('tl.fromTo("#s4-b2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T(36.3));')

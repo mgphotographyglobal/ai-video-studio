@@ -16,7 +16,7 @@ ffmpeg -v error -y -i "$VO" -i work/music.wav -i work/sfx.wav -filter_complex "
   [mu][key]sidechaincompress=threshold=0.03:ratio=4:attack=25:release=400:makeup=1[duck];
   [2:a]volume=${SFX_GAIN}dB[fx];
   [vo][duck][fx]amix=inputs=3:normalize=0:duration=longest,apad=whole_dur=${DUR},atrim=0:${DUR}[a]" -map "[a]" -ar 48000 work/mix.wav
-ffmpeg -v error -y -i "$O/render-raw.mp4" -i work/mix.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s16le -shortest "$O/mixed.mov"
+ffmpeg -v error -y -i "$O/render-raw.mp4" -i work/mix.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s16le -af apad -t ${DUR} "$O/mixed.mov"
 "$PY" $R/Scripts/export.py "$O/mixed.mov" "$O/sevenos-gallery-studio-branding-reel-1080x1920.mp4" --preset reels
 "$PY" $R/Scripts/qa.py "$O/sevenos-gallery-studio-branding-reel-1080x1920.mp4" --preset reels --ref "$O/render-raw.mp4" \
   --max-mb 20 --sheet "$O/contact-sheet.jpg" --json "$O/qa.json"
