@@ -1,0 +1,124 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #F7F3EC; }
+#root .abs { position: absolute; }
+#root .cap { position: absolute; left: 90px; width: 900px; text-align: center; }
+#root .sm { font-family: "Serif Italic"; font-size: 56px; line-height: 1.1; color: rgba(247,243,236,0.82); white-space: nowrap; }
+#root .bg { font-weight: 900; font-size: 86px; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap; }
+#root .mask { overflow: hidden; padding: 6px 0 10px; }
+#root .lil { color: #A994FF; }
+#root .gold { color: #D9B27A; }
+#root .grad { background: linear-gradient(90deg, #A994FF, #E9DFFF 50%, #D9B27A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#root .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#root .plate { position: absolute; left: 0; top: 0; display: block; }
+#root .hl { position: absolute; border: 8px solid #A994FF; border-radius: 26px; box-shadow: 0 0 0 4px rgba(107,79,216,0.35), 0 0 60px rgba(169,148,255,0.55); opacity: 0; }
+#root .tap { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; background: rgba(169,148,255,0.35); border: 6px solid #fff; box-shadow: 0 0 30px rgba(169,148,255,0.9); opacity: 0; }
+#root .ring { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; border: 5px solid #A994FF; opacity: 0; }
+#root .line { position: absolute; width: 3px; background: linear-gradient(180deg, rgba(169,148,255,0), #A994FF); transform-origin: 50% 0; }
+#root .dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #A994FF; box-shadow: 0 0 20px #A994FF; opacity: 0; }
+#root .logo { position: absolute; background: #fff url("assets/images/logo-gallery.jpg") center / 118% no-repeat; border-radius: 34px;
+  box-shadow: 0 40px 90px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.4); overflow: hidden; }
+#root .shine { position: absolute; top: -20%; width: 34%; height: 140%; left: -40%;
+  background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,0.75) 50%, rgba(255,255,255,0)); }
+#root .spot { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(120,96,230,0.30), rgba(120,96,230,0.10) 45%, rgba(0,0,0,0) 70%); }
+#root .pt { position: absolute; border-radius: 50%; background: #E9DFFF; }
+
+
+#s4-a { position: absolute; left: 0; width: 1080px; top: 560px; text-align: center; }
+#s4-a .bg { font-size: 118px; }
+#s4-a, #s4-b { }
+#s4-strike { position: absolute; left: 340px; top: 1112px; width: 400px; height: 12px; border-radius: 7px; background: #D9B27A; transform-origin: 0 50%; box-shadow: 0 0 30px rgba(217,178,122,0.8); }
+#s4-b { position: absolute; left: 0; width: 1080px; top: 380px; text-align: center; }
+#s4-pct { font-weight: 900; font-size: 230px; line-height: 1; letter-spacing: -0.05em; }
+#s4-free { font-weight: 900; font-size: 205px; line-height: 1; letter-spacing: -0.04em; }
+#s4-burst { position: absolute; left: 540px; top: 950px; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; border: 6px solid #D9B27A; opacity: 0; }
+#s4-glow { position: absolute; left: 540px; top: 950px; width: 1300px; height: 1300px; margin: -650px 0 0 -650px; border-radius: 50%; background: radial-gradient(circle, rgba(217,178,122,0.35), rgba(107,79,216,0.18) 40%, rgba(0,0,0,0) 70%); opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+
+<div id="s4-glow"></div>
+<div class="pt" id="s4p0" style="left:60px;top:926px;width:3.6px;height:3.6px;opacity:0"></div><div class="pt" id="s4p1" style="left:557px;top:955px;width:4.4px;height:4.4px;opacity:0"></div><div class="pt" id="s4p2" style="left:195px;top:832px;width:4.9px;height:4.9px;opacity:0"></div><div class="pt" id="s4p3" style="left:269px;top:1329px;width:5.0px;height:5.0px;opacity:0"></div><div class="pt" id="s4p4" style="left:356px;top:1415px;width:2.1px;height:2.1px;opacity:0"></div><div class="pt" id="s4p5" style="left:73px;top:838px;width:6.4px;height:6.4px;opacity:0"></div><div class="pt" id="s4p6" style="left:981px;top:749px;width:6.5px;height:6.5px;opacity:0"></div><div class="pt" id="s4p7" style="left:971px;top:702px;width:2.8px;height:2.8px;opacity:0"></div><div class="pt" id="s4p8" style="left:1020px;top:1421px;width:4.2px;height:4.2px;opacity:0"></div><div class="pt" id="s4p9" style="left:974px;top:1464px;width:3.8px;height:3.8px;opacity:0"></div><div class="pt" id="s4p10" style="left:973px;top:1070px;width:5.4px;height:5.4px;opacity:0"></div><div class="pt" id="s4p11" style="left:950px;top:1697px;width:4.1px;height:4.1px;opacity:0"></div><div class="pt" id="s4p12" style="left:106px;top:373px;width:6.1px;height:6.1px;opacity:0"></div><div class="pt" id="s4p13" style="left:422px;top:961px;width:2.5px;height:2.5px;opacity:0"></div><div class="pt" id="s4p14" style="left:589px;top:1595px;width:2.5px;height:2.5px;opacity:0"></div><div class="pt" id="s4p15" style="left:603px;top:817px;width:6.3px;height:6.3px;opacity:0"></div><div class="pt" id="s4p16" style="left:572px;top:659px;width:6.8px;height:6.8px;opacity:0"></div><div class="pt" id="s4p17" style="left:213px;top:1646px;width:5.5px;height:5.5px;opacity:0"></div><div class="pt" id="s4p18" style="left:904px;top:977px;width:4.5px;height:4.5px;opacity:0"></div><div class="pt" id="s4p19" style="left:898px;top:667px;width:5.8px;height:5.8px;opacity:0"></div><div class="pt" id="s4p20" style="left:61px;top:329px;width:2.2px;height:2.2px;opacity:0"></div><div class="pt" id="s4p21" style="left:364px;top:1195px;width:6.9px;height:6.9px;opacity:0"></div><div class="pt" id="s4p22" style="left:688px;top:993px;width:3.2px;height:3.2px;opacity:0"></div><div class="pt" id="s4p23" style="left:501px;top:722px;width:4.5px;height:4.5px;opacity:0"></div><div class="pt" id="s4p24" style="left:844px;top:995px;width:4.8px;height:4.8px;opacity:0"></div><div class="pt" id="s4p25" style="left:160px;top:1101px;width:3.9px;height:3.9px;opacity:0"></div><div class="pt" id="s4p26" style="left:438px;top:529px;width:6.2px;height:6.2px;opacity:0"></div><div class="pt" id="s4p27" style="left:331px;top:630px;width:3.6px;height:3.6px;opacity:0"></div><div class="pt" id="s4p28" style="left:465px;top:1019px;width:4.2px;height:4.2px;opacity:0"></div><div class="pt" id="s4p29" style="left:810px;top:326px;width:5.9px;height:5.9px;opacity:0"></div><div class="pt" id="s4p30" style="left:871px;top:1665px;width:6.5px;height:6.5px;opacity:0"></div><div class="pt" id="s4p31" style="left:516px;top:1697px;width:5.8px;height:5.8px;opacity:0"></div><div class="pt" id="s4p32" style="left:640px;top:1690px;width:3.6px;height:3.6px;opacity:0"></div><div class="pt" id="s4p33" style="left:859px;top:400px;width:4.9px;height:4.9px;opacity:0"></div><div class="pt" id="s4p34" style="left:409px;top:555px;width:6.6px;height:6.6px;opacity:0"></div><div class="pt" id="s4p35" style="left:390px;top:1199px;width:6.2px;height:6.2px;opacity:0"></div><div class="pt" id="s4p36" style="left:836px;top:1381px;width:2.8px;height:2.8px;opacity:0"></div><div class="pt" id="s4p37" style="left:153px;top:1304px;width:6.2px;height:6.2px;opacity:0"></div><div class="pt" id="s4p38" style="left:247px;top:416px;width:4.6px;height:4.6px;opacity:0"></div><div class="pt" id="s4p39" style="left:976px;top:1536px;width:3.9px;height:3.9px;opacity:0"></div>
+<div id="s4-a" data-layout-allow-overlap>
+  <div class="mask"><div class="bg" id="s4-a1">YOUR</div></div>
+  <div class="mask"><div class="bg grad" id="s4-a2">BRANDING.</div></div>
+  <div class="sm" id="s4-a3" style="margin-top:28px">no additional</div>
+  <div class="mask"><div class="bg gold" id="s4-a4">COST.</div></div>
+</div>
+<div id="s4-strike"></div>
+<div id="s4-b" data-layout-allow-overlap>
+  <div class="sm" id="s4-b1">your studio branding</div>
+  <div class="mask"><div id="s4-pct" class="grad"><span id="s4-num">0</span>%</div></div>
+  <div class="sm" id="s4-b2" style="margin-top:10px">absolutely</div>
+  <div class="mask"><div id="s4-free" class="gold">FREE.</div></div>
+</div>
+<div id="s4-burst"></div>
+
+  </div>
+  <script>
+    (function () {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const S = 29.8; const T = (t) => Math.max(0, t - S);
+        tl.fromTo("#s4p0", { opacity: 0, x: 0, y: 0 }, { opacity: 0.17, x: -5, y: -143, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p1", { opacity: 0, x: 0, y: 0 }, { opacity: 0.28, x: 13, y: -66, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p2", { opacity: 0, x: 0, y: 0 }, { opacity: 0.52, x: -25, y: -86, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p3", { opacity: 0, x: 0, y: 0 }, { opacity: 0.40, x: -16, y: -97, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p4", { opacity: 0, x: 0, y: 0 }, { opacity: 0.24, x: 13, y: -109, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p5", { opacity: 0, x: 0, y: 0 }, { opacity: 0.38, x: 7, y: -52, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p6", { opacity: 0, x: 0, y: 0 }, { opacity: 0.16, x: 18, y: -126, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p7", { opacity: 0, x: 0, y: 0 }, { opacity: 0.51, x: 14, y: -154, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p8", { opacity: 0, x: 0, y: 0 }, { opacity: 0.26, x: -29, y: -114, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p9", { opacity: 0, x: 0, y: 0 }, { opacity: 0.54, x: 10, y: -40, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p10", { opacity: 0, x: 0, y: 0 }, { opacity: 0.38, x: -4, y: -142, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p11", { opacity: 0, x: 0, y: 0 }, { opacity: 0.52, x: -16, y: -101, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p12", { opacity: 0, x: 0, y: 0 }, { opacity: 0.20, x: 3, y: -82, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p13", { opacity: 0, x: 0, y: 0 }, { opacity: 0.32, x: 4, y: -61, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p14", { opacity: 0, x: 0, y: 0 }, { opacity: 0.59, x: 16, y: -159, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p15", { opacity: 0, x: 0, y: 0 }, { opacity: 0.44, x: -12, y: -100, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p16", { opacity: 0, x: 0, y: 0 }, { opacity: 0.41, x: -21, y: -149, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p17", { opacity: 0, x: 0, y: 0 }, { opacity: 0.28, x: -8, y: -139, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p18", { opacity: 0, x: 0, y: 0 }, { opacity: 0.25, x: 18, y: -52, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p19", { opacity: 0, x: 0, y: 0 }, { opacity: 0.30, x: -4, y: -143, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p20", { opacity: 0, x: 0, y: 0 }, { opacity: 0.40, x: 18, y: -75, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p21", { opacity: 0, x: 0, y: 0 }, { opacity: 0.37, x: -20, y: -131, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p22", { opacity: 0, x: 0, y: 0 }, { opacity: 0.27, x: 7, y: -100, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p23", { opacity: 0, x: 0, y: 0 }, { opacity: 0.38, x: 8, y: -54, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p24", { opacity: 0, x: 0, y: 0 }, { opacity: 0.25, x: -8, y: -133, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p25", { opacity: 0, x: 0, y: 0 }, { opacity: 0.24, x: 25, y: -101, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p26", { opacity: 0, x: 0, y: 0 }, { opacity: 0.53, x: -16, y: -127, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p27", { opacity: 0, x: 0, y: 0 }, { opacity: 0.56, x: 4, y: -123, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p28", { opacity: 0, x: 0, y: 0 }, { opacity: 0.48, x: 17, y: -42, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p29", { opacity: 0, x: 0, y: 0 }, { opacity: 0.37, x: -29, y: -114, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p30", { opacity: 0, x: 0, y: 0 }, { opacity: 0.26, x: -8, y: -60, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p31", { opacity: 0, x: 0, y: 0 }, { opacity: 0.36, x: 4, y: -62, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p32", { opacity: 0, x: 0, y: 0 }, { opacity: 0.19, x: 28, y: -96, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p33", { opacity: 0, x: 0, y: 0 }, { opacity: 0.48, x: -0, y: -143, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p34", { opacity: 0, x: 0, y: 0 }, { opacity: 0.45, x: 3, y: -57, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p35", { opacity: 0, x: 0, y: 0 }, { opacity: 0.16, x: 22, y: -107, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p36", { opacity: 0, x: 0, y: 0 }, { opacity: 0.24, x: 16, y: -130, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p37", { opacity: 0, x: 0, y: 0 }, { opacity: 0.32, x: 0, y: -81, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p38", { opacity: 0, x: 0, y: 0 }, { opacity: 0.51, x: 2, y: -158, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4p39", { opacity: 0, x: 0, y: 0 }, { opacity: 0.56, x: 10, y: -97, duration: 2.0, ease: "none" }, 6.8);
+    tl.fromTo("#s4-a1", { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: "expo.out" }, T(29.95));
+    tl.fromTo("#s4-a2", { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: "expo.out" }, T(30.15));
+    tl.fromTo("#s4-a3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T(30.76));
+    tl.fromTo("#s4-a4", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, T(31.3));
+    tl.fromTo("#s4-a", { scale: 1.06 }, { scale: 1, duration: 0.35, ease: "power4.out", transformOrigin: "50% 50%", immediateRender: false }, T(31.82));
+    tl.fromTo("#s4-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, T(31.85));
+    tl.set("#s4-strike", { scaleX: 0 }, 0);
+    tl.to(["#s4-a", "#s4-strike"], { opacity: 0, y: -160, filter: "blur(10px)", duration: 0.45, ease: "power3.in" }, T(32.6));
+    tl.fromTo("#s4-b1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T(33.9));
+    tl.fromTo("#s4-pct", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, T(34.25));
+    const num = { v: 0 }; tl.fromTo(num, { v: 0 }, { v: 100, duration: 1.5, ease: "power2.out", onUpdate: () => { document.querySelector("#s4-num").textContent = Math.round(num.v); } }, T(34.3));
+    tl.fromTo("#s4-b2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T(36.3));
+    tl.fromTo("#s4-free", { yPercent: 110, scale: 1.25 }, { yPercent: 0, scale: 1, duration: 0.5, ease: "expo.out" }, T(36.9));
+    tl.fromTo("#s4-burst", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.5, duration: 0.9, ease: "power2.out", immediateRender: false }, T(36.98));
+    tl.fromTo("#s4-glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, T(36.95));
+    tl.fromTo("#s4-b", { scale: 1 }, { scale: 1.04, duration: 1.3, ease: "none", transformOrigin: "50% 50%", immediateRender: false }, T(37.0));
+    tl.to(["#s4-b", "#s4-glow"], { opacity: 0, scale: 0.92, duration: 0.4, ease: "power2.in" }, T(38.05));
+    window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>
