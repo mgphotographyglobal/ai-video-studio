@@ -1,0 +1,3 @@
+# Installed with `pip install --no-deps` so mediapipe does not pull opencv-contrib-python
+# (a second, conflicting OpenCV). Its runtime deps are pinned in requirements.txt.
+mediapipe==1.3.0                # Apache-2.0 — face / pose / selfie segmentation (CPU)

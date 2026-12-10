@@ -1,0 +1,95 @@
+# ---- dependencies (restored by Scripts/setup.sh) ----
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# ---- credentials & secrets: never commit ----
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*.json
+service-account*.json
+cookies*.txt
+*.cookies
+.netrc
+
+# ---- original media & large files ----
+Input/*
+!Input/.gitkeep
+!Input/README.md
+Output/*
+!Output/.gitkeep
+Music/*
+!Music/.gitkeep
+!Music/README.md
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.avi
+*.mts
+*.m2ts
+*.mxf
+*.webm
+*.braw
+*.r3d
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.oga
+*.ogg
+*.opus
+*.cr2
+*.cr3
+*.nef
+*.arw
+*.dng
+*.raf
+*.heic
+*.psd
+*.zip
+*.tar.gz
+
+# ---- temporary / generated ----
+.hyperframes/
+renders/
+Projects/*/capture/
+.highlight-work/
+tmp/
+*.tmp
+*.log
+.DS_Store
+Projects/*/assets/shots/
+
+# ---- V2: build trees, model caches, test outputs ----
+vmaf-build/
+build/
+dist/
+out/
+.remotion/
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+models/
+.cache/
+tests/out/
+config/integrations.json
+Projects/*/work/
+# HyperFrames review snapshots
+Projects/*/snaps/
+# client album photos (regenerated from Input/ by the project prep script)
+Projects/sevenos-flipbook-reel/assets/images/album/
+# raw product screenshots (real emails/client names; blurred plates are generated at build)
+Projects/sevenos-onboarding-tutorial/assets/screens/
+Projects/sevenos-onboarding-tutorial/assets/plates/
+Projects/sevenos-onboarding-tutorial/work/
+Projects/sevenos-branding-reel/assets/plates/
+Projects/sevenos-branding-reel/work/

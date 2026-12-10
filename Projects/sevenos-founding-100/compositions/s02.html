@@ -1,0 +1,21 @@
+<template>
+  <style>
+    .sc-grid img { width: 213px; height: 170px; object-fit: cover; display: block; float: left; border: 3px solid #111; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+    <div class="cam" data-layout-ignore><div class="cam-in" id="a2-cam"><div class="lyr" id="a2-in"><div class="scr" style="width:640px;height:400px;transform:matrix3d(0.418873,-0.350502,0,-0.00033631,-0.036530,0.650605,0,-0.00000216,0,0,1,0,552.961,956.215,0,1)"><div class="sc-dark"><div class="sc-grid" id="a2-grid"><img src="assets/images/p1.webp" alt="" /><img src="assets/images/p2.webp" alt="" /><img src="assets/images/p3.webp" alt="" /><img src="assets/images/p4.webp" alt="" /><img src="assets/images/p5.webp" alt="" /><img src="assets/images/p6.webp" alt="" /><img src="assets/images/p1.webp" alt="" /><img src="assets/images/p2.webp" alt="" /><img src="assets/images/p3.webp" alt="" /><img src="assets/images/p4.webp" alt="" /><img src="assets/images/p5.webp" alt="" /><img src="assets/images/p6.webp" alt="" /></div></div></div><img class="full" src="assets/shots/c02-key.webp" alt="" /></div></div><div class="vig"></div></div><div class="shade-top"></div><div class="ln f-ta" id="a2-t1" style="top:300px;height:60px;font-size:40px;line-height:60px;"><span>ஒரு wedding shoot முடிந்த பிறகு…</span></div><div class="ln f-sans" id="a2-k1" style="top:390px;height:142px;font-size:120px;line-height:142px;"><span>PHOTO</span></div><div class="ln f-sans" id="a2-k2" style="top:520px;height:132px;font-size:112px;line-height:132px;"><span><em class="cyan-t">SELECTION</em></span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (s, t, d = 0.5) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+    const pop = (s, t, d = 0.45) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)" }, t);
+    const fin = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+    const rise = (s, t, d = 0.5) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const out = (s, t, d = 0.25) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    tl.fromTo("#a2-in", { scale: 1 }, { scale: 1.12, duration: 3.6, ease: "none", transformOrigin: "300px 760px" }, 0);
+    tl.fromTo("#a2-cam", { scale: 1.06 }, { scale: 1, duration: 0.7, ease: "expo.out", transformOrigin: "300px 760px" }, 0);
+    tl.fromTo("#a2-grid", { y: 0 }, { y: -170, duration: 3.6, ease: "none" }, 0);
+    up("#a2-t1 span", 0.05); up("#a2-k1 span", 1.96, 0.45); up("#a2-k2 span", 2.24, 0.45);
+    window.__timelines["s02"] = tl;
+  </script>
+</template>

@@ -1,0 +1,92 @@
+<template>
+  <style>
+    .off { -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0, #000 380px); mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0, #000 380px); }
+    .chip-g { position: absolute; left: 260px; top: 296px; width: 488px; height: 56px; border-radius: 28px; border: 2px solid #D4AF37; background: rgba(8,24,45,0.85); color: #F2D58A; font: 800 28px/52px Inter, sans-serif; letter-spacing: 0.1em; text-align: center; }
+    .pc { position: absolute; left: 120px; top: 376px; width: 768px; height: 590px; border-radius: 40px; background: linear-gradient(160deg, #102542, #08182D 70%); border: 3px solid rgba(212,175,55,0.85); box-shadow: 0 30px 90px rgba(0,0,0,0.55), 0 0 70px rgba(212,175,55,0.18); text-align: center; color: #fff; overflow: hidden; }
+    .pc-l { position: absolute; left: 0; top: 40px; width: 768px; font: 900 46px/56px Inter, sans-serif; letter-spacing: 0.22em; color: #D4AF37; }
+    .pc-s { position: absolute; left: 0; top: 104px; width: 768px; font: 800 36px/44px Inter, sans-serif; letter-spacing: 0.06em; color: rgba(255,255,255,0.85); }
+    .pc-o { position: absolute; left: 0; top: 166px; width: 768px; font: 800 86px/100px Inter, sans-serif; color: rgba(255,255,255,0.62); }
+    .old { position: relative; display: inline-block; }
+    .strike { position: absolute; left: -8%; top: 48%; width: 116%; height: 8px; border-radius: 4px; background: #E5484D; }
+    .pc-n { position: absolute; left: 0; top: 290px; width: 768px; font: 900 210px/230px Inter, sans-serif; letter-spacing: -0.04em; }
+    #pc4 .pc-n { top: 318px; font-size: 176px; line-height: 196px; }
+    .pc-j { position: absolute; left: 0; top: 266px; width: 768px; font: italic 700 52px/60px "Playfair Display", serif; color: #F2D58A; }
+    .save { position: absolute; left: 214px; top: 512px; width: 340px; height: 60px; border-radius: 30px; background: linear-gradient(90deg, #22D3EE, #2563EB); color: #fff; font: 900 34px/60px Inter, sans-serif; letter-spacing: 0.04em; }
+    #pgrid { position: absolute; left: 120px; top: 376px; width: 768px; height: 590px; }
+    .mc { position: absolute; top: 0; width: 244px; height: 196px; border-radius: 26px; background: rgba(16,37,66,0.92); border: 2px solid rgba(212,175,55,0.5); text-align: center; color: #fff; }
+    #mc1 { left: 0; } #mc2 { left: 262px; } #mc3 { left: 524px; }
+    .mc-l { margin-top: 18px; font: 900 28px/34px Inter, sans-serif; letter-spacing: 0.04em; color: #D4AF37; }
+    .mc-o { margin-top: 8px; font: 700 30px/36px Inter, sans-serif; color: rgba(255,255,255,0.6); text-decoration: line-through; text-decoration-color: #E5484D; text-decoration-thickness: 4px; }
+    .mc-n { margin-top: 6px; font: 900 66px/76px Inter, sans-serif; color: #fff; }
+    .yc { position: absolute; left: 0; top: 214px; width: 768px; height: 376px; border-radius: 34px; background: linear-gradient(160deg, #1a2f52, #08182D); border: 4px solid #D4AF37; box-shadow: 0 0 80px rgba(212,175,55,0.45); text-align: center; color: #fff; }
+    .yc-l { position: absolute; left: 0; top: 26px; width: 768px; font: 900 34px/42px Inter, sans-serif; letter-spacing: 0.1em; color: #D4AF37; }
+    .yc-o { position: absolute; left: 0; top: 78px; width: 768px; font: 800 50px/60px Inter, sans-serif; color: rgba(255,255,255,0.6); text-decoration: line-through; text-decoration-color: #E5484D; text-decoration-thickness: 6px; }
+    .yc-j { position: absolute; left: 0; top: 136px; width: 768px; font: italic 700 44px/50px "Playfair Display", serif; color: #F2D58A; }
+    .yc-n { position: absolute; left: 0; top: 176px; width: 768px; font: 900 120px/130px Inter, sans-serif; letter-spacing: -0.03em; }
+    .disc { position: absolute; left: 120px; top: 988px; width: 768px; text-align: center; color: rgba(255,255,255,0.92); font: 500 28px/38px Inter, sans-serif; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+    <div class="bg-navy"></div><div class="glow-g"></div>
+    <div id="p-c10"><div class="cam off" style="top:560px" data-layout-ignore><div class="cam-in" id="p0-cam"><div class="lyr" id="p0-in"><div class="scr" style="width:300px;height:660px;transform:matrix3d(0.427407,0.047452,0,0.00003125,-0.012965,0.412926,0,-0.00003106,0,0,1,0,120.840,939.359,0,1)"><div class="poster"><div class="po-a">SEVENOS</div><div class="po-b">FOUNDING</div><div class="po-c">100</div><div class="po-d">STUDIOS</div></div></div><img class="full" src="assets/shots/c10-key.webp" alt="" /></div></div><div class="vig"></div></div></div><div id="p-c11"><div class="cam off" style="top:560px" data-layout-ignore><div class="cam-in" id="p1-cam"><div class="lyr" id="p1-in"><div class="scr" style="width:300px;height:660px;transform:matrix3d(0.444924,-0.014661,0,-0.00000842,-0.008508,0.383136,0,-0.00005249,0,0,1,0,122.613,942.757,0,1)"><div class="poster"><div class="po-a">SEVENOS</div><div class="po-b">FOUNDING</div><div class="po-c">100</div><div class="po-d">STUDIOS</div></div></div><img class="full" src="assets/shots/c11-key.webp" alt="" /></div></div><div class="vig"></div></div></div>
+    <div class="chip-g" id="p-chip">FIRST SUBSCRIPTION ONLY</div>
+    <div id="p-cards" data-layout-ignore><div class="pc" id="pc1">
+      <div class="pc-l">MONTHLY</div><div class="pc-s">1 MONTH</div>
+      <div class="pc-o" id="pc1-o"><span class="old">₹599<i class="strike" id="pc1-x"></i></span></div>
+      <div class="pc-n" id="pc1-n"><em class="goldgrad">₹100</em></div>
+    </div><div class="pc" id="pc2">
+      <div class="pc-l">QUARTERLY</div><div class="pc-s">3 MONTHS</div>
+      <div class="pc-o" id="pc2-o"><span class="old">₹1,500<i class="strike" id="pc2-x"></i></span></div>
+      <div class="pc-n" id="pc2-n"><em class="goldgrad">₹500</em></div>
+    </div><div class="pc" id="pc3">
+      <div class="pc-l">HALF-YEARLY</div><div class="pc-s">6 MONTHS</div>
+      <div class="pc-o" id="pc3-o"><span class="old">₹2,850<i class="strike" id="pc3-x"></i></span></div>
+      <div class="pc-n" id="pc3-n"><em class="goldgrad">₹1,000</em></div>
+    </div><div class="pc" id="pc4">
+      <div class="pc-l">YEARLY</div><div class="pc-s">ONE FULL YEAR</div>
+      <div class="pc-o" id="pc4-o"><span class="old">₹5,400<i class="strike" id="pc4-x"></i></span></div>
+      <div class="pc-j" id="pc4-j">just</div><div class="pc-n" id="pc4-n"><em class="goldgrad">₹1,500</em></div>
+      <div class="save" id="pc4-s">SAVE ₹3,900</div>
+    </div></div>
+    <div id="pgrid" data-layout-ignore><div class="mc" id="mc1"><div class="mc-l">MONTHLY</div><div class="mc-o">₹599</div><div class="mc-n">₹100</div></div><div class="mc" id="mc2"><div class="mc-l">QUARTERLY</div><div class="mc-o">₹1,500</div><div class="mc-n">₹500</div></div><div class="mc" id="mc3"><div class="mc-l">HALF-YEARLY</div><div class="mc-o">₹2,850</div><div class="mc-n">₹1,000</div></div>
+      <div class="yc" id="yc"><div class="yc-l">YEARLY · ONE FULL YEAR</div><div class="yc-o">₹5,400</div>
+      <div class="yc-j">just</div><div class="yc-n"><em class="goldgrad">₹1,500</em></div><div class="save" style="left:214px;top:300px">SAVE ₹3,900</div></div></div>
+    <div class="disc" id="p-disc">Special prices apply to the first purchased subscription period only. Exclusive to the first 100 eligible studios across all subscription durations.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (s, t, d = 0.5) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+    const pop = (s, t, d = 0.45) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)" }, t);
+    const fin = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+    const rise = (s, t, d = 0.5) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const out = (s, t, d = 0.25) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    tl.fromTo("#p0-in", { scale: 1 }, { scale: 1.06, duration: 9.14, ease: "none", transformOrigin: "600px 640px" }, 0);
+    tl.fromTo("#p1-in", { scale: 1 }, { scale: 1.06, duration: 6.26, ease: "none", transformOrigin: "600px 640px" }, 9.14);
+    tl.set("#p-c11", { opacity: 0 }, 0); tl.set("#p-c11", { opacity: 1 }, 9.14); tl.set("#p-c10", { opacity: 0 }, 9.14);
+    fin("#p-c10", 0, 0.5); pop("#p-chip", 0.1, 0.4); fin("#p-disc", 0.5, 0.6);
+    tl.fromTo("#pc1", { opacity: 0, x: 320 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.0);
+    fin("#pc1-o", 1.14, 0.3);
+    tl.fromTo("#pc1-x", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out", transformOrigin: "0% 50%" }, 2.48);
+    tl.fromTo("#pc1-n", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 3.6);
+    tl.to("#pc1", { opacity: 0, x: -320, duration: 0.3, ease: "power2.in" }, 4.04);
+    tl.fromTo("#pc2", { opacity: 0, x: 320 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 4.34);
+    fin("#pc2-o", 4.49, 0.3);
+    tl.fromTo("#pc2-x", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out", transformOrigin: "0% 50%" }, 5.1);
+    tl.fromTo("#pc2-n", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 5.82);
+    tl.to("#pc2", { opacity: 0, x: -320, duration: 0.3, ease: "power2.in" }, 6.5);
+    tl.fromTo("#pc3", { opacity: 0, x: 320 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 6.8);
+    fin("#pc3-o", 6.95, 0.3);
+    tl.fromTo("#pc3-x", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out", transformOrigin: "0% 50%" }, 7.4);
+    tl.fromTo("#pc3-n", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 8.2);
+    tl.to("#pc3", { opacity: 0, x: -320, duration: 0.3, ease: "power2.in" }, 8.84);
+    tl.fromTo("#pc4", { opacity: 0, x: 320 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 9.14);
+    fin("#pc4-o", 9.290000000000001, 0.3);
+    tl.fromTo("#pc4-x", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out", transformOrigin: "0% 50%" }, 11.0);
+    tl.fromTo("#pc4-n", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 12.68);
+    tl.to("#pc4", { opacity: 0, x: -320, duration: 0.3, ease: "power2.in" }, 13.299999999999999);
+    fin("#pc4-j", 12.3, 0.3); pop("#pc4-s", 13.06, 0.4);
+    tl.fromTo("#pgrid", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 13.6);
+    tl.fromTo(".mc", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.08, ease: "power3.out" }, 13.65);
+    tl.fromTo("#yc", { scale: 1 }, { scale: 1.03, duration: 0.5, yoyo: true, repeat: 2, ease: "sine.inOut" }, 14.1);
+    window.__timelines["s12"] = tl;
+  </script>
+</template>

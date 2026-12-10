@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
+    #cr-h { position: absolute; left: 120px; top: 296px; width: 800px; white-space: nowrap; }
+    #cr-h .a { display: block; font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 90px; }
+    #cr-h .b { display: block; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 84px; line-height: 90px; color: #fb7185; text-shadow: 0 0 36px rgba(244, 63, 94, 0.4); }
+    #cr-sp { position: absolute; left: 110px; top: 500px; width: 860px; height: 400px; background: #fdfbf8; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6); }
+    .cr-ph { position: absolute; overflow: hidden; }
+    .cr-ph img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.08); }
+    #cr-fold { position: absolute; left: 400px; top: 0; width: 60px; height: 400px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(60,40,30,0.25) 50%, rgba(0,0,0,0)); }
+    .cr-ring { position: absolute; border: 7px solid #f43f5e; border-radius: 50%; box-shadow: 0 0 24px rgba(244, 63, 94, 0.6); }
+    .cr-x { position: absolute; }
+    .cr-arrow { position: absolute; overflow: visible; }
+    #cr-phone { position: absolute; left: 300px; top: 1380px; width: 480px; height: 820px; border-radius: 70px; background: #05070c; box-shadow: 0 0 0 4px #2a3140, 0 0 90px rgba(244, 63, 94, 0.35); }
+    #cr-pscr { position: absolute; left: 18px; top: 18px; width: 444px; height: 784px; border-radius: 54px; background: linear-gradient(180deg, #1b2230, #10151e); overflow: hidden; }
+    .cr-pb { position: absolute; left: 34px; width: 376px; height: 92px; border-radius: 22px; background: rgba(255, 255, 255, 0.08); }
+    .cr-pb i { position: absolute; left: 18px; top: 20px; width: 52px; height: 52px; border-radius: 14px; background: #22c55e; }
+    .cr-pb b { position: absolute; left: 86px; top: 26px; width: 240px; height: 14px; border-radius: 7px; background: rgba(255, 255, 255, 0.35); }
+    .cr-pb u { position: absolute; left: 86px; top: 52px; width: 180px; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, 0.18); }
+    #cr-badge { position: absolute; left: 400px; top: 1350px; width: 110px; height: 110px; border-radius: 50%; background: #e11d48; box-shadow: 0 10px 40px rgba(225, 29, 72, 0.6); font-size: 60px; font-weight: 900; color: #fff; }
+    #cr-badge span { position: absolute; left: 0; top: 0; width: 110px; line-height: 110px; text-align: center; opacity: 0; }
+    #cr-list { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .cr-n { position: absolute; left: 70px; top: 950px; width: 940px; height: 156px; border-radius: 34px; background: rgba(30, 36, 48, 0.94); border: 2px solid rgba(255, 255, 255, 0.1); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); backdrop-filter: blur(12px); }
+    .cr-ic { position: absolute; left: 26px; top: 26px; width: 60px; height: 60px; border-radius: 16px; background: #22c55e; display: flex; align-items: center; justify-content: center; }
+    .cr-who { position: absolute; left: 106px; top: 18px; font-size: 28px; font-weight: 700; line-height: 36px; color: #cbd5e1; }
+    .cr-who span { font-weight: 400; color: #8b96a8; margin-left: 10px; }
+    .cr-msg { position: absolute; left: 106px; top: 60px; width: 690px; font-family: "Noto Sans Tamil", "Inter", sans-serif; font-weight: 700; font-size: 30px; line-height: 50px; white-space: nowrap; }
+    .cr-thumb { position: absolute; right: 22px; top: 30px; width: 96px; height: 96px; border-radius: 16px; overflow: hidden; }
+    .cr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); }
+  </style>
+  <div id="root" data-composition-id="corrections" data-width="1080" data-height="1920">
+    <div id="cr-h"><span class="a">Then come the</span><span class="b">corrections…</span></div>
+
+    <div id="cr-sp" data-layout-allow-overlap>
+      <div class="cr-ph" id="cr-pA" style="left: 20px; top: 20px; width: 380px; height: 360px"><img src="assets/images/p1.webp" style="object-position: 50% 30%" alt="" /></div>
+      <div class="cr-ph" id="cr-pB" style="left: 460px; top: 20px; width: 380px; height: 172px"><img src="assets/images/p5.webp" alt="" /></div>
+      <div class="cr-ph" id="cr-pC" style="left: 460px; top: 208px; width: 182px; height: 172px"><img src="assets/images/p4.webp" alt="" /></div>
+      <div class="cr-ph" id="cr-pD" style="left: 658px; top: 208px; width: 182px; height: 172px"><img src="assets/images/p6.webp" style="object-position: 20% 50%" alt="" /></div>
+      <div id="cr-fold"></div>
+      <div class="cr-ring" id="cr-r1" style="left: 470px; top: 18px; width: 360px; height: 176px"></div>
+      <svg class="cr-arrow" id="cr-a1" style="left: 180px; top: 40px" width="420" height="150" viewBox="0 0 420 150" fill="none"><path d="M400 110 C 300 0, 120 0, 30 120" stroke="#f43f5e" stroke-width="9" stroke-linecap="round"/><path d="M30 120 L 30 84 M30 120 L 64 110" stroke="#f43f5e" stroke-width="9" stroke-linecap="round"/></svg>
+      <div class="cr-ring" id="cr-r2" style="left: 450px; top: 198px; width: 200px; height: 190px"></div>
+      <svg class="cr-arrow" id="cr-a2" style="left: 560px; top: 300px" width="330" height="150" viewBox="0 0 330 150" fill="none"><path d="M10 40 C 120 150, 230 140, 310 60" stroke="#f43f5e" stroke-width="8" stroke-linecap="round"/><path d="M310 60 L 276 62 M310 60 L 302 92" stroke="#f43f5e" stroke-width="8" stroke-linecap="round"/></svg>
+      <svg class="cr-x" id="cr-x" style="left: 682px; top: 226px" width="136" height="136" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </div>
+
+    <div id="cr-phone" data-layout-ignore><div id="cr-pscr"><div class="cr-pb" id="cr-pb0" style="top: 60px"><i></i><b></b><u></u></div><div class="cr-pb" id="cr-pb1" style="top: 166px"><i></i><b></b><u></u></div><div class="cr-pb" id="cr-pb2" style="top: 272px"><i></i><b></b><u></u></div><div class="cr-pb" id="cr-pb3" style="top: 378px"><i></i><b></b><u></u></div></div></div>
+    <div id="cr-badge" data-layout-ignore><span id="cr-bd0">1</span><span id="cr-bd1">2</span><span id="cr-bd2">3</span><span id="cr-bd3">4</span></div>
+    <div id="cr-list" data-layout-allow-overlap>
+      <div class="cr-n" id="cr-n0"><div class="cr-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16v12H7l-3 3z"/></svg></div><div class="cr-who">Client<span>now</span></div><div class="cr-msg">இந்த போட்டோ முதல் ஷீட்ல வரணும்</div><div class="cr-thumb"><img src="assets/images/p5.webp" alt="" /></div></div>
+      <div class="cr-n" id="cr-n1"><div class="cr-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16v12H7l-3 3z"/></svg></div><div class="cr-who">Client<span>now</span></div><div class="cr-msg">அந்த போட்டோ அடுத்த ஷீட்ல வரணும்</div><div class="cr-thumb"><img src="assets/images/p4.webp" alt="" /></div></div>
+      <div class="cr-n" id="cr-n2"><div class="cr-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16v12H7l-3 3z"/></svg></div><div class="cr-who">Client<span>now</span></div><div class="cr-msg">இந்த போட்டோவை மாத்தணும்</div><div class="cr-thumb"><img src="assets/images/p6.webp" style="object-position: 20% 50%" alt="" /></div></div>
+      <div class="cr-n" id="cr-n3"><div class="cr-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16v12H7l-3 3z"/></svg></div><div class="cr-who">Client<span>now</span></div><div class="cr-msg">ஷீட் வரிசையையும் மாத்தணும்</div><div class="cr-thumb"><img src="assets/images/p2.webp" alt="" /></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 9.0: the finished spread, then the messages start
+    tl.fromTo("#cr-h .a", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.0);
+    tl.fromTo("#cr-h .b", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.25);
+    tl.fromTo("#cr-sp", { opacity: 0, y: 120, rotationX: 30, transformPerspective: 1600 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.5, ease: "power3.out" }, 0.0);
+    // Notifications arrive one after another; older ones are pushed down
+    const T = [0.05, 2.18, 4.1, 4.9];
+    T.forEach((t, k) => {
+      tl.fromTo("#cr-n" + k, { opacity: 0, y: -80, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, t);
+      for (let j = 0; j < k; j++) tl.to("#cr-n" + j, { y: 176 * (k - j), opacity: k - j > 1 ? 0 : 0.6, duration: 0.35, ease: "power3.out" }, t);
+    });
+    // The phone keeps buzzing: badge 1 → 4
+    tl.fromTo("#cr-phone", { opacity: 0, y: 200, rotation: -8 }, { opacity: 1, y: 0, rotation: -8, duration: 0.5, ease: "power3.out" }, 0.0);
+    T.forEach((t, k) => {
+      tl.fromTo("#cr-phone", { x: 0 }, { x: 9, duration: 0.04, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, t);
+      tl.fromTo("#cr-pb" + k, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, t);
+      if (k) tl.set("#cr-bd" + (k - 1), { opacity: 0 }, t);
+      tl.fromTo("#cr-bd" + k, { opacity: 0 }, { opacity: 1, duration: 0.05 }, t);
+      tl.fromTo("#cr-badge", { scale: 0.4 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: k === 0 }, t);
+    });
+    // Each request marks up the finished design
+    const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, t);
+    pop("#cr-r1", 0.3); pop("#cr-a1", 0.45);
+    pop("#cr-r2", 2.4); pop("#cr-a2", 2.55);
+    pop("#cr-x", 4.3);
+    tl.fromTo("#cr-pD", { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 5, ease: "sine.inOut" }, 4.35);
+    // "change the sheet order too": the whole spread is shuffled
+    tl.fromTo("#cr-sp", { rotation: 0 }, { rotation: -2.5, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 5.0);
+    // Out
+    tl.to(["#cr-h", "#cr-sp", "#cr-list", "#cr-phone", "#cr-badge"], { opacity: 0, scale: 0.94, filter: "blur(10px) saturate(0.3)", duration: 0.25, ease: "power2.in" }, 5.38);
+    window.__timelines["corrections"] = tl;
+  </script>
+</template>

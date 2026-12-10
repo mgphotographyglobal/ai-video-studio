@@ -1,0 +1,279 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #fff;
+    }
+    .hl {
+      position: absolute;
+      left: 120px;
+      top: 352px;
+      width: 768px;
+    }
+    .hl .a {
+      display: block;
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+    .hl .b {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 86px;
+      line-height: 1.08;
+      color: #06b6d4;
+      text-shadow: 0 0 40px rgba(6, 182, 212, 0.45);
+    }
+    .hl .b.warn {
+      color: #fb7185;
+      text-shadow: 0 0 40px rgba(251, 113, 133, 0.45);
+    }
+    #h-kick {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 780px;
+      font-size: 78px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 0 50px rgba(6, 182, 212, 0.55);
+    }
+    #h-chat {
+      position: absolute;
+      left: 150px;
+      top: 640px;
+      width: 720px;
+      height: 560px;
+      border-radius: 36px;
+      background: rgba(17, 29, 51, 0.95);
+      border: 2px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    #h-chat-head {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 720px;
+      height: 104px;
+      border-bottom: 2px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 28px;
+    }
+    #h-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #b45309, #be123c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 900;
+    }
+    .h-who b {
+      display: block;
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .h-who span {
+      display: block;
+      font-size: 28px;
+      color: #94a3b8;
+    }
+    .bub {
+      position: absolute;
+      max-width: 520px;
+      padding: 16px 24px;
+      border-radius: 26px;
+      font-size: 30px;
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    .bub.me {
+      right: 28px;
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+      border-bottom-right-radius: 8px;
+    }
+    .bub.them {
+      left: 28px;
+      background: #263450;
+      border-bottom-left-radius: 8px;
+    }
+    #h-b1 { top: 130px; }
+    #h-b2 { top: 232px; }
+    #h-b3 { top: 318px; }
+    #h-b4 { top: 452px; }
+    #h-stamp {
+      position: absolute;
+      left: 220px;
+      top: 760px;
+      width: 580px;
+      height: 170px;
+      border: 8px solid #fb7185;
+      border-radius: 24px;
+      color: #fb7185;
+      font-size: 104px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 15, 32, 0.55);
+    }
+    #h-days {
+      position: absolute;
+      left: 300px;
+      top: 990px;
+      width: 420px;
+      height: 96px;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.16);
+      border: 2px solid rgba(251, 113, 133, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 34px;
+      font-weight: 700;
+      color: #fecdd3;
+    }
+    #h-daynum {
+      font-size: 44px;
+      font-weight: 900;
+      color: #fff;
+      width: 170px;
+    }
+    .chip {
+      position: absolute;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 2px solid rgba(251, 113, 133, 0.55);
+      font-size: 30px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .chip .strike {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 50%;
+      height: 5px;
+      margin-top: -2px;
+      background: #06b6d4;
+      border-radius: 4px;
+      transform-origin: 0% 50%;
+    }
+    #h-sweep {
+      position: absolute;
+      left: -200px;
+      top: 620px;
+      width: 160px;
+      height: 640px;
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0), rgba(6, 182, 212, 0.55), rgba(6, 182, 212, 0));
+      filter: blur(6px);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="h-kick">PHOTOGRAPHERS,</div>
+
+    <div id="h-l1" class="hl">
+      <span class="a" id="h-l1a">Clients still haven't</span>
+      <span class="a" id="h-l1b">picked their</span>
+      <span class="b" id="h-l1c">album photos?</span>
+    </div>
+    <div id="h-l2" class="hl">
+      <span class="a" id="h-l2a">Selection</span>
+      <span class="b warn" id="h-l2b">delayed?</span>
+    </div>
+    <div id="h-l3" class="hl">
+      <span class="a" id="h-l3a">No more</span>
+      <span class="b" id="h-l3b">confusion.</span>
+    </div>
+
+    <div id="h-chat" data-layout-allow-overlap>
+      <div id="h-chat-head">
+        <div id="h-avatar">C</div>
+        <div class="h-who"><b>Wedding client</b><span>last seen today</span></div>
+      </div>
+      <div class="bub me" id="h-b1">Please send your album photo selection</div>
+      <div class="bub them" id="h-b2">Sure, will send soon!</div>
+      <div class="bub me" id="h-b3">Any update? The album is waiting for your list</div>
+      <div class="bub them" id="h-b4">Which sheet was this photo for?</div>
+    </div>
+
+    <div id="h-stamp" data-layout-allow-overlap>DELAYED</div>
+    <div id="h-days">Waiting <span id="h-daynum">Day 3</span></div>
+
+    <div class="chip" id="h-c1" style="left: 150px; top: 640px">IMG_4821_final.jpg<span class="strike"></span></div>
+    <div class="chip" id="h-c2" style="left: 540px; top: 720px">Sheet 7 or 8?<span class="strike"></span></div>
+    <div class="chip" id="h-c3" style="left: 190px; top: 810px">final_v2 (1).jpg<span class="strike"></span></div>
+    <div class="chip" id="h-c4" style="left: 480px; top: 900px">Changed my mind!<span class="strike"></span></div>
+    <div class="chip" id="h-c5" style="left: 140px; top: 1000px">Send the list again?<span class="strike"></span></div>
+    <div class="chip" id="h-c6" style="left: 560px; top: 1080px">Which photo?<span class="strike"></span></div>
+    <div class="chip" id="h-c7" style="left: 230px; top: 1160px">IMG_0093.jpg<span class="strike"></span></div>
+    <div id="h-sweep"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 is the hook: PHOTOGRAPHERS, and the client chat are already on screen.
+    tl.fromTo("#h-kick", { scale: 1.06 }, { scale: 1, duration: 0.6, ease: "power3.out" }, 0);
+    tl.to("#h-kick", { scale: 0.5, color: "#06b6d4", duration: 0.4, ease: "power3.inOut", transformOrigin: "0% 0%" }, 0.95);
+    tl.fromTo("#h-chat", { y: 40 }, { y: 0, duration: 0.7, ease: "power3.out" }, 0);
+
+    // "your clients still haven't selected album photos?"
+    tl.fromTo("#h-l1a", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 1.15);
+    tl.fromTo("#h-l1b", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 1.75);
+    tl.fromTo("#h-l1c", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 2.3);
+    ["#h-b2", "#h-b3", "#h-b4"].forEach((b, j) => {
+      const i = j + 1;
+      tl.fromTo(b, { opacity: 0, scale: 0.6, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2)", transformOrigin: i % 2 ? "0% 100%" : "100% 100%" }, 0.4 + i * 0.6);
+    });
+
+    // "Photo selection delayed?"
+    tl.to("#h-l1", { opacity: 0, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 3.72);
+    tl.fromTo("#h-l2a", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 3.87);
+    tl.fromTo("#h-l2b", { opacity: 0, scale: 1.4, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out", transformOrigin: "0% 50%" }, 3.92);
+    tl.to("#h-chat", { opacity: 0.25, scale: 0.95, filter: "blur(4px)", duration: 0.3, ease: "power2.out" }, 3.85);
+    tl.fromTo("#h-stamp", { opacity: 0, scale: 1.8, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.28, ease: "expo.out" }, 3.9);
+    tl.fromTo("#h-days", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 4.1);
+    const days = { v: 3 };
+    tl.fromTo(days, { v: 3 }, {
+      v: 45, duration: 1.1, ease: "power2.in",
+      onUpdate: () => { document.querySelector("#h-daynum").textContent = "Day " + Math.round(days.v); },
+    }, 4.15);
+
+    // "No more of that confusion" — chaos appears, then gets struck out and swept away
+    tl.to(["#h-l2", "#h-stamp", "#h-days"], { opacity: 0, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 5.35);
+    tl.to("#h-chat", { opacity: 0, duration: 0.2, ease: "power2.in" }, 5.35);
+    tl.fromTo("#h-l3a", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 5.52);
+    tl.fromTo("#h-l3b", { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 5.6);
+    const rots = [-6, 5, 4, -4, -3, 6, 3];
+    for (let i = 1; i <= 7; i++) {
+      tl.fromTo("#h-c" + i, { opacity: 0, scale: 0.4, rotation: rots[i - 1] * 3 }, { opacity: 1, scale: 1, rotation: rots[i - 1], duration: 0.3, ease: "back.out(2.2)" }, 5.45 + i * 0.07);
+      tl.fromTo("#h-c" + i + " .strike", { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "power2.out" }, 6.15 + i * 0.04);
+      tl.to("#h-c" + i, { x: -900, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 6.4 + (i % 4) * 0.04);
+    }
+    tl.fromTo("#h-sweep", { x: 0, opacity: 0 }, { x: 1300, opacity: 1, duration: 0.5, ease: "power2.inOut" }, 6.35);
+    tl.to("#h-sweep", { opacity: 0, duration: 0.1 }, 6.85);
+
+    // Out: the line collapses toward the centre where the brand appears
+    tl.to("#h-kick", { opacity: 0, y: -30, duration: 0.2, ease: "power2.in" }, 7.05);
+    tl.to("#h-l3", { opacity: 0, scale: 0.85, filter: "blur(12px)", duration: 0.25, ease: "power3.in", transformOrigin: "50% 50%" }, 7.08);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

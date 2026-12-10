@@ -1,0 +1,253 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #2a211c; overflow: hidden; }
+    #sl-hd { position: absolute; left: 120px; top: 284px; width: 800px; height: 180px; color: #fff; }
+    .sl-h1 { position: absolute; left: 0; top: 0; font-size: 92px; font-weight: 900; letter-spacing: -0.045em; line-height: 104px; white-space: nowrap; }
+    #sl-h2 { position: absolute; left: 0; top: 104px; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 60px; line-height: 72px; color: #22d3ee; text-shadow: 0 0 36px rgba(6, 182, 212, 0.45); white-space: nowrap; }
+    #sl-h3 { position: absolute; left: 0; top: 112px; font-size: 44px; font-weight: 800; letter-spacing: -0.02em; line-height: 56px; white-space: nowrap; }
+    #sl-h3 span { color: rgba(255, 255, 255, 0.35); margin-right: 14px; }
+    #sl-panel { position: absolute; left: 60px; top: 470px; width: 960px; height: 1410px; border-radius: 44px; background: #f8f4ef; box-shadow: 0 60px 140px rgba(0, 0, 0, 0.55); }
+    .sl-title { position: absolute; left: 120px; top: 488px; font-family: "Playfair Display", serif; font-size: 50px; line-height: 60px; }
+    .sl-stage { position: absolute; left: 640px; top: 494px; width: 248px; height: 50px; border-radius: 999px; background: #ece5f6; color: #5b3aa6; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .sl-stage span { position: absolute; left: 0; top: 0; width: 248px; text-align: center; line-height: 50px; white-space: nowrap; opacity: 0; }
+    .sl-stage span.on { opacity: 1; }
+    #sl-sub { position: absolute; left: 120px; top: 552px; font-family: "Playfair Display", serif; font-style: italic; font-size: 28px; color: #7d7168; line-height: 38px; white-space: nowrap; }
+    #sl-bar { position: absolute; left: 120px; top: 602px; width: 768px; height: 10px; border-radius: 5px; background: #e9e1d8; overflow: hidden; }
+    #sl-fill { position: absolute; left: 0; top: 0; width: 768px; height: 10px; background: linear-gradient(90deg, #5b3aa6, #8b5e3c); }
+    .sl-stk { position: absolute; height: 40px; }
+    .sl-stk span, .sl-rnm span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; }
+    .sl-stk span { line-height: 40px; }
+    .sl-stk span.on, .sl-rnm span.on { opacity: 1; }
+    #sl-cnt { left: 120px; top: 622px; width: 420px; font-size: 30px; font-weight: 800; }
+    #sl-spn { position: absolute; left: 540px; top: 626px; width: 348px; text-align: right; font-size: 28px; color: #7d7168; line-height: 36px; }
+    #sl-navt { left: 120px; top: 672px; width: 560px; font-size: 30px; font-weight: 800; }
+    #sl-navc { left: 120px; top: 712px; width: 600px; font-size: 28px; color: #7d7168; }
+    .sl-arw { position: absolute; top: 682px; width: 56px; height: 56px; border-radius: 14px; border: 2px solid #e3d9ce; background: #fff; display: flex; align-items: center; justify-content: center; }
+    #sl-view { position: absolute; left: 60px; top: 770px; width: 960px; height: 360px; overflow: hidden; }
+    .sl-spread { position: absolute; left: 80px; top: 0; width: 800px; height: 340px; border-radius: 10px; box-shadow: 0 24px 50px rgba(42, 33, 28, 0.22); }
+    .sl-pg { position: absolute; top: 0; width: 400px; height: 340px; overflow: hidden; }
+    .sl-pgl { left: 0; border-radius: 10px 0 0 10px; background: linear-gradient(270deg, #ebe4dc, #fffdfa 18%); }
+    .sl-pgr { left: 400px; border-radius: 0 10px 10px 0; background: linear-gradient(90deg, #ebe4dc, #fffdfa 18%); }
+    .sl-empty { position: absolute; left: 70px; top: 120px; width: 260px; text-align: center; font-size: 28px; line-height: 38px; color: #a39689; }
+    .sl-fold { position: absolute; left: 370px; top: 0; width: 60px; height: 340px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(70,50,35,0.28) 50%, rgba(0,0,0,0)); }
+    .sl-sp { position: absolute; width: 368px; height: 308px; overflow: hidden; border-radius: 4px; opacity: 0; }
+    .sl-sp img, .sl-tile img, .sl-fly img, .sl-rth img, .sl-ms img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sl-chip { position: absolute; top: 1150px; width: 136px; height: 88px; border-radius: 16px; background: #fff; border: 2px solid #e6ddd3; text-align: center; }
+    .sl-chip b { display: block; margin-top: 6px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 36px; }
+    .sl-cv { position: relative; display: block; height: 36px; }
+    .sl-cvs { position: absolute; left: 0; top: 0; width: 132px; text-align: center; font-size: 28px; font-weight: 800; color: #8a7f76; line-height: 36px; opacity: 0; }
+    .sl-cvs.on { opacity: 1; }
+    #sl-c1-2, #sl-c1-3, #sl-c2-2 { color: #2f8a57; }
+    .sl-to { position: absolute; height: 52px; padding: 0 22px; border-radius: 999px; background: #06b6d4; color: #fff; font-size: 30px; font-weight: 900; line-height: 52px; white-space: nowrap; box-shadow: 0 12px 30px rgba(6, 182, 212, 0.5); opacity: 0; }
+    .sl-dots { position: absolute; top: 1168px; width: 40px; text-align: center; font-size: 34px; font-weight: 900; color: #978b7f; line-height: 40px; }
+    #sl-ring { position: absolute; left: 262px; top: 1148px; width: 140px; height: 92px; border-radius: 18px; border: 4px solid #5b3aa6; }
+    .sl-tile { position: absolute; width: 168px; height: 126px; border-radius: 12px; overflow: hidden; background: #ddd; }
+    .sl-heart { position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; }
+    .sl-sel { position: absolute; inset: 0; border: 6px solid #5b3aa6; border-radius: 12px; background: rgba(91, 58, 166, 0.2); opacity: 0; }
+    .sl-badge { position: absolute; left: 12px; top: 8px; width: 44px; height: 44px; border-radius: 50%; background: #5b3aa6; color: #fff; font-size: 28px; font-weight: 900; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .sl-fly { position: absolute; width: 168px; height: 126px; border-radius: 8px; overflow: hidden; opacity: 0; box-shadow: 0 30px 50px rgba(42, 33, 28, 0.45); }
+    /* Stage 2 */
+    #sl-st2, #sl-st3 { position: absolute; inset: 0; opacity: 0; }
+    .sl-h { position: absolute; left: 120px; top: 556px; font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 44px; white-space: nowrap; }
+    #sl-note { position: absolute; left: 120px; top: 604px; width: 768px; font-size: 28px; line-height: 36px; color: #7d7168; }
+    .sl-row { position: absolute; left: 100px; width: 880px; height: 84px; border-radius: 18px; background: #fff; border: 2px solid #e6ddd3; }
+    .sl-rth { position: absolute; top: 12px; width: 56px; height: 56px; border-radius: 10px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.18); }
+    .sl-rnm { position: absolute; left: 230px; top: 8px; width: 300px; height: 36px; font-size: 30px; font-weight: 800; line-height: 36px; }
+    .sl-rsub { position: absolute; left: 230px; top: 44px; font-size: 28px; line-height: 32px; color: #7d7168; white-space: nowrap; }
+    .sl-ud { position: absolute; top: 16px; width: 48px; height: 48px; border-radius: 12px; border: 2px solid #e3d9ce; background: #faf7f3; display: flex; align-items: center; justify-content: center; }
+    .sl-fixed { position: absolute; left: 670px; top: 20px; height: 44px; padding: 0 18px; border-radius: 999px; background: #efe9e2; color: #7d7168; font-size: 28px; font-weight: 700; line-height: 44px; }
+    #sl-rfade { position: absolute; left: 60px; top: 1180px; width: 960px; height: 140px; border-radius: 0 0 44px 44px; background: linear-gradient(180deg, rgba(248,244,239,0), #f8f4ef 70%); }
+    #sl-minis { position: absolute; inset: 0; perspective: 1600px; }
+    .sl-ms { position: absolute; width: 420px; height: 180px; background: #fdfbf8; border-radius: 6px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); opacity: 0; }
+    .sl-ms .p { position: absolute; overflow: hidden; }
+    .sl-ms .f { position: absolute; left: 190px; top: 0; width: 40px; height: 180px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(70,50,35,0.25) 50%, rgba(0,0,0,0)); }
+    #sl-seal { position: absolute; left: 470px; top: 1560px; width: 140px; height: 140px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 10px rgba(22, 163, 74, 0.25), 0 20px 60px rgba(22, 163, 74, 0.6); display: flex; align-items: center; justify-content: center; opacity: 0; }
+    /* Stage 3 */
+    .sl-stat { position: absolute; width: 372px; height: 96px; border-radius: 18px; background: #fff; border: 2px solid #e6ddd3; }
+    .sl-stat i { position: absolute; left: 18px; top: 10px; font-style: normal; font-size: 28px; line-height: 34px; color: #7d7168; white-space: nowrap; }
+    .sl-stat b { position: absolute; left: 18px; top: 46px; font-size: 28px; font-weight: 800; line-height: 36px; white-space: nowrap; }
+    .sl-cb { position: absolute; left: 120px; width: 768px; }
+    .sl-box { position: absolute; left: 0; top: 2px; width: 40px; height: 40px; border-radius: 10px; border: 3px solid #c9bdb0; background: #fff; overflow: hidden; }
+    .sl-boxon { position: absolute; inset: -3px; background: #5b3aa6; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .sl-cbt { position: absolute; left: 60px; top: 0; width: 708px; font-size: 28px; line-height: 36px; }
+    #sl-btn { position: absolute; left: 120px; top: 1158px; width: 768px; height: 76px; border-radius: 20px; background: #b9aecf; color: #fff; font-size: 30px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    #sl-btnon { position: absolute; inset: 0; border-radius: 20px; background: linear-gradient(90deg, #5b3aa6, #7c4dbd); opacity: 0; display: flex; align-items: center; justify-content: center; }
+    #sl-done { position: absolute; left: 160px; top: 760px; width: 760px; height: 300px; border-radius: 34px; background: #fff; box-shadow: 0 40px 100px rgba(42, 33, 28, 0.45); opacity: 0; }
+    #sl-dic { position: absolute; left: 330px; top: 30px; width: 100px; height: 100px; border-radius: 50%; background: #16a34a; display: flex; align-items: center; justify-content: center; }
+    #sl-dt { position: absolute; left: 0; top: 146px; width: 760px; text-align: center; font-size: 40px; font-weight: 900; letter-spacing: -0.02em; line-height: 48px; }
+    #sl-dd { position: absolute; left: 60px; top: 200px; width: 640px; text-align: center; font-size: 28px; line-height: 36px; color: #7d7168; }
+    #sl-scrim { position: absolute; left: 60px; top: 470px; width: 960px; height: 850px; border-radius: 44px; background: rgba(42, 33, 28, 0.35); opacity: 0; }
+    .sl-tap { position: absolute; width: 80px; height: 80px; border-radius: 50%; background: rgba(6, 182, 212, 0.35); border: 4px solid #06b6d4; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="select" data-width="1080" data-height="1920">
+    <div id="sl-hd" data-layout-allow-overlap>
+      <div class="sl-h1" id="sl-h1a">Choose photos.</div>
+      <div class="sl-h1" id="sl-h1b">Arrange.</div>
+      <div class="sl-h1" id="sl-h1c">Review.</div>
+      <div class="sl-h1" id="sl-h1d">Submit.</div>
+      <div id="sl-h2">Sheet by sheet.</div>
+      <div id="sl-h3"><span id="sl-w0">Arrange.</span><span id="sl-w1">Review.</span><span id="sl-w2">Submit.</span></div>
+    </div>
+
+    <div id="sl-ui" data-layout-allow-overlap>
+      <div id="sl-panel"></div>
+      <div class="sl-title">Wedding Album</div>
+      <div class="sl-stage"><span class=" on" id="sl-stg0">Stage 1 of 3</span><span class="" id="sl-stg1">Stage 2 of 3</span><span class="" id="sl-stg2">Stage 3 of 3</span></div>
+
+      <div id="sl-st1">
+        <div id="sl-sub">Photo Selection &amp; Spread Assignment</div>
+        <div id="sl-bar"><div id="sl-fill"></div></div>
+        <div class="sl-stk" id="sl-cnt"><span class=" on" id="sl-hc0">0 of 56 selected</span><span class="" id="sl-hc1">1 of 56 selected</span><span class="" id="sl-hc2">2 of 56 selected</span><span class="" id="sl-hc3">3 of 56 selected</span><span class="" id="sl-hc4">4 of 56 selected</span><span class="" id="sl-hc5">5 of 56 selected</span><span class="" id="sl-hc6">6 of 56 selected</span></div>
+        <div id="sl-spn">10 spreads (20 pages)</div>
+        <div class="sl-stk" id="sl-navt"><span class=" on" id="sl-nt0">Spread 1 (pages 2–3)</span><span class="" id="sl-nt1">Spread 2 (pages 4–5)</span><span class="" id="sl-nt2">Spread 3 (pages 6–7)</span></div>
+        <div class="sl-stk" id="sl-navc"><span class=" on" id="sl-n0">0 of 6 photos (at least 2)</span><span class="" id="sl-n1">1 of 6 photos (at least 2)</span><span class="" id="sl-n2">2 of 6 photos (at least 2)</span><span class="" id="sl-n3">3 of 6 photos (at least 2)</span><span class="" id="sl-n4">0 of 6 photos (at least 2)</span><span class="" id="sl-n5">1 of 6 photos (at least 2)</span><span class="" id="sl-n6">2 of 6 photos (at least 2)</span><span class="" id="sl-n7">0 of 6 photos (at least 2)</span><span class="" id="sl-n8">1 of 6 photos (at least 2)</span></div>
+        <div class="sl-arw" style="left: 764px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a39689" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></div>
+        <div class="sl-arw" id="sl-next" style="left: 832px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2a211c" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></div>
+        <div id="sl-view" data-layout-allow-overflow><div class="sl-spread" id="sl-s1"><div class="sl-pg sl-pgl"><div class="sl-empty" id="sl-e1l">No photos on this sheet yet</div></div><div class="sl-pg sl-pgr"><div class="sl-empty" id="sl-e1r">No photos on this sheet yet</div></div><div class="sl-sp" id="sl-p0" style="left:16px;top:16px"><img src="assets/images/p1.webp" style="object-position:50% 30%" alt="" /></div><div class="sl-sp" id="sl-p1" style="left:416px;top:16px"><img src="assets/images/p3.webp" style="object-position:50% 25%" alt="" /></div><div class="sl-sp" id="sl-p2" style="left:416px;top:16px"><img src="assets/images/p4.webp" style="object-position:50% 40%" alt="" /></div><div class="sl-fold"></div></div><div class="sl-spread" id="sl-s2"><div class="sl-pg sl-pgl"><div class="sl-empty" id="sl-e2l">No photos on this sheet yet</div></div><div class="sl-pg sl-pgr"><div class="sl-empty" id="sl-e2r">No photos on this sheet yet</div></div><div class="sl-sp" id="sl-p3" style="left:16px;top:16px"><img src="assets/images/p5.webp" style="object-position:50% 50%" alt="" /></div><div class="sl-sp" id="sl-p4" style="left:416px;top:16px"><img src="assets/images/p6.webp" style="object-position:20% 50%" alt="" /></div><div class="sl-fold"></div></div><div class="sl-spread" id="sl-s3"><div class="sl-pg sl-pgl"><div class="sl-empty" id="sl-e3l">No photos on this sheet yet</div></div><div class="sl-pg sl-pgr"><div class="sl-empty" id="sl-e3r">No photos on this sheet yet</div></div><div class="sl-sp" id="sl-p5" style="left:16px;top:16px"><img src="assets/images/p5.webp" style="object-position:80% 50%" alt="" /></div><div class="sl-fold"></div></div></div>
+        <div class="sl-chip" id="sl-chip0" style="left:120px"><b>Opening</b><span class="sl-cv"><span class="sl-cvs on" id="sl-co0">0/1</span></span></div><div class="sl-chip" id="sl-chip1" style="left:264px"><b>Spread 1</b><span class="sl-cv"><span class="sl-cvs on" id="sl-c1-0">0/6</span><span class="sl-cvs" id="sl-c1-1">1/6</span><span class="sl-cvs" id="sl-c1-2">2/6</span><span class="sl-cvs" id="sl-c1-3">3/6</span></span></div><div class="sl-chip" id="sl-chip2" style="left:408px"><b>Spread 2</b><span class="sl-cv"><span class="sl-cvs on" id="sl-c2-0">0/6</span><span class="sl-cvs" id="sl-c2-1">1/6</span><span class="sl-cvs" id="sl-c2-2">2/6</span></span></div><div class="sl-chip" id="sl-chip3" style="left:552px"><b>Spread 3</b><span class="sl-cv"><span class="sl-cvs on" id="sl-c3-0">0/6</span><span class="sl-cvs" id="sl-c3-1">1/6</span></span></div><div class="sl-dots" style="left:696px">···</div><div class="sl-chip" id="sl-chip4" style="left:744px"><b>Closing</b><span class="sl-cv"><span class="sl-cvs on">0/1</span></span></div>
+        <div id="sl-ring"></div>
+        <div class="sl-tile" id="sl-t0" style="left:100px;top:1262px"><img src="assets/images/p1.webp" style="object-position:50% 30%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts0"></div><div class="sl-badge" id="sl-tb0">1</div></div><div class="sl-tile" id="sl-t1" style="left:278px;top:1262px"><img src="assets/images/p5.webp" style="object-position:50% 50%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts1"></div><div class="sl-badge" id="sl-tb1">2</div></div><div class="sl-tile" id="sl-t2" style="left:456px;top:1262px"><img src="assets/images/p3.webp" style="object-position:50% 25%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts2"></div><div class="sl-badge" id="sl-tb2">1</div></div><div class="sl-tile" id="sl-t3" style="left:634px;top:1262px"><img src="assets/images/p4.webp" style="object-position:50% 40%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts3"></div><div class="sl-badge" id="sl-tb3">1</div></div><div class="sl-tile" id="sl-t4" style="left:812px;top:1262px"><img src="assets/images/p6.webp" style="object-position:20% 50%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts4"></div><div class="sl-badge" id="sl-tb4">2</div></div><div class="sl-tile" id="sl-t5" style="left:100px;top:1398px"><img src="assets/images/p2.webp" style="object-position:50% 40%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts5"></div></div><div class="sl-tile" id="sl-t6" style="left:278px;top:1398px"><img src="assets/images/p6.webp" style="object-position:75% 50%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts6"></div></div><div class="sl-tile" id="sl-t7" style="left:456px;top:1398px"><img src="assets/images/p5.webp" style="object-position:80% 50%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts7"></div><div class="sl-badge" id="sl-tb7">3</div></div><div class="sl-tile" id="sl-t8" style="left:634px;top:1398px"><img src="assets/images/p1.webp" style="object-position:80% 60%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts8"></div></div><div class="sl-tile" id="sl-t9" style="left:812px;top:1398px"><img src="assets/images/p3.webp" style="object-position:50% 80%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts9"></div></div><div class="sl-tile" id="sl-t10" style="left:100px;top:1534px"><img src="assets/images/p4.webp" style="object-position:20% 30%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts10"></div></div><div class="sl-tile" id="sl-t11" style="left:278px;top:1534px"><img src="assets/images/p2.webp" style="object-position:20% 60%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts11"></div></div><div class="sl-tile" id="sl-t12" style="left:456px;top:1534px"><img src="assets/images/p5.webp" style="object-position:30% 30%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts12"></div></div><div class="sl-tile" id="sl-t13" style="left:634px;top:1534px"><img src="assets/images/p1.webp" style="object-position:20% 40%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts13"></div></div><div class="sl-tile" id="sl-t14" style="left:812px;top:1534px"><img src="assets/images/p6.webp" style="object-position:50% 80%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts14"></div></div><div class="sl-tile" id="sl-t15" style="left:100px;top:1670px"><img src="assets/images/p3.webp" style="object-position:20% 40%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts15"></div></div><div class="sl-tile" id="sl-t16" style="left:278px;top:1670px"><img src="assets/images/p2.webp" style="object-position:80% 40%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts16"></div></div><div class="sl-tile" id="sl-t17" style="left:456px;top:1670px"><img src="assets/images/p4.webp" style="object-position:70% 60%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts17"></div></div><div class="sl-tile" id="sl-t18" style="left:634px;top:1670px"><img src="assets/images/p6.webp" style="object-position:30% 30%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts18"></div></div><div class="sl-tile" id="sl-t19" style="left:812px;top:1670px"><img src="assets/images/p1.webp" style="object-position:70% 20%" alt="" /><div class="sl-heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="sl-sel" id="sl-ts19"></div></div>
+        <div class="sl-fly" id="sl-f0" style="left:100px;top:1262px"><img src="assets/images/p1.webp" style="object-position:50% 30%" alt="" /></div><div class="sl-fly" id="sl-f1" style="left:456px;top:1262px"><img src="assets/images/p3.webp" style="object-position:50% 25%" alt="" /></div><div class="sl-fly" id="sl-f2" style="left:634px;top:1262px"><img src="assets/images/p4.webp" style="object-position:50% 40%" alt="" /></div><div class="sl-fly" id="sl-f3" style="left:278px;top:1262px"><img src="assets/images/p5.webp" style="object-position:50% 50%" alt="" /></div><div class="sl-fly" id="sl-f4" style="left:812px;top:1262px"><img src="assets/images/p6.webp" style="object-position:20% 50%" alt="" /></div><div class="sl-fly" id="sl-f5" style="left:456px;top:1398px"><img src="assets/images/p5.webp" style="object-position:80% 50%" alt="" /></div>
+        <div class="sl-to" id="sl-to0" style="left:248px;top:740px">→ Spread 1</div><div class="sl-to" id="sl-to1" style="left:648px;top:740px">→ Spread 1</div><div class="sl-to" id="sl-to2" style="left:648px;top:740px">→ Spread 1</div><div class="sl-to" id="sl-to3" style="left:248px;top:740px">→ Spread 2</div><div class="sl-to" id="sl-to4" style="left:648px;top:740px">→ Spread 2</div><div class="sl-to" id="sl-to5" style="left:248px;top:740px">→ Spread 3</div>
+      </div>
+
+      <div id="sl-st2">
+        <div class="sl-h">Album Sheet / Spread Arrangement</div>
+        <div id="sl-note">Drag full spreads to reorder your album story. The opening and closing half spreads stay in place.</div>
+        <div class="sl-row" id="sl-r0" style="top:700px"><div class="sl-rth" style="left:24px"><img src="assets/images/p2.webp" style="object-position:50% 40%" alt="" /></div><span class="sl-rnm"><span class="on">Opening page</span></span><div class="sl-rsub">1 photo</div><div class="sl-fixed">Fixed</div></div><div class="sl-row" id="sl-r1" style="top:796px"><div class="sl-rth" style="left:24px"><img src="assets/images/p1.webp" style="object-position:50% 30%" alt="" /></div><div class="sl-rth" style="left:64px"><img src="assets/images/p3.webp" style="object-position:50% 25%" alt="" /></div><div class="sl-rth" style="left:104px"><img src="assets/images/p4.webp" style="object-position:50% 40%" alt="" /></div><span class="sl-rnm"><span class="on">Spread 1</span></span><div class="sl-rsub">3 photos</div><div class="sl-ud" id="sl-up1" style="left:690px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b3aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></div><div class="sl-ud" style="left:746px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b3aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div><div class="sl-row" id="sl-r2" style="top:892px"><div class="sl-rth" style="left:24px"><img src="assets/images/p5.webp" style="object-position:50% 50%" alt="" /></div><div class="sl-rth" style="left:64px"><img src="assets/images/p6.webp" style="object-position:20% 50%" alt="" /></div><span class="sl-rnm"><span class=" on" id="sl-rn2-0">Spread 2</span><span class="" id="sl-rn2-1">Spread 3</span></span><div class="sl-rsub">2 photos</div><div class="sl-ud" id="sl-up2" style="left:690px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b3aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></div><div class="sl-ud" style="left:746px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b3aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div><div class="sl-row" id="sl-r3" style="top:988px"><div class="sl-rth" style="left:24px"><img src="assets/images/p5.webp" style="object-position:80% 50%" alt="" /></div><div class="sl-rth" style="left:64px"><img src="assets/images/p3.webp" style="object-position:50% 80%" alt="" /></div><div class="sl-rth" style="left:104px"><img src="assets/images/p5.webp" style="object-position:30% 30%" alt="" /></div><div class="sl-rth" style="left:144px"><img src="assets/images/p3.webp" style="object-position:20% 40%" alt="" /></div><span class="sl-rnm"><span class=" on" id="sl-rn3-0">Spread 3</span><span class="" id="sl-rn3-1">Spread 2</span></span><div class="sl-rsub">4 photos</div><div class="sl-ud" id="sl-up3" style="left:690px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b3aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></div><div class="sl-ud" style="left:746px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b3aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div><div class="sl-row" id="sl-r4" style="top:1084px"><div class="sl-rth" style="left:24px"><img src="assets/images/p6.webp" style="object-position:75% 50%" alt="" /></div><div class="sl-rth" style="left:64px"><img src="assets/images/p4.webp" style="object-position:20% 30%" alt="" /></div><div class="sl-rth" style="left:104px"><img src="assets/images/p1.webp" style="object-position:20% 40%" alt="" /></div><div class="sl-rth" style="left:144px"><img src="assets/images/p2.webp" style="object-position:80% 40%" alt="" /></div><span class="sl-rnm"><span class="on">Spread 4</span></span><div class="sl-rsub">5 photos</div><div class="sl-ud" id="sl-up4" style="left:690px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b3aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></div><div class="sl-ud" style="left:746px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b3aa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+        <div id="sl-rfade"></div>
+      </div>
+
+      <div id="sl-st3">
+        <div class="sl-h">Review &amp; Confirm Your Album</div>
+        <div class="sl-stat" style="left:120px;top:616px"><i>Album size</i><b>10 spreads (20 pages)</b></div>
+        <div class="sl-stat" style="left:516px;top:616px"><i>Selected Photos</i><b>38 of 56</b></div>
+        <div class="sl-stat" style="left:120px;top:724px"><i>Assigned Photos</i><b>38</b></div>
+        <div class="sl-stat" style="left:516px;top:724px"><i>Album Status</i><b style="color:#2f8a57">Ready to Submit</b></div>
+        <div class="sl-cb" style="top:836px"><div class="sl-box"><div class="sl-boxon" id="sl-cb0"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div><div class="sl-cbt">I have reviewed and confirmed my selected photographs (38 photos).</div></div><div class="sl-cb" style="top:924px"><div class="sl-box"><div class="sl-boxon" id="sl-cb1"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div><div class="sl-cbt">I have reviewed and confirmed the album sheet arrangement and sequence.</div></div><div class="sl-cb" style="top:1012px"><div class="sl-box"><div class="sl-boxon" id="sl-cb2"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div><div class="sl-cbt">I understand that further changes after submission require approval from the photography studio.</div></div>
+        <div id="sl-btn">Confirm &amp; Submit Selection<div id="sl-btnon">Confirm &amp; Submit Selection</div></div>
+        <div id="sl-scrim"></div>
+        <div id="sl-done"><div id="sl-dic"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div id="sl-dt">Selection submitted</div><div id="sl-dd">It can no longer be changed unless your photographer reopens it.</div></div>
+      </div>
+
+      <div id="sl-minis" data-layout-ignore><div class="sl-ms" id="sl-ms0" style="left:90px;top:1380px"><div class="p" style="left:10px;top:10px;width:194px;height:160px"><img src="assets/images/p1.webp" style="object-position:50% 30%" alt="" /></div><div class="p" style="left:216px;top:10px;width:194px;height:75px"><img src="assets/images/p3.webp" style="object-position:50% 25%" alt="" /></div><div class="p" style="left:216px;top:95px;width:194px;height:75px"><img src="assets/images/p4.webp" style="object-position:50% 40%" alt="" /></div><div class="f"></div></div><div class="sl-ms" id="sl-ms1" style="left:570px;top:1380px"><div class="p" style="left:10px;top:10px;width:194px;height:160px"><img src="assets/images/p5.webp" style="object-position:50% 50%" alt="" /></div><div class="p" style="left:216px;top:10px;width:194px;height:75px"><img src="assets/images/p6.webp" style="object-position:20% 50%" alt="" /></div><div class="p" style="left:216px;top:95px;width:194px;height:75px"><img src="assets/images/p1.webp" style="object-position:80% 60%" alt="" /></div><div class="f"></div></div><div class="sl-ms" id="sl-ms2" style="left:90px;top:1590px"><div class="p" style="left:10px;top:10px;width:194px;height:160px"><img src="assets/images/p5.webp" style="object-position:80% 50%" alt="" /></div><div class="p" style="left:216px;top:10px;width:194px;height:75px"><img src="assets/images/p3.webp" style="object-position:50% 80%" alt="" /></div><div class="p" style="left:216px;top:95px;width:194px;height:75px"><img src="assets/images/p5.webp" style="object-position:30% 30%" alt="" /></div><div class="f"></div></div><div class="sl-ms" id="sl-ms3" style="left:570px;top:1590px"><div class="p" style="left:10px;top:10px;width:194px;height:160px"><img src="assets/images/p6.webp" style="object-position:75% 50%" alt="" /></div><div class="p" style="left:216px;top:10px;width:194px;height:75px"><img src="assets/images/p4.webp" style="object-position:20% 30%" alt="" /></div><div class="p" style="left:216px;top:95px;width:194px;height:75px"><img src="assets/images/p1.webp" style="object-position:20% 40%" alt="" /></div><div class="f"></div></div><div id="sl-seal"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div>
+      <div class="sl-tap" id="sl-tap0" style="left:144px;top:1285px"></div><div class="sl-tap" id="sl-tap1" style="left:500px;top:1285px"></div><div class="sl-tap" id="sl-tap2" style="left:678px;top:1285px"></div><div class="sl-tap" id="sl-tap3" style="left:322px;top:1285px"></div><div class="sl-tap" id="sl-tap4" style="left:856px;top:1285px"></div><div class="sl-tap" id="sl-tap5" style="left:500px;top:1421px"></div><div class="sl-tap" id="sl-tap6" style="left:820px;top:670px"></div><div class="sl-tap" id="sl-tap7" style="left:820px;top:670px"></div><div class="sl-tap" id="sl-tap8" style="left:674px;top:990px"></div><div class="sl-tap" id="sl-tap9" style="left:100px;top:816px"></div><div class="sl-tap" id="sl-tap10" style="left:100px;top:904px"></div><div class="sl-tap" id="sl-tap11" style="left:100px;top:992px"></div><div class="sl-tap" id="sl-tap12" style="left:500px;top:1156px"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const sw = (from, to, t) => {
+      tl.set(from, { opacity: 0 }, t);
+      tl.fromTo(to, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(3)" }, t);
+    };
+    tl.set("#sl-s2", { x: 960 }, 0);
+    tl.set("#sl-fill", { scaleX: 0, transformOrigin: "0% 50%" }, 0);
+
+    // Heading (25.46 "each sheet…")
+    tl.fromTo("#sl-h1a", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.0);
+    tl.fromTo("#sl-h2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 0.52);
+    // The real app rises in
+    tl.fromTo("#sl-ui", { opacity: 0, y: 160, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.0);
+    tl.fromTo(".sl-tile", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", stagger: 0.012 }, 0.05);
+
+    // Taps
+    [[0.2, 0], [0.48, 1], [0.76, 2], [1.3, 3], [1.58, 4], [2.08, 5], [1.08, 6], [1.86, 7], [3.6, 8], [5.5, 9], [5.75, 10], [6.0, 11], [6.5, 12]].forEach(([t, i]) => {
+      tl.fromTo("#sl-tap" + i, { opacity: 0.9, scale: 0.5 }, { opacity: 0, scale: 1.5, duration: 0.4, ease: "power2.out", immediateRender: false }, t);
+    });
+
+    // Stage 1: each tapped photo is assigned to the active spread and flies into its page
+    const FL = [[0.2, 0, 1, 0, 0, 156.0, -385.0, 2.2], [0.48, 2, 1, 1, 1, 200.0, -385.0, 2.2], [0.76, 3, 1, 2, 2, 22.0, -304.0, 1.7], [1.3, 1, 2, 0, 3, -22.0, -385.0, 2.2], [1.58, 4, 2, 1, 4, -156.0, -385.0, 2.2], [2.08, 7, 3, 0, 5, -200.0, -521.0, 2.2]];
+    const count = { 1: 0, 2: 0 };
+    let total = 0;
+    FL.forEach(([t, tile, sp, slot, k, dx, dy, s]) => {
+      tl.fromTo("#sl-t" + tile, { scale: 1 }, { scale: 0.92, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out" }, t);
+      tl.fromTo("#sl-ts" + tile, { opacity: 0 }, { opacity: 1, duration: 0.1 }, t);
+      tl.fromTo("#sl-tb" + tile, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, t + 0.02);
+      tl.fromTo("#sl-f" + k, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t + 0.04);
+      tl.fromTo("#sl-f" + k, { x: 0, y: 0, scale: 1 }, { x: dx, y: dy, scale: s, duration: 0.36, ease: "power3.inOut" }, t + 0.04);
+      const land = t + 0.39999999999999997;
+      const n = ++count[sp];
+      if (n === 1) {
+        tl.fromTo("#sl-p" + k, { opacity: 0 }, { opacity: 1, duration: 0.1 }, land);
+        tl.to("#sl-e" + sp + "l", { opacity: 0, duration: 0.15 }, land);
+      } else if (n === 2) {
+        tl.fromTo("#sl-p" + k, { opacity: 0 }, { opacity: 1, duration: 0.1 }, land);
+        tl.to("#sl-e" + sp + "r", { opacity: 0, duration: 0.15 }, land);
+      } else {
+        tl.fromTo("#sl-p" + (k - 1), { clipPath: "inset(0px 0px 0px 0px)" }, { clipPath: "inset(0px 0px 162px 0px)", duration: 0.25, ease: "power3.inOut" }, land - 0.15);
+        tl.fromTo("#sl-p" + k, { opacity: 0, clipPath: "inset(162px 0px 0px 0px)" }, { opacity: 1, clipPath: "inset(162px 0px 0px 0px)", duration: 0.1 }, land);
+      }
+      tl.to("#sl-f" + k, { opacity: 0, duration: 0.08 }, land + 0.02);
+      const navBase = {"1": 0, "2": 4, "3": 7}[sp];
+      tl.fromTo("#sl-to" + k, { opacity: 0, y: 16, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "back.out(3)" }, land - 0.04);
+      tl.to("#sl-to" + k, { opacity: 0, y: -12, duration: 0.16, ease: "power2.in" }, land + 0.24);
+      sw("#sl-n" + (navBase + n - 1), "#sl-n" + (navBase + n), land);
+      sw("#sl-c" + sp + "-" + (n - 1), "#sl-c" + sp + "-" + n, land);
+      total++;
+      sw("#sl-hc" + (total - 1), "#sl-hc" + total, land);
+      tl.to("#sl-fill", { scaleX: total / 56, duration: 0.25, ease: "power2.out" }, land);
+    });
+    // Next spread
+    tl.set("#sl-s3", { x: 960 }, 0);
+    [1.08, 1.86].forEach((t, j) => {
+      tl.fromTo("#sl-next", { scale: 1 }, { scale: 0.88, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, t);
+      tl.to("#sl-s" + (j + 1), { x: -960, duration: 0.36, ease: "power3.inOut" }, t + 0.04);
+      tl.fromTo("#sl-s" + (j + 2), { x: 960 }, { x: 0, duration: 0.36, ease: "power3.inOut", immediateRender: false }, t + 0.04);
+      sw("#sl-nt" + j, "#sl-nt" + (j + 1), t + 0.12);
+      sw("#sl-n" + (j === 0 ? 3 : 6), "#sl-n" + (j === 0 ? 4 : 7), t + 0.12);
+      tl.to("#sl-ring", { x: 144 * (j + 1), duration: 0.32, ease: "power3.inOut" }, t + 0.04);
+    });
+
+    // Stage 2 (27.86 "which sheet comes first…")
+    tl.to("#sl-h1a", { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 2.6);
+    tl.to("#sl-h2", { opacity: 0, duration: 0.2 }, 2.6);
+    tl.fromTo("#sl-h1b", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 2.7);
+    tl.fromTo("#sl-h3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.8000000000000003);
+    tl.fromTo("#sl-w0", { color: "rgba(255,255,255,0.35)" }, { color: "#22d3ee", duration: 0.2 }, 2.9000000000000004);
+    sw("#sl-stg0", "#sl-stg1", 2.7);
+    tl.to("#sl-st1", { opacity: 0, x: -120, duration: 0.3, ease: "power3.in" }, 2.5500000000000003);
+    tl.fromTo("#sl-panel", { clipPath: "inset(0px 0px 0px 0px round 44px)" }, { clipPath: "inset(0px 0px 560px 0px round 44px)", duration: 0.4, ease: "power3.inOut" }, 2.6500000000000004);
+    tl.fromTo("#sl-st2", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 2.8000000000000003);
+    tl.fromTo(".sl-row", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", stagger: 0.06 }, 2.85);
+    tl.fromTo(".sl-ms", { opacity: 0, y: 120, rotationX: 40 }, { opacity: 1, y: 0, rotationX: 18, duration: 0.5, ease: "power3.out", stagger: 0.07 }, 2.9000000000000004);
+    // Tap ▲ on the Spread 3 row: it moves up, Spread 2 moves down — the album below follows
+    tl.fromTo("#sl-up3", { scale: 1, backgroundColor: "#faf7f3" }, { scale: 0.86, backgroundColor: "#ece5f6", duration: 0.08, yoyo: true, repeat: 1 }, 3.6);
+    tl.fromTo("#sl-r3", { scale: 1 }, { scale: 1.03, duration: 0.15, ease: "power2.out", immediateRender: false }, 3.65);
+    tl.to("#sl-r3", { y: -96, duration: 0.4, ease: "power3.inOut" }, 3.7);
+    tl.to("#sl-r2", { y: 96, duration: 0.4, ease: "power3.inOut" }, 3.7);
+    tl.to("#sl-r3", { scale: 1, duration: 0.15 }, 4.1);
+    sw("#sl-rn2-0", "#sl-rn2-1", 3.9);
+    sw("#sl-rn3-0", "#sl-rn3-1", 3.9);
+    tl.to("#sl-ms2", { x: 480, y: -210, duration: 0.5, ease: "power3.inOut" }, 3.7);
+    tl.to("#sl-ms1", { x: -480, y: 210, duration: 0.5, ease: "power3.inOut" }, 3.7);
+    tl.fromTo("#sl-ms2", { z: 0 }, { z: 120, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.7);
+
+    // Stage 3 (30.68 "…if the customer selects it")
+    tl.to("#sl-st2", { opacity: 0, x: -120, duration: 0.25, ease: "power3.in" }, 4.949999999999999);
+    tl.fromTo("#sl-st3", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 5.1499999999999995);
+    sw("#sl-stg1", "#sl-stg2", 5.1);
+    tl.to("#sl-h1b", { opacity: 0, y: -40, duration: 0.15, ease: "power2.in" }, 5.119999999999999);
+    tl.fromTo("#sl-h1c", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 5.22);
+    tl.to("#sl-w0", { color: "rgba(255,255,255,0.35)", duration: 0.2 }, 5.22);
+    tl.fromTo("#sl-w1", { color: "rgba(255,255,255,0.35)" }, { color: "#22d3ee", duration: 0.2 }, 5.22);
+    tl.to("#sl-h1c", { opacity: 0, y: -40, duration: 0.15, ease: "power2.in" }, 5.699999999999999);
+    tl.fromTo("#sl-h1d", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 5.819999999999999);
+    tl.to("#sl-w1", { color: "rgba(255,255,255,0.35)", duration: 0.2 }, 5.819999999999999);
+    tl.fromTo("#sl-w2", { color: "rgba(255,255,255,0.35)" }, { color: "#22d3ee", duration: 0.2 }, 5.819999999999999);
+    // The arranged spreads close into one album
+    [["#sl-ms0", 240, 120], ["#sl-ms2", 240, -90], ["#sl-ms1", -240, 120], ["#sl-ms3", -240, -90]].forEach(([sel, dx, dy], i) => {
+      tl.to(sel, { x: dx, y: dy - i * 14, rotationX: 50, scale: 0.9, duration: 0.5, ease: "power3.inOut" }, 6.1499999999999995);
+    });
+    [5.5, 5.75, 6.0].forEach((t, i) => {
+      tl.fromTo("#sl-cb" + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, t + 0.03);
+    });
+    tl.fromTo("#sl-btnon", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.1);
+    tl.fromTo("#sl-btn", { scale: 1 }, { scale: 0.95, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, 6.5);
+    tl.fromTo("#sl-scrim", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.65);
+    tl.fromTo("#sl-done", { opacity: 0, scale: 0.8, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" }, 6.65);
+    tl.fromTo("#sl-seal", { opacity: 0, scale: 0, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)" }, 6.75);
+    // Out
+    tl.to(["#sl-hd", "#sl-ui"], { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, 7.35);
+    window.__timelines["select"] = tl;
+  </script>
+</template>

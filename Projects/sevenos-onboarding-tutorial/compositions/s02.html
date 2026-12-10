@@ -1,0 +1,98 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #0E1430; }
+#root .card { position: absolute; left: 300px; top: 28px; width: 1400px; height: 912px; border-radius: 26px; overflow: hidden;
+  background: #fff; box-shadow: 0 30px 70px rgba(30,20,60,0.16), 0 6px 18px rgba(30,20,60,0.08), 0 0 0 1px rgba(60,40,120,0.10); }
+#root .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#root .plate { position: absolute; left: 0; top: 0; display: block; }
+#root .hl { position: absolute; border-radius: 18px; border: 7px solid #5B3FB0; opacity: 0;
+  box-shadow: 0 0 0 5000px rgba(28,16,64,0.20), 0 0 30px rgba(108,74,200,0.55); }
+#root .tap { position: absolute; width: 0; height: 0; opacity: 0; }
+#root .tap i { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%;
+  border: 6px solid #fff; background: rgba(108,74,200,0.45); box-shadow: 0 0 0 4px #5B3FB0, 0 8px 24px rgba(30,20,60,0.35); }
+#root .tap b { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; border: 6px solid #5B3FB0; opacity: 0; }
+#root .chip { position: absolute; left: 326px; top: 50px; height: 60px; padding: 0 28px 0 12px; border-radius: 30px; background: #0E1430;
+  color: #fff; display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 800; letter-spacing: 0.05em; opacity: 0;
+  box-shadow: 0 10px 26px rgba(8,15,32,0.30); white-space: nowrap; }
+#root .chip span.n { width: 40px; height: 40px; border-radius: 20px; background: #5B3FB0; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+#root .call { position: absolute; right: 246px; top: 856px; height: 60px; padding: 0 26px; border-radius: 30px; background: #5B3FB0;
+  color: #fff; display: flex; align-items: center; font-size: 28px; font-weight: 800; letter-spacing: 0.05em; opacity: 0; white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(70,40,160,0.35); }
+</style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+<div class="card" id="s02-card">
+<div class="cam" id="s02-dash" style="width:2048px;height:1334px"><img class="clip plate" id="s02-dash-p" src="assets/plates/dash.png" alt="" data-start="0.0" data-duration="3.0" data-track-index="1" width="2048" height="1334" />
+<div class="hl" id="s02-dash-h0" style="left:1203.4px;top:473.8px;width:833.1px;height:329.9px"></div>
+</div>
+<div class="cam" id="s02-drive" style="width:2048px;height:1334px"><video class="clip plate" id="s02-drive-p" src="assets/plates/drive.mp4" muted playsinline data-start="3.0" data-duration="38.46" data-track-index="1" width="2048" height="1334"></video>
+<div class="hl" id="s02-drive-h0" style="left:4.0px;top:244.39999999999998px;width:350.3px;height:90.0px"></div>
+<div class="hl" id="s02-drive-h1" style="left:401.3px;top:653.7px;width:294.9px;height:88.5px"></div>
+<div class="hl" id="s02-drive-h2" style="left:1100.0px;top:532.2px;width:609.7px;height:93.0px"></div>
+<div class="hl" id="s02-drive-h3" style="left:1410.3px;top:946.0px;width:260.4px;height:87.0px"></div>
+<div class="hl" id="s02-drive-h4" style="left:383.3px;top:515.7px;width:327.9px;height:70.5px"></div>
+<div class="hl" id="s02-drive-h5" style="left:364.6px;top:406.3px;width:938.8px;height:91.5px"></div>
+<div class="tap" id="s02-drive-t0" style="left:179.2px;top:289.4px"><b id="s02-drive-t0b"></b><i id="s02-drive-t0i"></i></div>
+<div class="tap" id="s02-drive-t1" style="left:548.7px;top:697.9px"><b id="s02-drive-t1b"></b><i id="s02-drive-t1i"></i></div>
+<div class="tap" id="s02-drive-t2" style="left:1236.9px;top:575.0px"><b id="s02-drive-t2b"></b><i id="s02-drive-t2i"></i></div>
+<div class="tap" id="s02-drive-t3" style="left:1539.7px;top:991.0px"><b id="s02-drive-t3b"></b><i id="s02-drive-t3i"></i></div>
+</div>
+</div>
+<div class="chip" id="s02-chip"><span class="n">2</span>CONNECT GOOGLE DRIVE</div>
+<div class="call" id="s02-c0">DRIVE.FILE · ONLY FILES GALLERY CREATES</div>
+<div class="call" id="s02-c1">STORED IN YOUR OWN GOOGLE DRIVE</div>
+
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s02-dash-h0", {opacity:0, scale:1.06}, {opacity:1, scale:1, duration:0.35, ease:"power2.out"}, 2.3);
+    tl.to("#s02-dash-h0", {opacity:0, duration:0.3, ease:"power1.in"}, 2.7);
+    tl.set("#s02-dash", {x:0, y:0.043, scale:0.68359}, 0);
+    tl.to("#s02-dash", {x:-980.0, y:-286.239, scale:1.16211, duration:0.9, ease:"power2.inOut"}, 2.0);
+    tl.fromTo("#s02-drive-h0", {opacity:0, scale:1.06}, {opacity:1, scale:1, duration:0.35, ease:"power2.out"}, 4.4);
+    tl.to("#s02-drive-h0", {opacity:0, duration:0.3, ease:"power1.in"}, 5.15);
+    tl.fromTo("#s02-drive-h1", {opacity:0, scale:1.06}, {opacity:1, scale:1, duration:0.35, ease:"power2.out"}, 6.05);
+    tl.to("#s02-drive-h1", {opacity:0, duration:0.3, ease:"power1.in"}, 6.7);
+    tl.fromTo("#s02-drive-h2", {opacity:0, scale:1.06}, {opacity:1, scale:1, duration:0.35, ease:"power2.out"}, 15.7);
+    tl.to("#s02-drive-h2", {opacity:0, duration:0.3, ease:"power1.in"}, 26.8);
+    tl.fromTo("#s02-drive-h3", {opacity:0, scale:1.06}, {opacity:1, scale:1, duration:0.35, ease:"power2.out"}, 27.8);
+    tl.to("#s02-drive-h3", {opacity:0, duration:0.3, ease:"power1.in"}, 29.0);
+    tl.fromTo("#s02-drive-h4", {opacity:0, scale:1.06}, {opacity:1, scale:1, duration:0.35, ease:"power2.out"}, 34.0);
+    tl.to("#s02-drive-h4", {opacity:0, duration:0.3, ease:"power1.in"}, 35.65);
+    tl.fromTo("#s02-drive-h5", {opacity:0, scale:1.06}, {opacity:1, scale:1, duration:0.35, ease:"power2.out"}, 36.0);
+    tl.to("#s02-drive-h5", {opacity:0, duration:0.3, ease:"power1.in"}, 41.1);
+    tl.fromTo("#s02-drive-t0", {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.3, ease:"back.out(2)"}, 4.71);
+    tl.fromTo("#s02-drive-t0i", {scale:1}, {scale:0.72, duration:0.12, ease:"power2.in", yoyo:true, repeat:1}, 5.2);
+    tl.fromTo("#s02-drive-t0b", {opacity:0.9, scale:1}, {opacity:0, scale:2.1, duration:0.6, ease:"power2.out"}, 5.26);
+    tl.to("#s02-drive-t0", {opacity:0, duration:0.3}, 5.81);
+    tl.fromTo("#s02-drive-t1", {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.3, ease:"back.out(2)"}, 6.31);
+    tl.fromTo("#s02-drive-t1i", {scale:1}, {scale:0.72, duration:0.12, ease:"power2.in", yoyo:true, repeat:1}, 6.8);
+    tl.fromTo("#s02-drive-t1b", {opacity:0.9, scale:1}, {opacity:0, scale:2.1, duration:0.6, ease:"power2.out"}, 6.86);
+    tl.to("#s02-drive-t1", {opacity:0, duration:0.3}, 7.41);
+    tl.fromTo("#s02-drive-t2", {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.3, ease:"back.out(2)"}, 11.35);
+    tl.fromTo("#s02-drive-t2i", {scale:1}, {scale:0.72, duration:0.12, ease:"power2.in", yoyo:true, repeat:1}, 11.84);
+    tl.fromTo("#s02-drive-t2b", {opacity:0.9, scale:1}, {opacity:0, scale:2.1, duration:0.6, ease:"power2.out"}, 11.9);
+    tl.to("#s02-drive-t2", {opacity:0, duration:0.3}, 12.45);
+    tl.fromTo("#s02-drive-t3", {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.3, ease:"back.out(2)"}, 28.53);
+    tl.fromTo("#s02-drive-t3i", {scale:1}, {scale:0.72, duration:0.12, ease:"power2.in", yoyo:true, repeat:1}, 29.02);
+    tl.fromTo("#s02-drive-t3b", {opacity:0.9, scale:1}, {opacity:0, scale:2.1, duration:0.6, ease:"power2.out"}, 29.08);
+    tl.to("#s02-drive-t3", {opacity:0, duration:0.3}, 29.63);
+    tl.set("#s02-drive", {x:0, y:0.043, scale:0.68359}, 0);
+    tl.to("#s02-drive", {x:0, y:-62.219, scale:1.09375, duration:0.9, ease:"power2.inOut"}, 3.8);
+    tl.to("#s02-drive", {x:-14.892, y:-244.588, scale:1.05957, duration:0.8, ease:"power2.inOut"}, 5.8);
+    tl.to("#s02-drive", {x:0, y:0.043, scale:0.68359, duration:0.35, ease:"power2.out"}, 7.25);
+    tl.to("#s02-drive", {x:-821.916, y:-213.652, scale:1.12793, duration:1.0, ease:"power2.inOut"}, 14.3);
+    tl.to("#s02-drive", {x:-770.0, y:-482.885, scale:1.05957, duration:0.9, ease:"power2.inOut"}, 27.1);
+    tl.to("#s02-drive", {x:0, y:0.043, scale:0.68359, duration:0.3, ease:"power2.out"}, 29.9);
+    tl.to("#s02-drive", {x:-154.523, y:-87.877, scale:0.99121, duration:1.0, ease:"power2.inOut"}, 30.9);
+    tl.fromTo("#s02-card", {opacity:0, scale:0.965, y:18}, {opacity:1, scale:1, y:0, duration:0.45, ease:"power3.out"}, 0);
+    tl.fromTo("#s02-chip", {opacity:0, x:-24}, {opacity:1, x:0, duration:0.4, ease:"power3.out"}, 1.9);
+    tl.to("#s02-chip", {opacity:0, x:-12, duration:0.35, ease:"power1.in"}, 5.5);
+    tl.fromTo("#s02-c0", {opacity:0, y:14}, {opacity:1, y:0, duration:0.4, ease:"power3.out"}, 15.9);
+    tl.to("#s02-c0", {opacity:0, duration:0.3}, 26.8);
+    tl.fromTo("#s02-c1", {opacity:0, y:14}, {opacity:1, y:0, duration:0.4, ease:"power3.out"}, 36.1);
+    tl.to("#s02-c1", {opacity:0, duration:0.3}, 41.1);
+    tl.set({}, {}, 41.46);
+    window.__timelines["s02"] = tl;
+  </script>
+</template>

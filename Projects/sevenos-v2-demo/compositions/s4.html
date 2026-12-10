@@ -1,0 +1,11 @@
+<template>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <video id="v4" class="clip full" src="assets/video/sheet.mp4" data-start="0" data-duration="1.8" data-media-start="0.3" data-track-index="0" muted playsinline></video>
+    <div class="sweep" id="s4-sw"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-sw", { x: -500, rotation: 14 }, { x: 1900, rotation: 14, duration: 0.4, ease: "power2.out" }, 0);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

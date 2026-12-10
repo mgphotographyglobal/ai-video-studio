@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root .lcard { position: absolute; left: 290px; top: 330px; width: 500px; height: 500px; border-radius: 56px; background: #fff; overflow: hidden; box-shadow: 0 40px 110px rgba(0,0,0,0.55), 0 0 90px rgba(34,211,238,0.35); }
+    #root .lcard video { position: absolute; left: 0; top: 0; width: 500px; height: 500px; object-fit: contain; display: block; }
+    #root .pill { position: absolute; left: 120px; top: 900px; width: 840px; height: 140px; border-radius: 70px; background: linear-gradient(90deg, #22D3EE, #2563EB); box-shadow: 0 0 0 4px rgba(255,255,255,0.18), 0 24px 80px rgba(34,211,238,0.5); }
+    #root .url { position: absolute; left: 0; top: 0; width: 840px; height: 140px; text-align: center; color: #fff; font: 900 66px/140px Inter, sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920">
+    <div class="bg-navy"></div><div class="glow"></div>
+    <div class="lcard" id="g-card"><video id="g-logo" class="clip" src="assets/video/logo-ani.mp4" data-start="0" data-duration="4.1" data-track-index="0" muted playsinline></video></div>
+    <div class="pill" id="g-pill"><div class="url">gallery.sevenos.app</div></div>
+    <div class="ln h" id="g-cta" style="top:1090px;height:64px;font-size:44px;line-height:64px;letter-spacing:0.04em;"><span>EXPERIENCE THE LIVE DEMO</span></div>
+    <div class="ln ta" id="g-ta" style="top:1168px;height:70px;font-size:44px;line-height:70px;"><span>இன்றே முயற்சி செய்யுங்கள்!</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#g-card", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.55, ease: "expo.out" }, 0);
+    tl.fromTo("#g-pill", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.45);
+    tl.fromTo("#g-cta span", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.7);
+    tl.fromTo("#g-ta span", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.85);
+    tl.fromTo("#g-pill", { scale: 1 }, { scale: 1.03, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 1.5);
+    window.__timelines["s7"] = tl;
+  </script>
+</template>

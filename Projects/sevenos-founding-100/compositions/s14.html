@@ -1,0 +1,21 @@
+<template>
+  <style>
+    
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
+    <div class="cam" data-layout-ignore><div class="cam-in" id="r0-cam"><div class="lyr" id="r0-bg"><img class="full" src="assets/shots/c13-bg.jpg" alt="" /></div><div class="lyr" id="r0-fg"><img class="full" src="assets/shots/c13-fg.webp" alt="" /></div></div><div class="vig"></div></div><div class="shade-top"></div><div class="ln f-sans" id="r0-k1" style="top:300px;height:83px;font-size:70px;line-height:83px;"><span>NOT JUST A</span></div><div class="ln f-sans" id="r0-k2" style="top:384px;height:109px;font-size:92px;line-height:109px;letter-spacing:-0.03em;"><span><em class="gold-t">SUBSCRIPTION.</em></span></div><div class="ln f-ta" id="r0-t1" style="top:500px;height:60px;font-size:40px;line-height:60px;"><span>இது வெறும் விலைச் சலுகை</span></div><div class="ln f-ta" id="r0-t2" style="top:560px;height:60px;font-size:40px;line-height:60px;"><span>மட்டும் அல்ல…</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (s, t, d = 0.5) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+    const pop = (s, t, d = 0.45) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)" }, t);
+    const fin = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+    const rise = (s, t, d = 0.5) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const out = (s, t, d = 0.25) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    tl.fromTo("#r0-bg", { scale: 1 }, { scale: 1.036, duration: 2.02, ease: "none", transformOrigin: "690px 648px" }, 0);
+    tl.fromTo("#r0-fg", { scale: 1, x: 0 }, { scale: 1.1, x: -14, duration: 2.02, ease: "none", transformOrigin: "690px 648px" }, 0);
+    tl.fromTo("#r0-cam", { scale: 1.06 }, { scale: 1, duration: 0.7, ease: "expo.out", transformOrigin: "690px 648px" }, 0);
+    up("#r0-k1 span", 0.0, 0.4); up("#r0-k2 span", 0.22, 0.45); up("#r0-t1 span", 0.45, 0.45); up("#r0-t2 span", 0.6, 0.45);
+    window.__timelines["s14"] = tl;
+  </script>
+</template>

@@ -1,0 +1,120 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #fff;
+    }
+    #hook-stack {
+      position: absolute;
+      left: 120px;
+      top: 470px;
+      width: 780px;
+    }
+    #hook-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #06b6d4;
+      text-transform: uppercase;
+    }
+    #hook-tag-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #06b6d4;
+      box-shadow: 0 0 18px #06b6d4;
+    }
+    #hook-attn {
+      margin-top: 26px;
+      font-size: 124px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    #hook-photog {
+      margin-top: 14px;
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #06b6d4;
+      white-space: nowrap;
+    }
+    #hook-photog span {
+      display: inline-block;
+    }
+    #hook-bar {
+      margin-top: 34px;
+      width: 300px;
+      height: 12px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+      transform-origin: 0 50%;
+    }
+    #hook-strip {
+      position: absolute;
+      left: 120px;
+      top: 960px;
+      display: flex;
+      gap: 22px;
+    }
+    .hook-tile {
+      width: 230px;
+      height: 230px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid rgba(6, 182, 212, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .hook-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-stack">
+      <div id="hook-tag"><span id="hook-tag-dot"></span>SevenOS Gallery</div>
+      <div id="hook-attn">ATTENTION</div>
+      <div id="hook-photog"><span>P</span><span>H</span><span>O</span><span>T</span><span>O</span><span>G</span><span>R</span><span>A</span><span>P</span><span>H</span><span>E</span><span>R</span><span>S</span></div>
+      <div id="hook-bar"></div>
+    </div>
+    <div id="hook-strip">
+      <div class="hook-tile" id="hook-t1"><img src="assets/images/p1.webp" alt="" /></div>
+      <div class="hook-tile" id="hook-t2"><img src="assets/images/p2.webp" alt="" /></div>
+      <div class="hook-tile" id="hook-t3"><img src="assets/images/p3.webp" alt="" /></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 already shows ATTENTION (the thumbnail); it tightens and lands.
+    tl.fromTo("#hook-attn", { scale: 1.12, transformOrigin: "0% 50%" }, { scale: 1, transformOrigin: "0% 50%", duration: 0.55, ease: "expo.out" }, 0);
+    tl.fromTo("#hook-tag", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }, 0.1);
+    // PHOTOGRAPHERS letter by letter, blur to sharp
+    tl.fromTo(
+      "#hook-photog span",
+      { opacity: 0, y: 40, filter: "blur(10px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out", stagger: 0.035 },
+      0.3,
+    );
+    tl.fromTo("#hook-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 0.85);
+    // Photo strip rises in, staggered
+    tl.fromTo(
+      ".hook-tile",
+      { opacity: 0, y: 120, rotation: -4 },
+      { opacity: 1, y: 0, rotation: 0, duration: 0.6, ease: "expo.out", stagger: 0.09 },
+      1.0,
+    );
+    // Whip exit upward
+    tl.to("#hook-stack", { y: -260, opacity: 0, filter: "blur(14px)", duration: 0.26, ease: "power3.in" }, 2.42);
+    tl.to(".hook-tile", { y: -320, opacity: 0, filter: "blur(14px)", duration: 0.26, ease: "power3.in", stagger: 0.02 }, 2.4);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

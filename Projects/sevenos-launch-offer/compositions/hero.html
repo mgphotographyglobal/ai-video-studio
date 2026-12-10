@@ -1,0 +1,142 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; }
+    .hl { position: absolute; left: 120px; top: 296px; width: 768px; }
+    .hl .a { display: block; font-size: 56px; font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; }
+    .hl .b { display: block; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 72px; line-height: 1.08; color: #06b6d4; text-shadow: 0 0 36px rgba(6, 182, 212, 0.4); }
+    #hr-panel { position: absolute; left: 110px; top: 460px; width: 790px; height: 785px; border-radius: 28px; background: #f9f5f1; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45); }
+    #hr-title { position: absolute; left: 140px; top: 476px; font-family: "Playfair Display", serif; font-size: 40px; color: #2a211c; line-height: 50px; }
+    #hr-stage { position: absolute; left: 640px; top: 478px; width: 232px; height: 48px; border-radius: 999px; background: #ece5f6; color: #5b3aa6; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    #hr-win { position: absolute; left: 126px; top: 540px; width: 758px; height: 262px; overflow: hidden; }
+    #hr-track { position: absolute; left: 0; top: 0; width: 3800px; height: 262px; }
+    .card { position: absolute; top: 0; width: 360px; height: 258px; }
+    .c-head { position: absolute; left: 0; top: 0; width: 360px; height: 40px; display: flex; justify-content: space-between; align-items: center; }
+    .c-name { font-size: 28px; font-weight: 700; color: #2a211c; }
+    .c-cnt { position: relative; width: 130px; height: 36px; }
+    .cnt { position: absolute; right: 0; top: 0; font-size: 28px; font-weight: 700; color: #8a7f76; opacity: 0; white-space: nowrap; }
+    #hr-c0n3, #hr-c1n3 { color: #2f8a57; }
+    #hr-c0n0, #hr-c1n0 { opacity: 1; }
+    .page { position: absolute; left: 0; top: 46px; width: 360px; height: 210px; background: #fff; border: 2px solid #e6ddd3; border-radius: 14px; }
+    .gutter { position: absolute; left: 179px; top: 0; width: 2px; height: 206px; background: linear-gradient(#e6ddd3, #cfc4b8, #e6ddd3); }
+    .slot { position: absolute; border-radius: 8px; background: #f1ebe4; overflow: hidden; }
+    .slot img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; }
+    #hr-ring0, #hr-ring1 { position: absolute; top: 584px; width: 364px; height: 214px; border: 4px solid #5b3aa6; border-radius: 16px; opacity: 0; }
+    #hr-ring0 { left: 124px; }
+    #hr-ring1 { left: 504px; }
+    #hr-chip { position: absolute; left: 132px; top: 812px; height: 46px; padding: 0 20px; border-radius: 999px; border: 2px solid #5b3aa6; color: #5b3aa6; font-size: 28px; font-weight: 700; display: flex; align-items: center; }
+    #hr-ind { position: absolute; left: 520px; top: 812px; width: 360px; height: 46px; text-align: right; font-size: 30px; font-weight: 900; color: #5b3aa6; line-height: 46px; }
+    #hr-sel { position: absolute; left: 520px; top: 812px; width: 360px; height: 46px; }
+    .sc { position: absolute; right: 0; top: 0; line-height: 46px; font-size: 30px; font-weight: 900; color: #5b3aa6; opacity: 0; white-space: nowrap; }
+    #hr-sc0 { opacity: 1; }
+    .tile { position: absolute; width: 182px; height: 118px; border-radius: 12px; overflow: hidden; background: #ddd; }
+    .tile img, .fly img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .t-heart { position: absolute; right: 8px; top: 8px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; }
+    .t-sel { position: absolute; inset: 0; border: 6px solid #5b3aa6; border-radius: 12px; background: rgba(91, 58, 166, 0.18); opacity: 0; }
+    .t-badge { position: absolute; left: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; background: #5b3aa6; color: #fff; font-size: 28px; font-weight: 900; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .fly { position: absolute; width: 182px; height: 118px; border-radius: 10px; overflow: hidden; opacity: 0; box-shadow: 0 20px 40px rgba(42, 33, 28, 0.35); }
+  </style>
+  <div id="root" data-composition-id="hero" data-width="1080" data-height="1920">
+    <div id="hr-h1" class="hl"><span class="a">Even a</span><span class="b">50-sheet album.</span></div>
+    <div id="hr-h2" class="hl"><span class="a">Clients pick photos</span><span class="b">sheet by sheet.</span></div>
+
+    <div id="hr-panel"></div>
+    <div id="hr-ui">
+    <div id="hr-title">Premium Album</div>
+    <div id="hr-stage">Stage 1 of 3</div>
+    <div id="hr-win" data-layout-allow-overflow>
+      <div id="hr-track">
+      <div class="card" id="hr-card0" style="left:0px"><div class="c-head"><span class="c-name">Sheet 1</span><span class="c-cnt"><span class="cnt" id="hr-c0n0">0 / 3</span><span class="cnt" id="hr-c0n1">1 / 3</span><span class="cnt" id="hr-c0n2">2 / 3</span><span class="cnt" id="hr-c0n3">3 / 3 ✓</span></span></div><div class="page"><div class="gutter"></div></div><div class="slot" style="left:8px;top:54px;width:164px;height:194px"><img id="hr-si0" src="assets/images/p1.webp" style="object-position:50% 30%" alt="" /></div><div class="slot" style="left:188px;top:54px;width:164px;height:93px"><img id="hr-si1" src="assets/images/p3.webp" style="object-position:50% 25%" alt="" /></div><div class="slot" style="left:188px;top:155px;width:164px;height:93px"><img id="hr-si2" src="assets/images/p2.webp" style="object-position:50% 40%" alt="" /></div></div>
+      <div class="card" id="hr-card1" style="left:380px"><div class="c-head"><span class="c-name">Sheet 2</span><span class="c-cnt"><span class="cnt" id="hr-c1n0">0 / 3</span><span class="cnt" id="hr-c1n1">1 / 3</span><span class="cnt" id="hr-c1n2">2 / 3</span><span class="cnt" id="hr-c1n3">3 / 3 ✓</span></span></div><div class="page"><div class="gutter"></div></div><div class="slot" style="left:8px;top:54px;width:164px;height:194px"><img id="hr-si3" src="assets/images/p4.webp" style="object-position:50% 50%" alt="" /></div><div class="slot" style="left:188px;top:54px;width:164px;height:93px"><img id="hr-si4" src="assets/images/p6.webp" style="object-position:15% 50%" alt="" /></div><div class="slot" style="left:188px;top:155px;width:164px;height:93px"><img id="hr-si5" src="assets/images/p5.webp" style="object-position:75% 50%" alt="" /></div></div>
+      <div class="card" id="hr-card2" style="left:760px" data-layout-ignore><div class="c-head"><span class="c-name">Sheet 3</span><span class="c-cnt"><span class="cnt" style="opacity:1">0 / 3</span></span></div><div class="page"><div class="gutter"></div></div><div class="slot" style="left:8px;top:54px;width:164px;height:194px"></div><div class="slot" style="left:188px;top:54px;width:164px;height:93px"></div><div class="slot" style="left:188px;top:155px;width:164px;height:93px"></div></div>
+      <div class="card" id="hr-card3" style="left:1140px" data-layout-ignore><div class="c-head"><span class="c-name">Sheet 4</span><span class="c-cnt"><span class="cnt" style="opacity:1">0 / 3</span></span></div><div class="page"><div class="gutter"></div></div><div class="slot" style="left:8px;top:54px;width:164px;height:194px"></div><div class="slot" style="left:188px;top:54px;width:164px;height:93px"></div><div class="slot" style="left:188px;top:155px;width:164px;height:93px"></div></div>
+      <div class="card" id="hr-card4" style="left:1520px" data-layout-ignore><div class="c-head"><span class="c-name">Sheet 5</span><span class="c-cnt"><span class="cnt" style="opacity:1">0 / 3</span></span></div><div class="page"><div class="gutter"></div></div><div class="slot" style="left:8px;top:54px;width:164px;height:194px"></div><div class="slot" style="left:188px;top:54px;width:164px;height:93px"></div><div class="slot" style="left:188px;top:155px;width:164px;height:93px"></div></div>
+      <div class="card" id="hr-card5" style="left:1900px" data-layout-ignore><div class="c-head"><span class="c-name">Sheet 6</span><span class="c-cnt"><span class="cnt" style="opacity:1">0 / 3</span></span></div><div class="page"><div class="gutter"></div></div><div class="slot" style="left:8px;top:54px;width:164px;height:194px"></div><div class="slot" style="left:188px;top:54px;width:164px;height:93px"></div><div class="slot" style="left:188px;top:155px;width:164px;height:93px"></div></div>
+      <div class="card" id="hr-card6" style="left:2280px" data-layout-ignore><div class="c-head"><span class="c-name">Sheet 7</span><span class="c-cnt"><span class="cnt" style="opacity:1">0 / 3</span></span></div><div class="page"><div class="gutter"></div></div><div class="slot" style="left:8px;top:54px;width:164px;height:194px"></div><div class="slot" style="left:188px;top:54px;width:164px;height:93px"></div><div class="slot" style="left:188px;top:155px;width:164px;height:93px"></div></div>
+      <div class="card" id="hr-card7" style="left:2660px" data-layout-ignore><div class="c-head"><span class="c-name">Sheet 48</span><span class="c-cnt"><span class="cnt" style="opacity:1">0 / 3</span></span></div><div class="page"><div class="gutter"></div></div><div class="slot" style="left:8px;top:54px;width:164px;height:194px"></div><div class="slot" style="left:188px;top:54px;width:164px;height:93px"></div><div class="slot" style="left:188px;top:155px;width:164px;height:93px"></div></div>
+      <div class="card" id="hr-card8" style="left:3040px" data-layout-ignore><div class="c-head"><span class="c-name">Sheet 49</span><span class="c-cnt"><span class="cnt" style="opacity:1">0 / 3</span></span></div><div class="page"><div class="gutter"></div></div><div class="slot" style="left:8px;top:54px;width:164px;height:194px"></div><div class="slot" style="left:188px;top:54px;width:164px;height:93px"></div><div class="slot" style="left:188px;top:155px;width:164px;height:93px"></div></div>
+      <div class="card" id="hr-card9" style="left:3420px" data-layout-ignore><div class="c-head"><span class="c-name">Sheet 50</span><span class="c-cnt"><span class="cnt" style="opacity:1">0 / 3</span></span></div><div class="page"><div class="gutter"></div></div><div class="slot" style="left:8px;top:54px;width:164px;height:194px"></div><div class="slot" style="left:188px;top:54px;width:164px;height:93px"></div><div class="slot" style="left:188px;top:155px;width:164px;height:93px"></div></div>
+      </div>
+    </div>
+    <div id="hr-ring0"></div>
+    <div id="hr-ring1"></div>
+    <div id="hr-chip">All photos</div>
+    <div id="hr-ind">Sheet 1 of 50</div>
+    <div id="hr-sel"><span class="sc" id="hr-sc0">0 selected</span><span class="sc" id="hr-sc1">1 selected</span><span class="sc" id="hr-sc2">2 selected</span><span class="sc" id="hr-sc3">3 selected</span><span class="sc" id="hr-sc4">4 selected</span><span class="sc" id="hr-sc5">5 selected</span><span class="sc" id="hr-sc6">6 selected</span></div>
+    <div class="tile" id="hr-t0" style="left:126px;top:868px"><img src="assets/images/p1.webp" style="object-position:50% 30%" alt="" /><div class="t-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="t-sel" id="hr-ts0"></div><div class="t-badge" id="hr-tb0">1</div></div>
+    <div class="tile" id="hr-t1" style="left:318px;top:868px"><img src="assets/images/p6.webp" style="object-position:50% 50%" alt="" /><div class="t-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="t-sel" id="hr-ts1"></div></div>
+    <div class="tile" id="hr-t2" style="left:510px;top:868px"><img src="assets/images/p3.webp" style="object-position:50% 25%" alt="" /><div class="t-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="t-sel" id="hr-ts2"></div><div class="t-badge" id="hr-tb2">2</div></div>
+    <div class="tile" id="hr-t3" style="left:702px;top:868px"><img src="assets/images/p4.webp" style="object-position:50% 50%" alt="" /><div class="t-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="t-sel" id="hr-ts3"></div><div class="t-badge" id="hr-tb3">4</div></div>
+    <div class="tile" id="hr-t4" style="left:126px;top:996px"><img src="assets/images/p5.webp" style="object-position:30% 50%" alt="" /><div class="t-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="t-sel" id="hr-ts4"></div></div>
+    <div class="tile" id="hr-t5" style="left:318px;top:996px"><img src="assets/images/p2.webp" style="object-position:50% 40%" alt="" /><div class="t-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="t-sel" id="hr-ts5"></div><div class="t-badge" id="hr-tb5">3</div></div>
+    <div class="tile" id="hr-t6" style="left:510px;top:996px"><img src="assets/images/p1.webp" style="object-position:85% 60%" alt="" /><div class="t-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="t-sel" id="hr-ts6"></div></div>
+    <div class="tile" id="hr-t7" style="left:702px;top:996px"><img src="assets/images/p3.webp" style="object-position:50% 75%" alt="" /><div class="t-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="t-sel" id="hr-ts7"></div></div>
+    <div class="tile" id="hr-t8" style="left:126px;top:1124px"><img src="assets/images/p6.webp" style="object-position:15% 50%" alt="" /><div class="t-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="t-sel" id="hr-ts8"></div><div class="t-badge" id="hr-tb8">5</div></div>
+    <div class="tile" id="hr-t9" style="left:318px;top:1124px"><img src="assets/images/p4.webp" style="object-position:30% 25%" alt="" /><div class="t-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="t-sel" id="hr-ts9"></div></div>
+    <div class="tile" id="hr-t10" style="left:510px;top:1124px"><img src="assets/images/p5.webp" style="object-position:75% 50%" alt="" /><div class="t-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="t-sel" id="hr-ts10"></div><div class="t-badge" id="hr-tb10">6</div></div>
+    <div class="tile" id="hr-t11" style="left:702px;top:1124px"><img src="assets/images/p2.webp" style="object-position:25% 65%" alt="" /><div class="t-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B3AA6" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="t-sel" id="hr-ts11"></div></div>
+    <div class="fly" id="hr-f0" style="left:126px;top:868px"><img src="assets/images/p1.webp" style="object-position:50% 30%" alt="" /></div>
+    <div class="fly" id="hr-f1" style="left:510px;top:868px"><img src="assets/images/p3.webp" style="object-position:50% 25%" alt="" /></div>
+    <div class="fly" id="hr-f2" style="left:318px;top:996px"><img src="assets/images/p2.webp" style="object-position:50% 40%" alt="" /></div>
+    <div class="fly" id="hr-f3" style="left:702px;top:868px"><img src="assets/images/p4.webp" style="object-position:50% 50%" alt="" /></div>
+    <div class="fly" id="hr-f4" style="left:126px;top:1124px"><img src="assets/images/p6.webp" style="object-position:15% 50%" alt="" /></div>
+    <div class="fly" id="hr-f5" style="left:510px;top:1124px"><img src="assets/images/p5.webp" style="object-position:75% 50%" alt="" /></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const $ = (s) => document.querySelector(s);
+
+    // Headline 1: "Even a 50-sheet album" (9.16)
+    tl.fromTo("#hr-h1 .a", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 0.0);
+    tl.fromTo("#hr-h1 .b", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0.12);
+    // The app builds inside the panel the logo card became
+    tl.fromTo("#hr-ui", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.0);
+    tl.fromTo(".tile", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.025 }, 0.05);
+
+    // 50 sheets: the spread strip races to Sheet 50 and whips back
+    const ind = { n: 1 };
+    const setInd = () => { $("#hr-ind").textContent = "Sheet " + Math.round(ind.n) + " of 50"; };
+    tl.fromTo("#hr-track", { x: 0 }, { x: -3040, duration: 1.2, ease: "power3.inOut" }, 0.25);
+    tl.fromTo(ind, { n: 1 }, { n: 50, duration: 1.2, ease: "power3.inOut", onUpdate: setInd }, 0.25);
+    tl.fromTo("#hr-track", { filter: "blur(0px)" }, { filter: "blur(6px)", duration: 0.6, ease: "power2.in", yoyo: true, repeat: 1 }, 0.25);
+    tl.to("#hr-track", { x: 0, duration: 0.5, ease: "power3.inOut" }, 1.62);
+    tl.to(ind, { n: 1, duration: 0.5, ease: "power3.inOut", onUpdate: setInd }, 1.62);
+    tl.to("#hr-ind", { opacity: 0, duration: 0.15 }, 2.3);
+
+    // Headline 2: "clients select photos for each sheet" (11.62)
+    tl.to("#hr-h1", { opacity: 0, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 2.32);
+    tl.fromTo("#hr-h2 .a", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 2.47);
+    tl.fromTo("#hr-h2 .b", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 2.55);
+    tl.fromTo("#hr-sel", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.4);
+
+    // Each tap: tile is selected, the photo flies into its sheet, counters update
+    const FL = [[2.6, 0, 0, 0, 8, -274, 0.9011, 1.6441], [3.05, 2, 0, 1, -196, -274, 0.9011, 0.7881], [3.5, 5, 0, 2, -4, -301, 0.9011, 0.7881], [3.95, 3, 1, 3, -188, -274, 0.9011, 1.6441], [4.4, 8, 1, 4, 568, -530, 0.9011, 0.7881], [4.85, 10, 1, 5, 184, -429, 0.9011, 0.7881]];
+    let prevSheet = -1;
+    FL.forEach(([t, tile, card, k, dx, dy, sx, sy]) => {
+      tl.fromTo("#hr-t" + tile, { scale: 1 }, { scale: 0.92, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 1 }, t);
+      tl.fromTo("#hr-ts" + tile, { opacity: 0 }, { opacity: 1, duration: 0.1 }, t);
+      tl.fromTo("#hr-tb" + tile, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, t + 0.02);
+      tl.fromTo("#hr-f" + k, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t + 0.05);
+      tl.fromTo("#hr-f" + k, { x: 0, y: 0, scaleX: 1, scaleY: 1 },
+        { x: dx, y: dy, scaleX: sx, scaleY: sy, duration: 0.5, ease: "power3.inOut", transformOrigin: "0% 0%" }, t + 0.05);
+      tl.fromTo("#hr-f" + k, { rotation: 0 }, { rotation: -6, duration: 0.25, ease: "sine.out", yoyo: true, repeat: 1 }, t + 0.05);
+      tl.fromTo("#hr-si" + k, { opacity: 0 }, { opacity: 1, duration: 0.08 }, t + 0.53);
+      tl.to("#hr-f" + k, { opacity: 0, duration: 0.08 }, t + 0.55);
+      if (card !== prevSheet) {
+        tl.fromTo("#hr-ring" + card, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t);
+        if (prevSheet >= 0) tl.to("#hr-ring" + prevSheet, { opacity: 0, duration: 0.2 }, t);
+        prevSheet = card;
+      }
+      const v = (k % 3) + 1;
+      tl.set("#hr-c" + card + "n" + (v - 1), { opacity: 0 }, t + 0.55);
+      tl.fromTo("#hr-c" + card + "n" + v, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(3)" }, t + 0.55);
+      tl.set("#hr-sc" + k, { opacity: 0 }, t + 0.55);
+      tl.fromTo("#hr-sc" + (k + 1), { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)", transformOrigin: "100% 50%" }, t + 0.55);
+    });
+    tl.to("#hr-ring1", { opacity: 0, duration: 0.3 }, 5.6);
+
+    // Out: content blurs away on the same stage; the panel stays for the next scene
+    tl.to(["#hr-ui", "#hr-h2"], { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in" }, 6.13);
+    window.__timelines["hero"] = tl;
+  </script>
+</template>

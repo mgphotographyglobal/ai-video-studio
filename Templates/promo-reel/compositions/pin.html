@@ -1,0 +1,143 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #fff;
+    }
+    #pin-world {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 47% 42%, #12306e 0%, #0b1a3a 45%, #080f20 100%);
+    }
+    #pin-head {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 780px;
+      text-align: center;
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+    #pin-head .accent {
+      color: #06b6d4;
+    }
+    #pin-lock {
+      position: absolute;
+      left: 380px;
+      top: 560px;
+      width: 260px;
+      height: 320px;
+    }
+    #pin-shackle {
+      position: absolute;
+      left: 50px;
+      top: 0;
+      width: 160px;
+      height: 170px;
+      transform-origin: 140px 170px;
+    }
+    #pin-body {
+      position: absolute;
+      left: 0;
+      top: 130px;
+      width: 260px;
+      height: 190px;
+      border-radius: 36px;
+      background: linear-gradient(160deg, #2563eb 0%, #06b6d4 100%);
+      box-shadow: 0 30px 80px rgba(6, 182, 212, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #pin-keyhole {
+      width: 40px;
+      height: 70px;
+      border-radius: 20px;
+      background: #080f20;
+    }
+    #pin-dots {
+      position: absolute;
+      left: 120px;
+      top: 950px;
+      width: 780px;
+      display: flex;
+      justify-content: center;
+      gap: 34px;
+    }
+    .pin-dot {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.5);
+    }
+    .pin-fill {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: #06b6d4;
+      box-shadow: 0 0 20px #06b6d4;
+    }
+    #pin-chip {
+      position: absolute;
+      left: 255px;
+      top: 1080px;
+      width: 510px;
+      height: 84px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 32px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+  </style>
+  <div id="root" data-composition-id="pin" data-width="1080" data-height="1920">
+    <div id="pin-iris" style="position: absolute; inset: 0" data-layout-allow-overflow>
+      <div id="pin-world"></div>
+      <div id="pin-head"><span class="accent">PIN-protected</span><br />galleries.</div>
+      <div id="pin-lock">
+        <svg id="pin-shackle" viewBox="0 0 160 170" fill="none">
+          <path d="M20 170 V80 a60 60 0 0 1 120 0 V170" stroke="#e2e8f0" stroke-width="28" stroke-linecap="round" />
+        </svg>
+        <div id="pin-body"><div id="pin-keyhole"></div></div>
+      </div>
+      <div id="pin-dots">
+        <div class="pin-dot"><div class="pin-fill" id="pin-f1"></div></div>
+        <div class="pin-dot"><div class="pin-fill" id="pin-f2"></div></div>
+        <div class="pin-dot"><div class="pin-fill" id="pin-f3"></div></div>
+        <div class="pin-dot"><div class="pin-fill" id="pin-f4"></div></div>
+      </div>
+      <div id="pin-chip">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5" /></svg>
+        Private client access
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Iris opens from the centre onto the PIN world
+    tl.fromTo("#pin-iris", { clipPath: "circle(0% at 50% 45%)" }, { clipPath: "circle(120% at 50% 45%)", duration: 0.42, ease: "power3.out" }, 0);
+    // Whole headline blurs in
+    tl.fromTo("#pin-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.18);
+    tl.fromTo("#pin-lock", { opacity: 0, scale: 0.7, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.3);
+    tl.fromTo(".pin-dot", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out", stagger: 0.05 }, 0.45);
+    // PIN entered digit by digit
+    ["#pin-f1", "#pin-f2", "#pin-f3", "#pin-f4"].forEach((sel, i) => {
+      tl.fromTo(sel, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2.2)" }, 0.6 + i * 0.12);
+    });
+    // Unlock: shackle lifts and swings open
+    tl.fromTo("#pin-shackle", { y: 0, rotation: 0 }, { y: -34, rotation: 28, duration: 0.4, ease: "back.out(1.6)" }, 1.08);
+    tl.fromTo("#pin-chip", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "expo.out" }, 1.12);
+    // Exit
+    tl.to("#pin-iris", { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 2.31);
+    window.__timelines["pin"] = tl;
+  </script>
+</template>

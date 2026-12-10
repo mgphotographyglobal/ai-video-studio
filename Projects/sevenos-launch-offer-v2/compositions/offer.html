@@ -1,0 +1,120 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
+    #of-brand { position: absolute; left: 120px; top: 520px; width: 768px; text-align: center; font-size: 40px; font-weight: 800; letter-spacing: 0.04em; line-height: 50px; color: #bcd3ea; }
+    #of-old { position: absolute; left: 90px; top: 590px; width: 900px; height: 360px; }
+    #of-599 { position: absolute; left: 0; top: 0; width: 900px; text-align: center; font-size: 240px; font-weight: 900; letter-spacing: -0.06em; line-height: 280px; white-space: nowrap; }
+    #of-599 small { display: block; font-size: 64px; line-height: 76px; letter-spacing: 0; font-weight: 800; color: #bcd3ea; }
+    #of-strike { position: absolute; left: 140px; top: 136px; width: 620px; height: 18px; border-radius: 9px; background: #f43f5e; box-shadow: 0 0 30px rgba(244, 63, 94, 0.7); transform-origin: 0% 50%; }
+    #of-reg { position: absolute; left: 340px; top: 990px; width: 400px; height: 64px; border-radius: 999px; border: 2px solid rgba(188, 211, 234, 0.5); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; letter-spacing: 0.12em; color: #bcd3ea; }
+    #of-rib { position: absolute; left: 220px; top: 446px; width: 640px; height: 84px; border-radius: 999px; background: linear-gradient(90deg, #06b6d4, #2563eb); box-shadow: 0 20px 60px rgba(6, 182, 212, 0.5); display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 900; letter-spacing: 0.18em; }
+    #of-first { position: absolute; left: 120px; top: 548px; width: 768px; text-align: center; font-size: 76px; font-weight: 900; letter-spacing: -0.03em; line-height: 86px; }
+    #of-just { position: absolute; left: 120px; top: 636px; width: 768px; text-align: center; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 64px; line-height: 76px; color: #67e8f9; }
+    #of-100 { position: absolute; left: 60px; top: 670px; width: 960px; text-align: center; font-size: 300px; font-weight: 900; letter-spacing: -0.06em; line-height: 320px; background: linear-gradient(180deg, #ffffff 20%, #67e8f9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 40px rgba(6, 182, 212, 0.55)); }
+    .of-ring { position: absolute; left: 240px; top: 530px; width: 600px; height: 600px; border-radius: 50%; border: 6px solid rgba(103, 232, 249, 0.8); opacity: 0; }
+    #of-rib, #of-first, #of-just, #of-100, #of-cond { opacity: 0; }
+    #of-stage { position: absolute; left: 0; top: 1270px; width: 1080px; height: 650px; perspective: 1300px; }
+    #of-glow { position: absolute; left: 90px; top: 1330px; width: 900px; height: 520px; border-radius: 50%; background: radial-gradient(ellipse, rgba(6, 182, 212, 0.55), rgba(37, 99, 235, 0.15) 45%, rgba(6, 182, 212, 0) 70%); }
+    #of-beam { position: absolute; left: 290px; top: 640px; width: 500px; height: 860px; background: linear-gradient(0deg, rgba(103, 232, 249, 0.35), rgba(103, 232, 249, 0) 85%); clip-path: polygon(0% 0%, 100% 0%, 78% 100%, 22% 100%); opacity: 0; }
+    #of-alb { position: absolute; left: 110px; top: 70px; width: 860px; height: 430px; transform-style: preserve-3d; }
+    .of-pg { position: absolute; top: 0; width: 430px; height: 430px; overflow: hidden; box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.5), 0 30px 80px rgba(0, 0, 0, 0.6); }
+    .of-pg img { position: absolute; left: 24px; top: 24px; width: 382px; height: 382px; object-fit: cover; }
+    #of-pl { left: 0; border-radius: 14px 0 0 14px; background: linear-gradient(270deg, #e7e0d8, #fffdfa 22%); }
+    #of-pr { left: 430px; border-radius: 0 14px 14px 0; background: linear-gradient(90deg, #e7e0d8, #fffdfa 22%); }
+    #of-fold { position: absolute; left: 390px; top: 0; width: 80px; height: 430px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(60,40,30,0.3) 50%, rgba(0,0,0,0)); }
+    .of-p { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #67e8f9; opacity: 0; }
+    #of-cond { position: absolute; left: 120px; top: 1000px; width: 768px; height: 240px; border-radius: 28px; background: rgba(8, 15, 32, 0.72); border: 2px solid rgba(103, 232, 249, 0.45); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+    .of-row { position: absolute; left: 36px; height: 60px; display: flex; align-items: center; gap: 20px; font-size: 38px; font-weight: 800; line-height: 46px; white-space: nowrap; }
+    .of-ck { width: 46px; height: 46px; border-radius: 50%; background: #06b6d4; display: flex; align-items: center; justify-content: center; flex: none; }
+    #of-row2 { color: #bcd3ea; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="offer" data-width="1080" data-height="1920">
+    <div id="of-glow" data-layout-ignore></div>
+    <div id="of-beam" data-layout-ignore></div>
+    <div id="of-stage" data-layout-ignore>
+      <div id="of-alb">
+        <div class="of-pg" id="of-pl"><img src="assets/images/p1.webp" style="object-position: 50% 30%" alt="" /></div>
+        <div class="of-pg" id="of-pr"><img src="assets/images/p5.webp" alt="" /></div>
+        <div id="of-fold"></div>
+      </div>
+    </div>
+    <div id="of-brand">SevenOS Gallery</div>
+    <div id="of-old"><div id="of-599">₹599<small>/month</small></div><div id="of-strike"></div></div>
+    <div id="of-reg">REGULAR PRICE</div>
+
+    <div id="of-rib">LAUNCH OFFER</div>
+    <div id="of-first">First month</div>
+    <div id="of-just">just</div>
+    <div class="of-ring" id="of-ring1" data-layout-ignore></div>
+    <div class="of-ring" id="of-ring2" data-layout-ignore></div>
+    <div id="of-parts" data-layout-ignore></div>
+    <div id="of-100">₹100</div>
+
+    <div id="of-cond">
+      <div class="of-row" id="of-row0" style="top: 18px"><div class="of-ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>First month only</div>
+      <div class="of-row" id="of-row1" style="top: 90px"><div class="of-ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>First 100 photographers only</div>
+      <div class="of-row" id="of-row2" style="top: 162px"><div class="of-ck" style="background: #2563eb"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>₹599/month thereafter</div>
+    </div>
+  </div>
+  <script>
+    // Deterministic particle burst for the ₹100 reveal
+    const parts = document.getElementById("of-parts");
+    const P = 22;
+    for (let i = 0; i < P; i++) {
+      const d = document.createElement("div");
+      d.className = "of-p";
+      d.id = "of-p" + i;
+      d.style.left = "533px";
+      d.style.top = "823px";
+      parts.appendChild(d);
+    }
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#of-strike", { scaleX: 0 }, 0);
+
+    // The product sits on a lit stage under the price for the whole offer
+    tl.fromTo("#of-alb", { opacity: 0, y: 320, rotationX: 72, rotationZ: 0 }, { opacity: 1, y: 0, rotationX: 56, rotationZ: -3, duration: 0.9, ease: "power3.out" }, 0.2);
+    tl.fromTo("#of-alb", { rotationY: -8 }, { rotationY: 8, duration: 8.8, ease: "sine.inOut" }, 0.2);
+    tl.fromTo("#of-glow", { opacity: 0, scale: 0.7 }, { opacity: 0.6, scale: 1, duration: 0.9, ease: "power2.out" }, 0.3);
+    tl.to("#of-glow", { opacity: 1, scale: 1.15, duration: 0.3, ease: "power2.out" }, 6.12);
+    tl.fromTo("#of-beam", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 6.1);
+    tl.to("#of-beam", { opacity: 0.45, duration: 1.2, ease: "power2.inOut" }, 6.5);
+    // 33.04 "worth ₹599 a month, SevenOS Gallery"
+    tl.fromTo("#of-brand", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.1);
+    tl.fromTo("#of-old", { opacity: 0, scale: 1.6, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.6);
+    tl.fromTo("#of-reg", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.95);
+    tl.fromTo("#of-old", { y: 0 }, { y: -20, duration: 2.6, ease: "sine.inOut", immediateRender: false }, 1.1);
+
+    // 36.5 strike; the old price steps back to the top
+    tl.to("#of-strike", { scaleX: 1, duration: 0.25, ease: "power3.out" }, 3.46);
+    tl.to(["#of-brand", "#of-reg"], { opacity: 0, duration: 0.2 }, 3.5);
+    tl.to("#of-old", { scale: 0.36, y: -405, opacity: 0.85, duration: 0.45, ease: "power3.inOut" }, 3.71);
+
+    // 36.98 LAUNCH OFFER → 37.64 "First month" → 38.58 "just"
+    tl.fromTo("#of-rib", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.35, ease: "back.out(2)" }, 3.94);
+    tl.fromTo("#of-first", { opacity: 0, y: 50, rotationX: -70, transformPerspective: 700 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.4, ease: "expo.out" }, 4.6);
+    tl.fromTo("#of-just", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 5.54);
+
+    // 39.16 ₹100 — the hero number
+    tl.to("#of-just", { opacity: 0, duration: 0.12 }, 6.06);
+    tl.fromTo("#of-100", { opacity: 0, scale: 2.4, filter: "blur(20px) drop-shadow(0 0 40px rgba(6,182,212,0.55))" }, { opacity: 1, scale: 1, filter: "blur(0px) drop-shadow(0 0 40px rgba(6,182,212,0.55))", duration: 0.45, ease: "expo.out" }, 6.1);
+    tl.fromTo("#of-ring1", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.5, duration: 0.8, ease: "power2.out", immediateRender: false }, 6.14);
+    tl.fromTo("#of-ring2", { opacity: 0.7, scale: 0.3 }, { opacity: 0, scale: 1.9, duration: 1.0, ease: "power2.out", immediateRender: false }, 6.24);
+    for (let i = 0; i < P; i++) {
+      const a = (i / P) * Math.PI * 2;
+      const r = 380 + (i % 4) * 60;
+      tl.fromTo("#of-p" + i, { opacity: 1, x: 0, y: 0, scale: 1 }, { opacity: 0, x: Math.cos(a) * r, y: Math.sin(a) * r * 0.8, scale: 0.4, duration: 0.9, ease: "power3.out", immediateRender: false }, 6.14);
+    }
+    tl.fromTo("#of-100", { y: 0 }, { y: -10, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 6.6);
+
+    // Conditions — on screen from 39.8 and held to 42.2
+    tl.fromTo("#of-cond", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 6.6);
+    [6.76, 7.36, 7.96].forEach((t, i) => {
+      tl.fromTo("#of-row" + i, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, t);
+      tl.fromTo("#of-row" + i + " .of-ck", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, t + 0.05);
+    });
+
+    // Out
+    tl.to(["#of-old", "#of-rib", "#of-first", "#of-100", "#of-cond", "#of-stage", "#of-glow", "#of-beam"], { opacity: 0, y: -60, filter: "blur(10px)", duration: 0.18, ease: "power2.in" }, 9.18);
+    window.__timelines["offer"] = tl;
+  </script>
+</template>

@@ -1,0 +1,23 @@
+{
+  "$note": "Promotional offers. Only entries with status 'approved' may appear in a video, and only inside their valid window. Templates must read from here at build time; never hard-code prices. Re-confirm with the owner before reusing any offer in a new video.",
+  "offers": [
+    {
+      "id": "founding-100-studios",
+      "status": "approved",
+      "approved_by": "owner (Founding 100 Studios commercial brief)",
+      "approved_on": "2026-12-04",
+      "valid_until": null,
+      "reconfirm_before_reuse": true,
+      "audience": "First 100 eligible photography studios; first subscription only",
+      "disclosure": "Exclusive to the first 100 eligible photography studios. First subscription only.",
+      "plans": [
+        { "plan": "Monthly",     "regular_inr": 599,  "offer_inr": 100 },
+        { "plan": "Quarterly",   "regular_inr": 1500, "offer_inr": 500 },
+        { "plan": "Half-Yearly", "regular_inr": 2850, "offer_inr": 1000 },
+        { "plan": "Yearly",      "regular_inr": 5400, "offer_inr": 1500 }
+      ],
+      "benefits": ["Lifetime Founding Studio recognition", "Exclusive future renewal benefits", "Upcoming SevenOS Business OS — free starter pack (coming soon)"],
+      "cta": { "en": "JOIN NOW", "ta": "இன்றே இணையுங்கள்!", "url": "https://sevenos.app" }
+    }
+  ]
+}

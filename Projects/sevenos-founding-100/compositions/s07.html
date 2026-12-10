@@ -1,0 +1,50 @@
+<template>
+  <style>
+    .ftg { position: absolute; left: 0; top: 560px; width: 1080px; height: 1360px; overflow: hidden; }
+    .ftg video { position: absolute; left: 0; width: 1080px; height: 1920px; }
+    .ftg-hero { box-shadow: inset 0 0 0 4px rgba(34,211,238,0.9); }
+    .fade-top { position: absolute; left: 0; top: 520px; width: 1080px; height: 80px; background: linear-gradient(180deg, #08182D, rgba(8,24,45,0)); }
+    #f7-book { position: absolute; left: 90px; top: 700px; width: 900px; height: 600px; perspective: 2200px; }
+    .bk-page, .bk-face { position: absolute; top: 0; width: 450px; height: 600px; overflow: hidden; background: #fff; border: 10px solid #fff; }
+    .bk-page img, .bk-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bk-l { left: 0; border-radius: 10px 0 0 10px; } .bk-r { left: 450px; border-radius: 0 10px 10px 0; }
+    .bk-flip { position: absolute; left: 450px; top: 0; width: 450px; height: 600px; transform-style: preserve-3d; }
+    .bk-face { left: 0; backface-visibility: hidden; } .bk-back { transform: rotateY(180deg); }
+    .bk-spine { position: absolute; left: 440px; top: 0; width: 20px; height: 600px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,0.35), rgba(0,0,0,0)); }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+    <div class="bg-navy"></div><div class="glow-c"></div>
+    <div class="ftg" id="f7-w1" data-layout-ignore><video id="f7-v1" class="clip" data-start="0" data-duration="1.0" muted playsinline src="assets/video/share.mp4" style="top:-400px"></video></div>
+    <div class="ftg ftg-hero" id="f7-w2" data-layout-ignore><video id="f7-v2" class="clip" data-start="1.0" data-duration="1.8" muted playsinline src="assets/video/sheet.mp4" style="top:-470px"></video></div>
+    <div id="f7-book" data-layout-ignore><div class="bk-page bk-l"><img src="assets/images/p2.webp" alt="" /></div><div class="bk-page bk-r"><img src="assets/images/p4.webp" alt="" /></div><div class="bk-flip" id="f7-flip"><div class="bk-face"><img src="assets/images/p1.webp" alt="" /></div><div class="bk-face bk-back"><img src="assets/images/p6.webp" alt="" /></div></div><div class="bk-spine"></div></div>
+    <div class="fade-top"></div>
+    <div class="ln f-sans" id="f7-k0" style="top:300px;height:35px;font-size:30px;line-height:35px;letter-spacing:0.3em;color:#22D3EE;"><span>SEVENOS GALLERY</span></div>
+    <div class="ln f-sans" id="f7-a" style="top:356px;height:97px;font-size:82px;line-height:97px;"><span>PHOTO SHARING</span></div>
+    <div class="ln f-sans" id="f7-b1" style="top:350px;height:99px;font-size:84px;line-height:99px;letter-spacing:-0.03em;"><span><em class="cyan-t">SHEET-BY-SHEET</em></span></div>
+    <div class="ln f-sans" id="f7-b2" style="top:456px;height:57px;font-size:48px;line-height:57px;"><span>ALBUM PHOTO SELECTION</span></div>
+    <div class="ln f-sans" id="f7-c" style="top:356px;height:92px;font-size:78px;line-height:92px;letter-spacing:-0.03em;"><span>DIGITAL FLIPBOOK</span></div>
+    <div class="flash" id="f7-fl"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (s, t, d = 0.5) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+    const pop = (s, t, d = 0.45) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)" }, t);
+    const fin = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+    const rise = (s, t, d = 0.5) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const out = (s, t, d = 0.25) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    tl.fromTo("#f7-fl", { opacity: 0.9 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0);
+    up("#f7-k0 span", 0.0, 0.4); up("#f7-a span", 0.0, 0.4);
+    tl.fromTo("#f7-w1", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0);
+    out("#f7-a", 0.95, 0.12); tl.set("#f7-w1", { opacity: 0 }, 1.0);
+    // 16.38 Sheet by Sheet Album Photo Selection — the hero feature: bigger label, cyan frame, gentle push
+    up("#f7-b1 span", 1.0, 0.4); up("#f7-b2 span", 1.22, 0.4);
+    tl.fromTo("#f7-w2", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 1.0);
+    tl.fromTo("#f7-w2", { scale: 1 }, { scale: 1.04, duration: 1.4, ease: "none", immediateRender: false }, 1.4);
+    out("#f7-b1", 2.75, 0.12); out("#f7-b2", 2.75, 0.12); tl.set("#f7-w2", { opacity: 0 }, 2.8);
+    // 18.18 Digital Flipbook (illustration only: no Flipbook screen recording was supplied)
+    up("#f7-c span", 2.8, 0.4);
+    tl.fromTo("#f7-book", { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.8);
+    tl.fromTo("#f7-flip", { rotationY: 0 }, { rotationY: -180, duration: 0.75, ease: "power2.inOut", transformOrigin: "0px 300px" }, 3.05);
+    window.__timelines["s07"] = tl;
+  </script>
+</template>

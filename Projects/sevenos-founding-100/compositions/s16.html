@@ -1,0 +1,24 @@
+<template>
+  <style>
+    .join { position: absolute; left: 270px; top: 980px; width: 468px; height: 116px; border-radius: 58px; background: linear-gradient(180deg, #F7E7A9, #D4AF37); color: #08182D; font: 900 56px/116px Inter, sans-serif; text-align: center; letter-spacing: 0.06em; box-shadow: 0 0 60px rgba(212,175,55,0.6); }
+    .urls { position: absolute; left: 120px; top: 1180px; width: 768px; text-align: center; color: #fff; font: 800 44px/56px Inter, sans-serif; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+    <div class="cam" data-layout-ignore><div class="cam-in" id="r2-cam"><div class="lyr" id="r2-bg"><img class="full" src="assets/shots/c15-bg.jpg" alt="" /></div><div class="lyr" id="r2-fg"><img class="full" src="assets/shots/c15-fg.webp" alt="" /></div></div><div class="vig"></div></div><div class="shade-top"></div><div class="shade-low"></div><div class="ln f-sans" id="r2-a" style="top:300px;height:85px;font-size:72px;line-height:85px;"><span>BE ONE OF</span></div><div class="ln f-sans" id="r2-b" style="top:386px;height:99px;font-size:84px;line-height:99px;"><span>THE FIRST <em class="goldgrad">100.</em></span></div><div class="ln f-ta" id="r2-t" style="top:490px;height:60px;font-size:40px;line-height:60px;"><span>முதல் 100 Studios-ல்</span></div><div class="ln f-ta" id="r2-t3" style="top:550px;height:60px;font-size:40px;line-height:60px;"><span>நீங்களும் ஒருவராகுங்கள்.</span></div><div class="join" id="r2-j">JOIN NOW</div><div class="ln f-ta gold-t" id="r2-t2" style="top:1112px;height:60px;font-size:40px;line-height:60px;"><span>இன்றே இணையுங்கள்!</span></div><div class="urls" id="r2-u">www.sevenos.app</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (s, t, d = 0.5) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+    const pop = (s, t, d = 0.45) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)" }, t);
+    const fin = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+    const rise = (s, t, d = 0.5) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const out = (s, t, d = 0.25) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    tl.fromTo("#r2-bg", { scale: 1 }, { scale: 1.036, duration: 3.86, ease: "none", transformOrigin: "493px 552px" }, 0);
+    tl.fromTo("#r2-fg", { scale: 1, x: 0 }, { scale: 1.1, x: -14, duration: 3.86, ease: "none", transformOrigin: "493px 552px" }, 0);
+    tl.fromTo("#r2-cam", { scale: 1.06 }, { scale: 1, duration: 0.7, ease: "expo.out", transformOrigin: "493px 552px" }, 0);
+    up("#r2-a span", 0.36, 0.45); up("#r2-b span", 0.62, 0.45); up("#r2-t span", 1.36, 0.45); up("#r2-t3 span", 1.5, 0.45);
+    pop("#r2-j", 2.68, 0.45); up("#r2-t2 span", 2.9, 0.45); rise("#r2-u", 3.1, 0.4);
+    tl.fromTo("#r2-j", { scale: 1 }, { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 3.2);
+    window.__timelines["s16"] = tl;
+  </script>
+</template>

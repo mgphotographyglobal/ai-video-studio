@@ -1,0 +1,24 @@
+<template>
+  <style>
+    
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div class="cam" data-layout-ignore><div class="cam-in" id="b0-cam"><div class="lyr" id="b0-bg"><img class="full" src="assets/shots/c09-bg.jpg" alt="" /></div><div class="lyr" id="b0-fg"><img class="full" src="assets/shots/c09-fg.webp" alt="" /></div></div><div class="vig"></div></div><div class="goldlight" style="opacity:1"></div><div class="shade-top"></div><div class="shade-low"></div><div class="ln f-sans" id="b0-t1" style="top:300px;height:47px;font-size:40px;line-height:47px;letter-spacing:0.3em;"><span>THE FIRST</span></div><div class="ln f-sans" id="b0-t2" style="top:360px;height:68px;font-size:58px;line-height:68px;"><span>PHOTOGRAPHY STUDIOS</span></div><div class="ln f-ta gold-t" id="b0-t3" style="top:446px;height:69px;font-size:46px;line-height:69px;"><span>ஒரு பிரத்யேக வாய்ப்பு!</span></div><div class="ln f-sans" id="b0-k" style="top:985px;height:220px;font-size:220px;line-height:220px;letter-spacing:-0.04em;"><span><em class="goldgrad">100</em></span></div><div class="spk b0-spk" style="left:589px;top:1165px;width:9px;height:9px"></div><div class="spk b0-spk" style="left:801px;top:1189px;width:12px;height:12px"></div><div class="spk b0-spk" style="left:797px;top:1146px;width:12px;height:12px"></div><div class="spk b0-spk" style="left:250px;top:1015px;width:6px;height:6px"></div><div class="spk b0-spk" style="left:338px;top:1159px;width:11px;height:11px"></div><div class="spk b0-spk" style="left:333px;top:1196px;width:11px;height:11px"></div><div class="spk b0-spk" style="left:746px;top:1034px;width:11px;height:11px"></div><div class="spk b0-spk" style="left:684px;top:1150px;width:10px;height:10px"></div><div class="spk b0-spk" style="left:373px;top:1140px;width:5px;height:5px"></div><div class="spk b0-spk" style="left:216px;top:1113px;width:7px;height:7px"></div><div class="spk b0-spk" style="left:564px;top:1117px;width:9px;height:9px"></div><div class="spk b0-spk" style="left:564px;top:1162px;width:8px;height:8px"></div><div class="spk b0-spk" style="left:767px;top:1047px;width:8px;height:8px"></div><div class="spk b0-spk" style="left:598px;top:1129px;width:8px;height:8px"></div><div class="spk b0-spk" style="left:585px;top:1075px;width:10px;height:10px"></div><div class="spk b0-spk" style="left:346px;top:1062px;width:6px;height:6px"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (s, t, d = 0.5) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+    const pop = (s, t, d = 0.45) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)" }, t);
+    const fin = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+    const rise = (s, t, d = 0.5) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const out = (s, t, d = 0.25) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    tl.fromTo("#b0-bg", { scale: 1 }, { scale: 1.045, duration: 3.14, ease: "none", transformOrigin: "466px 578px" }, 0);
+    tl.fromTo("#b0-fg", { scale: 1, x: 0 }, { scale: 1.12, x: -14, duration: 3.14, ease: "none", transformOrigin: "466px 578px" }, 0);
+    tl.fromTo("#b0-cam", { scale: 1.06 }, { scale: 1, duration: 0.7, ease: "expo.out", transformOrigin: "466px 578px" }, 0);
+    up("#b0-t1 span", 0.0, 0.4); up("#b0-t2 span", 0.5, 0.45); up("#b0-t3 span", 1.86, 0.5);
+    tl.fromTo("#b0-k span", { yPercent: 118, scale: 1 }, { yPercent: 0, duration: 0.55, ease: "expo.out" }, 0.36);
+    tl.fromTo(".b0-spk", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.05, ease: "back.out(2)" }, 0.6);
+    tl.to(".b0-spk", { opacity: 0.2, duration: 0.5, stagger: 0.05, yoyo: true, repeat: 2, ease: "sine.inOut" }, 1.4);
+    window.__timelines["s10"] = tl;
+  </script>
+</template>

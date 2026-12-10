@@ -1,0 +1,22 @@
+<template>
+  <style>
+    
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <div class="cam" data-layout-ignore><div class="cam-in" id="a9-cam"><div class="lyr" id="a9-bg"><img class="full" src="assets/shots/c08-bg.jpg" alt="" /></div><div class="lyr" id="a9-fg"><img class="full" src="assets/shots/c08-fg.webp" alt="" /></div></div><div class="vig"></div></div><div class="goldlight" id="a9-gl"></div><div class="shade-top"></div><div class="ln f-ta gold-t" id="a9-t1" style="top:300px;height:69px;font-size:46px;line-height:69px;"><span>இப்போது,</span></div><div class="ln f-ta" id="a9-t2" style="top:372px;height:69px;font-size:46px;line-height:69px;"><span>SevenOS வளர்ச்சியில்</span></div><div class="ln f-ta" id="a9-t3" style="top:444px;height:69px;font-size:46px;line-height:69px;"><span>ஆரம்பத்திலிருந்தே</span></div><div class="ln f-ta gold-t" id="a9-t4" style="top:516px;height:69px;font-size:46px;line-height:69px;"><span>எங்களுடன் இணையும்…</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (s, t, d = 0.5) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+    const pop = (s, t, d = 0.45) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)" }, t);
+    const fin = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+    const rise = (s, t, d = 0.5) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const out = (s, t, d = 0.25) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    tl.fromTo("#a9-bg", { scale: 1 }, { scale: 1.054, duration: 4.32, ease: "none", transformOrigin: "543px 624px" }, 0);
+    tl.fromTo("#a9-fg", { scale: 1, x: 0 }, { scale: 1.1400000000000001, x: -14, duration: 4.32, ease: "none", transformOrigin: "543px 624px" }, 0);
+    tl.fromTo("#a9-cam", { scale: 1.06 }, { scale: 1, duration: 0.7, ease: "expo.out", transformOrigin: "543px 624px" }, 0);
+    tl.fromTo("#a9-gl", { opacity: 0, x: -500 }, { opacity: 1, x: 0, duration: 3.5, ease: "power1.inOut" }, 0.2);
+    up("#a9-t1 span", 0.0); up("#a9-t2 span", 0.42); up("#a9-t3 span", 2.5); up("#a9-t4 span", 3.38);
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

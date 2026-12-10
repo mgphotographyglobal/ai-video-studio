@@ -1,0 +1,22 @@
+<template>
+  <style>
+    .chip { position: absolute; left: 190px; width: 628px; height: 66px; border-radius: 33px; background: rgba(8,24,45,0.78); border: 2px solid #22D3EE; color: #fff; font: 800 30px/62px Inter, sans-serif; text-align: center; letter-spacing: 0.04em; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+    <div class="cam" data-layout-ignore><div class="cam-in" id="a8-cam"><div class="lyr" id="a8-bg"><img class="full" src="assets/shots/c07-bg.jpg" alt="" /></div><div class="lyr" id="a8-fg"><img class="full" src="assets/shots/c07-fg.webp" alt="" /></div></div><div class="vig"></div></div><div class="shade-top"></div><div class="shade-low"></div><div class="ln f-ta" id="a8-t1" style="top:300px;height:66px;font-size:44px;line-height:66px;"><span>அனைத்தும் ஒரே platform-ல்!</span></div><div class="ln f-sans" id="a8-k1" style="top:376px;height:92px;font-size:78px;line-height:92px;"><span>ALL IN ONE</span></div><div class="ln f-sans" id="a8-k2" style="top:466px;height:92px;font-size:78px;line-height:92px;"><span><em class="cyan-t">PLATFORM</em></span></div><div class="chip" id="a8-c1" style="top:1000px">PHOTO SHARING</div><div class="chip" id="a8-c2" style="top:1082px">SHEET-BY-SHEET SELECTION</div><div class="chip" id="a8-c3" style="top:1164px">DIGITAL FLIPBOOK</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (s, t, d = 0.5) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+    const pop = (s, t, d = 0.45) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)" }, t);
+    const fin = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+    const rise = (s, t, d = 0.5) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const out = (s, t, d = 0.25) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    tl.fromTo("#a8-bg", { scale: 1 }, { scale: 1.032, duration: 2.1, ease: "none", transformOrigin: "678px 603px" }, 0);
+    tl.fromTo("#a8-fg", { scale: 1, x: 0 }, { scale: 1.09, x: -14, duration: 2.1, ease: "none", transformOrigin: "678px 603px" }, 0);
+    tl.fromTo("#a8-cam", { scale: 1.06 }, { scale: 1, duration: 0.7, ease: "expo.out", transformOrigin: "678px 603px" }, 0);
+    up("#a8-t1 span", 0.3); pop("#a8-c1", 0.05, 0.35); pop("#a8-c2", 0.2, 0.35); pop("#a8-c3", 0.35, 0.35);
+    up("#a8-k1 span", 1.0, 0.4); up("#a8-k2 span", 1.24, 0.4);
+    window.__timelines["s08"] = tl;
+  </script>
+</template>

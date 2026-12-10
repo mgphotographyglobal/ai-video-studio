@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; overflow: hidden; }
+    .rv-hl { position: absolute; left: 120px; top: 294px; width: 768px; font-size: 64px; font-weight: 900; line-height: 76px; letter-spacing: -0.03em; white-space: nowrap; }
+    .rv-hl i { font-family: "Playfair Display", serif; font-weight: 700; color: #06b6d4; text-shadow: 0 0 36px rgba(6, 182, 212, 0.45); }
+    #rv-h1 { opacity: 0; }
+    #rv-card { position: absolute; left: 60px; top: 392px; width: 960px; height: 880px; border-radius: 40px; background: #f9f5f1; box-shadow: 0 60px 140px rgba(0, 0, 0, 0.55); color: #2a211c; }
+    #rv-st { position: absolute; left: 60px; top: 24px; height: 46px; padding: 0 18px; border-radius: 999px; background: #ece5f6; color: #5b3aa6; font-size: 28px; font-weight: 700; line-height: 46px; }
+    #rv-t { position: absolute; left: 60px; top: 84px; font-family: "Playfair Display", serif; font-size: 50px; line-height: 60px; }
+    .rv-stat { position: absolute; width: 376px; height: 92px; border-radius: 18px; background: #fff; border: 2px solid #ebe3da; padding: 8px 22px; }
+    .rv-stat span { display: block; font-size: 28px; color: #7d7168; line-height: 32px; }
+    .rv-stat b { display: block; font-size: 34px; font-weight: 900; line-height: 42px; letter-spacing: -0.02em; white-space: nowrap; }
+    .rv-ok b { color: #2f8a57; }
+    .rv-cb { position: absolute; left: 60px; width: 768px; }
+    .rv-cb .bx { position: absolute; left: 0; top: 2px; width: 44px; height: 44px; border-radius: 10px; border: 3px solid #5b3aa6; background: #fff; }
+    .rv-cb .tk { position: absolute; left: 0; top: 2px; width: 44px; height: 44px; border-radius: 10px; background: #5b3aa6; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .rv-cb p { margin-left: 64px; font-size: 28px; line-height: 36px; }
+    #rv-btn { position: absolute; left: 60px; top: 778px; width: 768px; height: 72px; border-radius: 18px; background: #4a2a1e; color: #fff; font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    #rv-stage { position: absolute; left: 0; top: 1300px; width: 1080px; height: 620px; perspective: 1400px; }
+    #rv-alb { position: absolute; left: 130px; top: 40px; width: 820px; height: 410px; transform-style: preserve-3d; }
+    .rv-pg { position: absolute; top: 0; width: 410px; height: 410px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+    .rv-pg img { position: absolute; left: 22px; top: 22px; width: 366px; height: 366px; object-fit: cover; }
+    #rv-pl { left: 0; border-radius: 14px 0 0 14px; background: linear-gradient(270deg, #e7e0d8, #fffdfa 22%); }
+    #rv-pr { left: 410px; border-radius: 0 14px 14px 0; background: linear-gradient(90deg, #e7e0d8, #fffdfa 22%); }
+    #rv-fold { position: absolute; left: 370px; top: 0; width: 80px; height: 410px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(60,40,30,0.3) 50%, rgba(0,0,0,0)); }
+    #rv-seal { position: absolute; left: 350px; top: 1390px; width: 380px; height: 380px; border-radius: 50%; border: 10px solid #2f8a57; background: rgba(47, 138, 87, 0.18); display: flex; align-items: center; justify-content: center; }
+    #rv-done { position: absolute; left: 100px; top: 700px; width: 880px; height: 470px; border-radius: 36px; background: #ffffff; box-shadow: 0 50px 120px rgba(0, 0, 0, 0.5); color: #2a211c; text-align: center; }
+    #rv-ok { position: absolute; left: 380px; top: 40px; width: 120px; height: 120px; border-radius: 50%; background: #2f8a57; display: flex; align-items: center; justify-content: center; }
+    #rv-dt { position: absolute; left: 0; top: 184px; width: 880px; font-family: "Playfair Display", serif; font-size: 56px; line-height: 66px; }
+    #rv-ds { position: absolute; left: 60px; top: 270px; width: 728px; font-size: 30px; line-height: 40px; color: #6b5f56; }
+  </style>
+  <div id="root" data-composition-id="review" data-width="1080" data-height="1920">
+    <div class="rv-hl" id="rv-h0">Review &amp; <i>submit</i></div>
+    <div class="rv-hl" id="rv-h1">+ many more <i>features</i></div>
+    <div id="rv-card">
+      <div id="rv-st">Stage 3 of 3</div>
+      <div id="rv-t">Review &amp; Confirm Your Album</div>
+      <div class="rv-stat" style="left: 60px; top: 170px; width: 768px"><span>Album size</span><b>50 spreads (100 pages)</b></div>
+      <div class="rv-stat" style="left: 60px; top: 270px"><span>Selected Photos</span><b>248 of 394</b></div>
+      <div class="rv-stat" style="left: 452px; top: 270px"><span>Assigned Photos</span><b>248</b></div>
+      <div class="rv-stat rv-ok" style="left: 60px; top: 370px; width: 768px"><span>Album Status</span><b>Ready to Submit</b></div>
+      <div class="rv-cb" style="top: 484px"><div class="bx"></div><div class="tk" id="rv-k0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><p>I have reviewed and confirmed my selected photographs (248 photos).</p></div>
+      <div class="rv-cb" style="top: 568px"><div class="bx"></div><div class="tk" id="rv-k1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><p>I have reviewed and confirmed the album sheet arrangement and sequence.</p></div>
+      <div class="rv-cb" style="top: 652px"><div class="bx"></div><div class="tk" id="rv-k2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><p>I understand that further changes after submission require approval from the photography studio.</p></div>
+      <div id="rv-btn">Confirm &amp; Submit Selection</div>
+    </div>
+    <div id="rv-stage" data-layout-ignore><div id="rv-alb"><div class="rv-pg" id="rv-pl"><img src="assets/images/p4.webp" alt="" /></div><div class="rv-pg" id="rv-pr"><img src="assets/images/p6.webp" style="object-position: 30% 50%" alt="" /></div><div id="rv-fold"></div></div></div>
+    <div id="rv-seal" data-layout-ignore><svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <div id="rv-done" data-layout-allow-overlap>
+      <div id="rv-ok"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+      <div id="rv-dt">Selection submitted</div>
+      <div id="rv-ds">It can no longer be changed unless your photographer reopens it.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const kin = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 50, rotationX: -70, filter: "blur(8px)", transformPerspective: 700 }, { opacity: 1, y: 0, rotationX: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, t);
+    // 24.08 Stage 3: the client reviews and submits
+    kin("#rv-h0", 0.0);
+    tl.fromTo("#rv-card", { opacity: 0, y: 220, rotationX: 16, transformPerspective: 1800 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.4, ease: "power3.out" }, 0.0);
+    tl.fromTo(".rv-stat", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", stagger: 0.04 }, 0.1);
+    [0.3, 0.45, 0.6].forEach((t, i) => tl.fromTo("#rv-k" + i, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.14, ease: "back.out(3)" }, t));
+    tl.fromTo("#rv-alb", { opacity: 0, y: 300, rotationX: 60 }, { opacity: 1, y: 0, rotationX: 40, duration: 0.5, ease: "power3.out" }, 0.05);
+    tl.fromTo("#rv-alb", { rotationZ: -2 }, { rotationZ: 2, duration: 1.6, ease: "sine.inOut" }, 0.05);
+    tl.fromTo("#rv-seal", { opacity: 0, scale: 2, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.88);
+    // 24.83 Confirm & Submit
+    tl.fromTo("#rv-btn", { scale: 1 }, { scale: 0.95, duration: 0.07, yoyo: true, repeat: 1 }, 0.75);
+    tl.to("#rv-card", { opacity: 0.5, scale: 0.96, filter: "blur(4px)", duration: 0.25 }, 0.85);
+    tl.fromTo("#rv-done", { opacity: 0, y: 120, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.85);
+    tl.fromTo("#rv-ok", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2.5)" }, 0.92);
+    // 24.98 "many more features"
+    tl.to("#rv-h0", { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 0.85);
+    kin("#rv-h1", 0.92);
+    // Out
+    tl.to(["#rv-card", "#rv-done", "#rv-h1", "#rv-stage", "#rv-seal"], { opacity: 0, y: -80, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 1.6);
+    window.__timelines["review"] = tl;
+  </script>
+</template>

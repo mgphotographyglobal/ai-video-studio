@@ -1,0 +1,214 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #fff; }
+#root .ln { position: absolute; left: 120px; width: 840px; text-align: center; white-space: nowrap; }
+#root .h { font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; text-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+#root .cy { color: #22D3EE; }
+#root .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .rig { position: absolute; transform-style: preserve-3d; }
+#root .floor { position: absolute; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.6), rgba(0,0,0,0) 70%); }
+#root .tag { position: absolute; font-size: 17px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+
+#root .bk { position: absolute; transform-style: preserve-3d; }
+#root .bp { position: absolute; top: 0; background-size: cover; background-position: center; }
+#root .bp.l { left: 0; box-shadow: -3px 3px 0 #e6dfd3, -6px 6px 0 #d6cfc2, -9px 9px 0 #c9c1b3, 0 40px 70px rgba(0,0,0,0.55); }
+#root .bp.r { box-shadow: 3px 3px 0 #e6dfd3, 6px 6px 0 #d6cfc2, 9px 9px 0 #c9c1b3, 0 40px 70px rgba(0,0,0,0.55); }
+#root .bp.l::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(40,25,10,0.32), rgba(40,25,10,0.08) 7%, rgba(0,0,0,0) 16%); }
+#root .bp.r::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,25,10,0.32), rgba(40,25,10,0.08) 7%, rgba(0,0,0,0) 16%); }
+#root .bsh { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+#root .bsh.r { background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 80%); }
+#root .bsh.l { background: linear-gradient(270deg, rgba(0,0,0,0.55), rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 80%); }
+#root .st { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform-origin: 0 50%; }
+#root .fc { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-repeat: no-repeat; }
+#root .fc.b { transform: rotateY(180deg); }
+#root .fc i { position: absolute; inset: 0; background: #000; opacity: 0; }
+#root .fc.g0 { box-shadow: inset 14px 0 18px -10px rgba(40,25,10,0.35); }
+#root .fc.b.g0 { box-shadow: inset -14px 0 18px -10px rgba(40,25,10,0.35); }
+
+#s5-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, #12223d, #08182D 45%, #060b16 85%); }
+#s5-warm { position: absolute; left: 90px; top: 520px; width: 900px; height: 760px; background: radial-gradient(ellipse, rgba(255,190,130,0.2), rgba(255,190,130,0) 65%); }
+#s5-cam { perspective: 1700px; perspective-origin: 540px 860px; }
+#s5-floor { left: 140px; top: 1110px; width: 800px; height: 110px; }
+#root .ft1 { top: 296px; font-size: 64px; opacity: 0; }
+#root .ft2 { top: 372px; font-size: 92px; opacity: 0; }
+#s5-wave { position: absolute; left: 230px; top: 1168px; width: 620px; height: 96px; border-radius: 48px; background: rgba(8,24,45,0.85); border: 1px solid rgba(34,211,238,0.45); display: flex; align-items: center; gap: 8px; padding: 0 34px 0 104px; opacity: 0; }
+#s5-wave i { display: block; width: 10px; height: 40px; border-radius: 5px; background: #22D3EE; }
+#s5-note { position: absolute; left: 22px; top: 14px; width: 66px; height: 66px; border-radius: 50%; background: #22D3EE; color: #08182D; font-size: 38px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+#s5-qr { position: absolute; left: 620px; top: 800px; width: 320px; height: 350px; border-radius: 26px; background: #fff; box-shadow: 0 40px 80px rgba(0,0,0,0.55); opacity: 0; color: #0b1220; }
+#s5-qr svg { position: absolute; left: 55px; top: 36px; }
+#s5-qr .cap { position: absolute; left: 0; width: 320px; top: 254px; text-align: center; font-size: 28px; font-weight: 800; }
+#s5-qr .ill { position: absolute; left: 0; width: 320px; top: 296px; text-align: center; font-size: 28px; font-weight: 700; letter-spacing: 0.02em; color: #5f6776; text-transform: uppercase; }
+#s5-scan { position: absolute; left: 49px; top: 40px; width: 222px; height: 4px; background: #06B6D4; box-shadow: 0 0 18px #22D3EE; }
+#s5-fix { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+#s5-bub { position: absolute; left: 150px; top: 1160px; width: 470px; height: 92px; border-radius: 22px; background: #fff; color: #0b1220; display: flex; align-items: center; gap: 16px; padding: 0 26px; font-size: 28px; font-weight: 700; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+#s5-bub b { width: 46px; height: 46px; border-radius: 50%; background: #06B6D4; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+#s5-ok { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+#s5-okpill { position: absolute; left: 330px; top: 1170px; width: 420px; height: 84px; border-radius: 42px; background: #06B6D4; color: #04101f; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900; letter-spacing: 0.02em; }
+#s5-chips { position: absolute; left: 120px; top: 1030px; width: 840px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+#root .chip { position: relative; height: 60px; border-radius: 32px; background: rgba(8,24,45,0.9); border: 1px solid rgba(34,211,238,0.5); display: flex; align-items: center; gap: 12px; padding: 0 24px; font-size: 28px; font-weight: 700; opacity: 0; white-space: nowrap; }
+#root .chip b { width: 12px; height: 12px; border-radius: 50%; background: #22D3EE; box-shadow: 0 0 12px #22D3EE; }
+#s5-ill { position: absolute; left: 120px; width: 840px; top: 530px; text-align: center; font-size: 28px; font-weight: 700; letter-spacing: 0.06em; color: rgba(255,255,255,0.62); text-transform: uppercase; opacity: 0; }
+</style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+
+    <div id="s5-bg"></div><div id="s5-warm"></div>
+    <div class="floor" id="s5-floor"></div>
+    <div class="cam" id="s5-cam" data-layout-ignore><div class="rig" id="s5-rig" style="left: 140px; top: 590px; width: 800px; height: 541px"><div class="bk" id="b5" style="left: 0; top: 0; width: 800px; height: 541px">
+<div class="bp l" style="width: 400px; height: 541px; background-image: url(assets/images/album/p-family.jpg)"><div class="bsh l" id="b5-shL"></div></div>
+<div class="bp r" style="left: 400px; width: 400px; height: 541px; background-image: url(assets/images/album/p-father.jpg)"><div class="bsh r" id="b5-shR"></div></div>
+<div style="position: absolute; left: 400px; top: 0; transform-style: preserve-3d">
+<div class="st" id="b5-l0-s0" style="width: 40.000px; height: 541px"><div class="fc f g0" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-grandma.jpg); background-position: 0.00px 0"><i></i></div><div class="fc b g0" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -360.00px 0"><i></i></div>
+<div class="st" id="b5-l0-s1" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-grandma.jpg); background-position: -40.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -320.00px 0"><i></i></div>
+<div class="st" id="b5-l0-s2" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-grandma.jpg); background-position: -80.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -280.00px 0"><i></i></div>
+<div class="st" id="b5-l0-s3" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-grandma.jpg); background-position: -120.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -240.00px 0"><i></i></div>
+<div class="st" id="b5-l0-s4" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-grandma.jpg); background-position: -160.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -200.00px 0"><i></i></div>
+<div class="st" id="b5-l0-s5" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-grandma.jpg); background-position: -200.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -160.00px 0"><i></i></div>
+<div class="st" id="b5-l0-s6" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-grandma.jpg); background-position: -240.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -120.00px 0"><i></i></div>
+<div class="st" id="b5-l0-s7" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-grandma.jpg); background-position: -280.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -80.00px 0"><i></i></div>
+<div class="st" id="b5-l0-s8" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-grandma.jpg); background-position: -320.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-newborn.jpg); background-position: -40.00px 0"><i></i></div>
+<div class="st" id="b5-l0-s9" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-grandma.jpg); background-position: -360.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-newborn.jpg); background-position: 0.00px 0"><i></i></div>
+</div></div></div></div></div></div></div></div></div></div></div>
+<div style="position: absolute; left: 400px; top: 0; transform-style: preserve-3d">
+<div class="st" id="b5-l1-s0" style="width: 40.000px; height: 541px"><div class="fc f g0" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: 0.00px 0"><i></i></div><div class="fc b g0" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-father2.jpg); background-position: -360.00px 0"><i></i></div>
+<div class="st" id="b5-l1-s1" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -40.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-father2.jpg); background-position: -320.00px 0"><i></i></div>
+<div class="st" id="b5-l1-s2" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -80.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-father2.jpg); background-position: -280.00px 0"><i></i></div>
+<div class="st" id="b5-l1-s3" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -120.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-father2.jpg); background-position: -240.00px 0"><i></i></div>
+<div class="st" id="b5-l1-s4" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -160.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-father2.jpg); background-position: -200.00px 0"><i></i></div>
+<div class="st" id="b5-l1-s5" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -200.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-father2.jpg); background-position: -160.00px 0"><i></i></div>
+<div class="st" id="b5-l1-s6" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -240.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-father2.jpg); background-position: -120.00px 0"><i></i></div>
+<div class="st" id="b5-l1-s7" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -280.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-father2.jpg); background-position: -80.00px 0"><i></i></div>
+<div class="st" id="b5-l1-s8" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -320.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-father2.jpg); background-position: -40.00px 0"><i></i></div>
+<div class="st" id="b5-l1-s9" style="width: 40.000px; height: 541px"><div class="fc f" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-boy-left.jpg); background-position: -360.00px 0"><i></i></div><div class="fc b" style="width: 41.20px; height: 541px; background-size: 400px 541px; background-image: url(assets/images/album/p-father2.jpg); background-position: 0.00px 0"><i></i></div>
+</div></div></div></div></div></div></div></div></div></div></div>
+</div></div></div>
+    <div class="ln h ft1" id="s5-t0a">REALISTIC</div><div class="ln h cy ft2" id="s5-t0b">PAGE TURNING</div>
+<div class="ln h ft1" id="s5-t1a">BACKGROUND</div><div class="ln h cy ft2" id="s5-t1b">MUSIC</div>
+<div class="ln h ft1" id="s5-t2a">QR CODE</div><div class="ln h cy ft2" id="s5-t2b">SHARING</div>
+<div class="ln h ft1" id="s5-t3a">ALBUM</div><div class="ln h cy ft2" id="s5-t3b">CORRECTIONS</div>
+<div class="ln h ft1" id="s5-t4a">CLIENT</div><div class="ln h cy ft2" id="s5-t4b">APPROVAL</div>
+<div class="ln h ft1" id="s5-t5a">ALL IN</div><div class="ln h cy ft2" id="s5-t5b">ONE PLACE</div>
+    <div id="s5-wave"><div id="s5-note">&#9835;</div><i id="s5-w0"></i><i id="s5-w1"></i><i id="s5-w2"></i><i id="s5-w3"></i><i id="s5-w4"></i><i id="s5-w5"></i><i id="s5-w6"></i><i id="s5-w7"></i><i id="s5-w8"></i><i id="s5-w9"></i><i id="s5-w10"></i><i id="s5-w11"></i><i id="s5-w12"></i><i id="s5-w13"></i><i id="s5-w14"></i><i id="s5-w15"></i><i id="s5-w16"></i><i id="s5-w17"></i><i id="s5-w18"></i><i id="s5-w19"></i><i id="s5-w20"></i><i id="s5-w21"></i><i id="s5-w22"></i><i id="s5-w23"></i><i id="s5-w24"></i><i id="s5-w25"></i></div>
+    <div id="s5-qr"><div style="position:absolute;inset:0"><svg viewBox="0 0 21 21" width="210" height="210" fill="#0b1220"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="5" y="0" width="1.02" height="1.02"/><rect x="6" y="0" width="1.02" height="1.02"/><rect x="7" y="0" width="1.02" height="1.02"/><rect x="10" y="0" width="1.02" height="1.02"/><rect x="13" y="0" width="1.02" height="1.02"/><rect x="14" y="0" width="1.02" height="1.02"/><rect x="15" y="0" width="1.02" height="1.02"/><rect x="16" y="0" width="1.02" height="1.02"/><rect x="17" y="0" width="1.02" height="1.02"/><rect x="18" y="0" width="1.02" height="1.02"/><rect x="19" y="0" width="1.02" height="1.02"/><rect x="20" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="6" y="1" width="1.02" height="1.02"/><rect x="7" y="1" width="1.02" height="1.02"/><rect x="10" y="1" width="1.02" height="1.02"/><rect x="11" y="1" width="1.02" height="1.02"/><rect x="13" y="1" width="1.02" height="1.02"/><rect x="14" y="1" width="1.02" height="1.02"/><rect x="20" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="2" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="6" y="2" width="1.02" height="1.02"/><rect x="10" y="2" width="1.02" height="1.02"/><rect x="12" y="2" width="1.02" height="1.02"/><rect x="13" y="2" width="1.02" height="1.02"/><rect x="14" y="2" width="1.02" height="1.02"/><rect x="16" y="2" width="1.02" height="1.02"/><rect x="17" y="2" width="1.02" height="1.02"/><rect x="18" y="2" width="1.02" height="1.02"/><rect x="20" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="2" y="3" width="1.02" height="1.02"/><rect x="3" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/><rect x="6" y="3" width="1.02" height="1.02"/><rect x="8" y="3" width="1.02" height="1.02"/><rect x="10" y="3" width="1.02" height="1.02"/><rect x="12" y="3" width="1.02" height="1.02"/><rect x="14" y="3" width="1.02" height="1.02"/><rect x="16" y="3" width="1.02" height="1.02"/><rect x="17" y="3" width="1.02" height="1.02"/><rect x="18" y="3" width="1.02" height="1.02"/><rect x="20" y="3" width="1.02" height="1.02"/><rect x="0" y="4" width="1.02" height="1.02"/><rect x="2" y="4" width="1.02" height="1.02"/><rect x="3" y="4" width="1.02" height="1.02"/><rect x="4" y="4" width="1.02" height="1.02"/><rect x="6" y="4" width="1.02" height="1.02"/><rect x="7" y="4" width="1.02" height="1.02"/><rect x="10" y="4" width="1.02" height="1.02"/><rect x="12" y="4" width="1.02" height="1.02"/><rect x="13" y="4" width="1.02" height="1.02"/><rect x="14" y="4" width="1.02" height="1.02"/><rect x="16" y="4" width="1.02" height="1.02"/><rect x="17" y="4" width="1.02" height="1.02"/><rect x="18" y="4" width="1.02" height="1.02"/><rect x="20" y="4" width="1.02" height="1.02"/><rect x="0" y="5" width="1.02" height="1.02"/><rect x="6" y="5" width="1.02" height="1.02"/><rect x="7" y="5" width="1.02" height="1.02"/><rect x="8" y="5" width="1.02" height="1.02"/><rect x="9" y="5" width="1.02" height="1.02"/><rect x="14" y="5" width="1.02" height="1.02"/><rect x="20" y="5" width="1.02" height="1.02"/><rect x="0" y="6" width="1.02" height="1.02"/><rect x="1" y="6" width="1.02" height="1.02"/><rect x="2" y="6" width="1.02" height="1.02"/><rect x="3" y="6" width="1.02" height="1.02"/><rect x="4" y="6" width="1.02" height="1.02"/><rect x="5" y="6" width="1.02" height="1.02"/><rect x="6" y="6" width="1.02" height="1.02"/><rect x="7" y="6" width="1.02" height="1.02"/><rect x="8" y="6" width="1.02" height="1.02"/><rect x="10" y="6" width="1.02" height="1.02"/><rect x="12" y="6" width="1.02" height="1.02"/><rect x="14" y="6" width="1.02" height="1.02"/><rect x="15" y="6" width="1.02" height="1.02"/><rect x="16" y="6" width="1.02" height="1.02"/><rect x="17" y="6" width="1.02" height="1.02"/><rect x="18" y="6" width="1.02" height="1.02"/><rect x="19" y="6" width="1.02" height="1.02"/><rect x="20" y="6" width="1.02" height="1.02"/><rect x="0" y="7" width="1.02" height="1.02"/><rect x="2" y="7" width="1.02" height="1.02"/><rect x="3" y="7" width="1.02" height="1.02"/><rect x="5" y="7" width="1.02" height="1.02"/><rect x="6" y="7" width="1.02" height="1.02"/><rect x="7" y="7" width="1.02" height="1.02"/><rect x="8" y="7" width="1.02" height="1.02"/><rect x="14" y="7" width="1.02" height="1.02"/><rect x="15" y="7" width="1.02" height="1.02"/><rect x="16" y="7" width="1.02" height="1.02"/><rect x="17" y="7" width="1.02" height="1.02"/><rect x="18" y="7" width="1.02" height="1.02"/><rect x="20" y="7" width="1.02" height="1.02"/><rect x="0" y="8" width="1.02" height="1.02"/><rect x="2" y="8" width="1.02" height="1.02"/><rect x="5" y="8" width="1.02" height="1.02"/><rect x="7" y="8" width="1.02" height="1.02"/><rect x="9" y="8" width="1.02" height="1.02"/><rect x="12" y="8" width="1.02" height="1.02"/><rect x="13" y="8" width="1.02" height="1.02"/><rect x="15" y="8" width="1.02" height="1.02"/><rect x="18" y="8" width="1.02" height="1.02"/><rect x="0" y="9" width="1.02" height="1.02"/><rect x="3" y="9" width="1.02" height="1.02"/><rect x="4" y="9" width="1.02" height="1.02"/><rect x="5" y="9" width="1.02" height="1.02"/><rect x="6" y="9" width="1.02" height="1.02"/><rect x="8" y="9" width="1.02" height="1.02"/><rect x="9" y="9" width="1.02" height="1.02"/><rect x="10" y="9" width="1.02" height="1.02"/><rect x="11" y="9" width="1.02" height="1.02"/><rect x="13" y="9" width="1.02" height="1.02"/><rect x="14" y="9" width="1.02" height="1.02"/><rect x="15" y="9" width="1.02" height="1.02"/><rect x="16" y="9" width="1.02" height="1.02"/><rect x="17" y="9" width="1.02" height="1.02"/><rect x="20" y="9" width="1.02" height="1.02"/><rect x="0" y="10" width="1.02" height="1.02"/><rect x="1" y="10" width="1.02" height="1.02"/><rect x="4" y="10" width="1.02" height="1.02"/><rect x="7" y="10" width="1.02" height="1.02"/><rect x="9" y="10" width="1.02" height="1.02"/><rect x="11" y="10" width="1.02" height="1.02"/><rect x="13" y="10" width="1.02" height="1.02"/><rect x="15" y="10" width="1.02" height="1.02"/><rect x="17" y="10" width="1.02" height="1.02"/><rect x="18" y="10" width="1.02" height="1.02"/><rect x="0" y="11" width="1.02" height="1.02"/><rect x="4" y="11" width="1.02" height="1.02"/><rect x="5" y="11" width="1.02" height="1.02"/><rect x="6" y="11" width="1.02" height="1.02"/><rect x="7" y="11" width="1.02" height="1.02"/><rect x="8" y="11" width="1.02" height="1.02"/><rect x="10" y="11" width="1.02" height="1.02"/><rect x="11" y="11" width="1.02" height="1.02"/><rect x="14" y="11" width="1.02" height="1.02"/><rect x="16" y="11" width="1.02" height="1.02"/><rect x="17" y="11" width="1.02" height="1.02"/><rect x="18" y="11" width="1.02" height="1.02"/><rect x="19" y="11" width="1.02" height="1.02"/><rect x="20" y="11" width="1.02" height="1.02"/><rect x="2" y="12" width="1.02" height="1.02"/><rect x="3" y="12" width="1.02" height="1.02"/><rect x="4" y="12" width="1.02" height="1.02"/><rect x="5" y="12" width="1.02" height="1.02"/><rect x="8" y="12" width="1.02" height="1.02"/><rect x="9" y="12" width="1.02" height="1.02"/><rect x="13" y="12" width="1.02" height="1.02"/><rect x="15" y="12" width="1.02" height="1.02"/><rect x="16" y="12" width="1.02" height="1.02"/><rect x="17" y="12" width="1.02" height="1.02"/><rect x="19" y="12" width="1.02" height="1.02"/><rect x="20" y="12" width="1.02" height="1.02"/><rect x="0" y="13" width="1.02" height="1.02"/><rect x="6" y="13" width="1.02" height="1.02"/><rect x="7" y="13" width="1.02" height="1.02"/><rect x="10" y="13" width="1.02" height="1.02"/><rect x="11" y="13" width="1.02" height="1.02"/><rect x="14" y="13" width="1.02" height="1.02"/><rect x="15" y="13" width="1.02" height="1.02"/><rect x="16" y="13" width="1.02" height="1.02"/><rect x="18" y="13" width="1.02" height="1.02"/><rect x="0" y="14" width="1.02" height="1.02"/><rect x="1" y="14" width="1.02" height="1.02"/><rect x="2" y="14" width="1.02" height="1.02"/><rect x="3" y="14" width="1.02" height="1.02"/><rect x="4" y="14" width="1.02" height="1.02"/><rect x="5" y="14" width="1.02" height="1.02"/><rect x="6" y="14" width="1.02" height="1.02"/><rect x="7" y="14" width="1.02" height="1.02"/><rect x="13" y="14" width="1.02" height="1.02"/><rect x="14" y="14" width="1.02" height="1.02"/><rect x="17" y="14" width="1.02" height="1.02"/><rect x="19" y="14" width="1.02" height="1.02"/><rect x="20" y="14" width="1.02" height="1.02"/><rect x="0" y="15" width="1.02" height="1.02"/><rect x="6" y="15" width="1.02" height="1.02"/><rect x="7" y="15" width="1.02" height="1.02"/><rect x="8" y="15" width="1.02" height="1.02"/><rect x="10" y="15" width="1.02" height="1.02"/><rect x="11" y="15" width="1.02" height="1.02"/><rect x="12" y="15" width="1.02" height="1.02"/><rect x="13" y="15" width="1.02" height="1.02"/><rect x="14" y="15" width="1.02" height="1.02"/><rect x="15" y="15" width="1.02" height="1.02"/><rect x="16" y="15" width="1.02" height="1.02"/><rect x="17" y="15" width="1.02" height="1.02"/><rect x="18" y="15" width="1.02" height="1.02"/><rect x="19" y="15" width="1.02" height="1.02"/><rect x="20" y="15" width="1.02" height="1.02"/><rect x="0" y="16" width="1.02" height="1.02"/><rect x="2" y="16" width="1.02" height="1.02"/><rect x="3" y="16" width="1.02" height="1.02"/><rect x="4" y="16" width="1.02" height="1.02"/><rect x="6" y="16" width="1.02" height="1.02"/><rect x="10" y="16" width="1.02" height="1.02"/><rect x="12" y="16" width="1.02" height="1.02"/><rect x="13" y="16" width="1.02" height="1.02"/><rect x="18" y="16" width="1.02" height="1.02"/><rect x="0" y="17" width="1.02" height="1.02"/><rect x="2" y="17" width="1.02" height="1.02"/><rect x="3" y="17" width="1.02" height="1.02"/><rect x="4" y="17" width="1.02" height="1.02"/><rect x="6" y="17" width="1.02" height="1.02"/><rect x="7" y="17" width="1.02" height="1.02"/><rect x="8" y="17" width="1.02" height="1.02"/><rect x="9" y="17" width="1.02" height="1.02"/><rect x="11" y="17" width="1.02" height="1.02"/><rect x="14" y="17" width="1.02" height="1.02"/><rect x="18" y="17" width="1.02" height="1.02"/><rect x="19" y="17" width="1.02" height="1.02"/><rect x="20" y="17" width="1.02" height="1.02"/><rect x="0" y="18" width="1.02" height="1.02"/><rect x="2" y="18" width="1.02" height="1.02"/><rect x="3" y="18" width="1.02" height="1.02"/><rect x="4" y="18" width="1.02" height="1.02"/><rect x="6" y="18" width="1.02" height="1.02"/><rect x="9" y="18" width="1.02" height="1.02"/><rect x="10" y="18" width="1.02" height="1.02"/><rect x="11" y="18" width="1.02" height="1.02"/><rect x="13" y="18" width="1.02" height="1.02"/><rect x="15" y="18" width="1.02" height="1.02"/><rect x="16" y="18" width="1.02" height="1.02"/><rect x="17" y="18" width="1.02" height="1.02"/><rect x="18" y="18" width="1.02" height="1.02"/><rect x="19" y="18" width="1.02" height="1.02"/><rect x="20" y="18" width="1.02" height="1.02"/><rect x="0" y="19" width="1.02" height="1.02"/><rect x="6" y="19" width="1.02" height="1.02"/><rect x="8" y="19" width="1.02" height="1.02"/><rect x="12" y="19" width="1.02" height="1.02"/><rect x="15" y="19" width="1.02" height="1.02"/><rect x="0" y="20" width="1.02" height="1.02"/><rect x="1" y="20" width="1.02" height="1.02"/><rect x="2" y="20" width="1.02" height="1.02"/><rect x="3" y="20" width="1.02" height="1.02"/><rect x="4" y="20" width="1.02" height="1.02"/><rect x="5" y="20" width="1.02" height="1.02"/><rect x="6" y="20" width="1.02" height="1.02"/><rect x="8" y="20" width="1.02" height="1.02"/><rect x="9" y="20" width="1.02" height="1.02"/><rect x="12" y="20" width="1.02" height="1.02"/><rect x="13" y="20" width="1.02" height="1.02"/><rect x="14" y="20" width="1.02" height="1.02"/><rect x="15" y="20" width="1.02" height="1.02"/><rect x="16" y="20" width="1.02" height="1.02"/><rect x="17" y="20" width="1.02" height="1.02"/><rect x="18" y="20" width="1.02" height="1.02"/><rect x="19" y="20" width="1.02" height="1.02"/></svg></div><div id="s5-scan"></div><div class="cap">Scan to view album</div><div class="ill">Illustration</div></div>
+    <div id="s5-fix" data-layout-ignore>
+      <svg width="1080" height="1920" style="position:absolute;left:0;top:0"><circle id="s5-ring" cx="340" cy="850" r="150" fill="none" stroke="#22D3EE" stroke-width="7" stroke-dasharray="18 14" stroke-linecap="round" /><path id="s5-lead" d="M 300 1000 L 300 1160" stroke="#22D3EE" stroke-width="5" fill="none" /></svg>
+      <div id="s5-bub"><b>&#9998;</b>Please swap this photo</div>
+    </div>
+    <div id="s5-ok" data-layout-ignore>
+      <svg width="1080" height="1920" style="position:absolute;left:0;top:0"><circle cx="540" cy="860" r="118" fill="rgba(255,255,255,0.96)" /><circle id="s5-okring" cx="540" cy="860" r="118" fill="none" stroke="#06B6D4" stroke-width="12" stroke-dasharray="741.4" stroke-dashoffset="741.4" transform="rotate(-90 540 860)" /><path id="s5-okchk" d="M 482 864 L 524 906 L 604 820" fill="none" stroke="#06B6D4" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="190" stroke-dashoffset="190" /></svg>
+      <div id="s5-okpill">&#10003;&nbsp; Album approved</div>
+    </div>
+    <div id="s5-chips"><div class="chip" id="s5-c0"><b></b>Page turning</div>
+<div class="chip" id="s5-c1"><b></b>Background music</div>
+<div class="chip" id="s5-c2"><b></b>QR sharing</div>
+<div class="chip" id="s5-c3"><b></b>Album corrections</div>
+<div class="chip" id="s5-c4"><b></b>Client approval</div></div>
+    <div id="s5-ill">Illustration</div>
+
+  </div>
+  <script>
+    (function () {
+    const S0 = 18.4, DUR = 9.2;
+    const T = (x) => +(x - S0).toFixed(3);
+    
+function hfBook(bid, N, pw, leaves, B) {
+  const sw = pw / N, L = leaves.length;
+  const els = leaves.map((lf, i) => {
+    const s = [], f = [], b = [];
+    for (let k = 0; k < N; k++) {
+      const e = document.getElementById(bid + "-l" + i + "-s" + k);
+      s.push(e); f.push(e.children[0].firstElementChild); b.push(e.children[1].firstElementChild);
+    }
+    return { s, f, b };
+  });
+  const shR = document.getElementById(bid + "-shR"), shL = document.getElementById(bid + "-shL");
+  const W = [0]; let tot = 0;
+  for (let k = 1; k < N; k++) { W[k] = Math.pow(k, 1.7); tot += W[k]; }
+  for (let k = 1; k < N; k++) W[k] /= tot;
+  const pAt = (lf, t) => {
+    let p = lf.p0;
+    for (const [t0, d, a, b] of lf.flips) {
+      if (t >= t0 + d) p = b; else if (t > t0) { p = a + (b - a) * (t - t0) / d; break; } else break;
+    }
+    return Math.min(1, Math.max(0, p));
+  };
+  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  return function render(t) {
+    let sr = 0, sl = 0;
+    leaves.forEach((lf, i) => {
+      const p = pAt(lf, t), e = ease(p), sn = Math.sin(Math.PI * p);
+      const turning = p > 0.0005 && p < 0.9995;
+      // free edge leads while lifting, trails while landing, plus a soft constant curl
+      const bend = (-0.7 * Math.sin(2 * Math.PI * p) + 0.35 * sn) * B;
+      const A0 = -180 * e;
+      const z = turning ? (L + 2) * 0.9 + 26 * sn : p >= 0.9995 ? (i + 1) * 0.9 : (L - i) * 0.9;
+      const E = els[i];
+      let th = A0;
+      for (let k = 0; k < N; k++) {
+        const a = k === 0 ? A0 : bend * W[k];
+        if (k > 0) th += a;
+        E.s[k].style.transform = k === 0 ? "translateZ(" + z.toFixed(2) + "px) rotateY(" + a.toFixed(3) + "deg)"
+                                         : "translateX(" + sw.toFixed(3) + "px) rotateY(" + a.toFixed(3) + "deg)";
+        const c = Math.abs(Math.cos((th * Math.PI) / 180));
+        const o = turning ? (0.5 * (1 - c) + 0.06 * sn).toFixed(3) : 0;
+        E.f[k].style.opacity = o; E.b[k].style.opacity = o;
+      }
+      if (turning) { if (p < 0.5) sr = Math.max(sr, sn); else sl = Math.max(sl, sn); }
+    });
+    if (shR) shR.style.opacity = (0.5 * sr).toFixed(3);
+    if (shL) shL.style.opacity = (0.5 * sl).toFixed(3);
+  };
+}
+
+    const tl = gsap.timeline({ paused: true });
+    tl.set({}, {}, DUR);
+const B5 = hfBook("b5", 10, 400, [{"p0": 0, "flips": [[19.02, 0.85, 0, 1]]}, {"p0": 0, "flips": [[19.9, 0.85, 0, 1]]}], 70);
+    const bars = Array.from({ length: 26 }, (_, i) => document.getElementById("s5-w" + i));
+    function wave(t) {  // equaliser as a pure function of time
+      const on = Math.min(1, Math.max(0, (t - 20.7) / 0.3)) * Math.min(1, Math.max(0, (22.45 - t) / 0.3));
+      bars.forEach((b, i) => {
+        const h = 14 + on * (34 + 26 * Math.sin(t * 9.1 + i * 0.7) * Math.sin(t * 3.3 + i * 0.31) + 12 * Math.sin(t * 15.7 + i * 1.9));
+        b.style.height = Math.max(10, h).toFixed(1) + "px";
+      });
+    }
+    tl.eventCallback("onUpdate", () => { const t = tl.time() + S0; B5(t); wave(t); }); B5(S0); wave(S0);
+    tl.fromTo("#s5-bg", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0);
+    tl.fromTo("#s5-rig", { z: -500, rotationX: 30, rotationY: -14, opacity: 1 }, { z: 0, rotationX: 18, rotationY: 0, duration: 0.9, ease: "expo.out" }, 0);
+    tl.fromTo("#s5-floor", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.1);
+    const TT = [[18.46, 20.6], [20.7, 22.25], [22.32, 23.5], [23.56, 24.6], [24.66, 25.72], [25.78, 27.6]];
+    TT.forEach(([a, b], i) => {
+      tl.fromTo("#s5-t" + i + "a", { opacity: 0, y: 34, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, T(a));
+      tl.fromTo("#s5-t" + i + "b", { opacity: 0, y: 34, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, T(a + 0.06));
+      if (i < 5) tl.to(["#s5-t" + i + "a", "#s5-t" + i + "b"], { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, T(b - 0.18));
+    });
+    // music: waveform + the book breathes
+    tl.fromTo("#s5-wave", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T(20.72));
+    tl.to("#s5-wave", { opacity: 0, y: 20, duration: 0.2 }, T(22.12));
+    tl.to("#s5-rig", { rotationY: 8, duration: 1.6, ease: "sine.inOut" }, T(20.7));
+    // QR sharing (illustration card)
+    tl.fromTo("#s5-qr", { opacity: 0, x: 120, rotation: 10 }, { opacity: 1, x: 0, rotation: -5, duration: 0.45, ease: "expo.out" }, T(22.2));
+    tl.fromTo("#s5-scan", { y: 0 }, { y: 206, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 1 }, T(22.5));
+    tl.to("#s5-qr", { opacity: 0, x: 80, duration: 0.15, ease: "power2.in" }, T(23.45));
+    tl.to("#s5-rig", { rotationY: -6, x: 20, duration: 1.2, ease: "sine.inOut" }, T(22.3));
+    // corrections (illustration)
+    tl.fromTo("#s5-fix", { opacity: 0 }, { opacity: 1, duration: 0.15 }, T(23.58));
+    tl.fromTo("#s5-ring", { scale: 0.6, transformOrigin: "340px 850px", rotation: -40 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.6)" }, T(23.58));
+    tl.fromTo("#s5-bub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T(23.72));
+    tl.to("#s5-fix", { opacity: 0, duration: 0.18 }, T(24.45));
+    // client approval
+    tl.fromTo("#s5-ok", { opacity: 0 }, { opacity: 1, duration: 0.12 }, T(24.66));
+    tl.to("#s5-okring", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, T(24.68));
+    tl.to("#s5-okchk", { strokeDashoffset: 0, duration: 0.32, ease: "power2.out" }, T(24.95));
+    tl.fromTo("#s5-okpill", { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, T(25.0));
+    tl.to("#s5-ok", { opacity: 0, duration: 0.2 }, T(25.62));
+    tl.fromTo("#s5-ill", { opacity: 0 }, { opacity: 1, duration: 0.2 }, T(23.58));
+    tl.to("#s5-ill", { opacity: 0, duration: 0.2 }, T(25.6));
+    // all in one place: the five features gather under the album
+    for (let i = 0; i < 5; i++) tl.fromTo("#s5-c" + i, { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.7)" }, T(25.84 + i * 0.12));
+    tl.to("#s5-rig", { rotationY: 0, x: 0, rotationX: 14, scale: 0.72, y: -150, duration: 0.8, ease: "power3.inOut" }, T(25.78));
+    tl.to("#s5-floor", { y: -230, scaleX: 0.72, duration: 0.8, ease: "power3.inOut" }, T(25.78));
+    tl.to(["#s5-cam", "#s5-floor", "#s5-warm", "#root .chip", "#s5-t5a", "#s5-t5b"], { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, T(27.3));
+
+    window.__timelines["s5"] = tl;
+    })();
+  </script>
+</template>
